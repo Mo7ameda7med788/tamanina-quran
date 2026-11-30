@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#040812" />
+  <meta name="theme-color" content="#071220" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="مكتبة التلاوات" />
@@ -12,14 +12,14 @@
   <link rel="dns-prefetch" href="https://mp3quran.net">
   <style>
     :root {
-      --bg-main: #040812;
-      --bg-card: #0f192d;
-      --bg-surface: #091020;
-      --bg-hover: #172540;
-      --border: #213454;
+      --bg-main: #06101d;
+      --bg-card: #0e1e33;
+      --bg-surface: #091526;
+      --bg-hover: #172e4c;
+      --border: #213c5e;
       --accent: #38bdf8;
       --accent-dark: #0284c7;
-      --accent-soft: rgba(56, 189, 248, 0.13);
+      --accent-soft: rgba(56, 189, 248, 0.14);
       --gold: #fbbf24;
       --gold-bright: #fde047;
       --gold-soft: rgba(251, 191, 36, 0.11);
@@ -39,27 +39,65 @@
       margin: 0;
       min-height: 100vh;
       background-color: var(--bg-main);
-      background-image:
-        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(56, 189, 248, 0.22), transparent 65%),
-        radial-gradient(circle at 12% 28%, rgba(52, 211, 153, 0.08), transparent 42%),
-        radial-gradient(circle at 88% 22%, rgba(251, 191, 36, 0.11), transparent 45%),
-        radial-gradient(circle at 50% 100%, rgba(2, 132, 199, 0.14), transparent 55%),
-        radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 26px 26px;
-      background-attachment: fixed;
       color: var(--text-main);
       padding: 16px;
+      position: relative;
+    }
+
+    /* خلفية زخرفية مدمجة متحركة بهدوء بدون الحاجة لرفع ملف خارجي */
+    .animated-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background-color: var(--bg-main);
+    }
+
+    .animated-bg-pattern {
+      position: absolute;
+      inset: -8%;
+      background-color: #071426;
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.12), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.07), transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2338bdf8' stroke-opacity='0.11' stroke-width='1'%3E%3Cpolygon points='60,8 106,34 106,86 60,112 14,86 14,34'/%3E%3Cpolygon points='60,22 92,40 92,80 60,98 28,80 28,40'/%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3Cline x1='60' y1='8' x2='60' y2='22'/%3E%3Cline x1='60' y1='98' x2='60' y2='112'/%3E%3Cline x1='14' y1='34' x2='28' y2='40'/%3E%3Cline x1='92' y1='80' x2='106' y2='86'/%3E%3Cline x1='106' y1='34' x2='92' y2='40'/%3E%3Cline x1='28' y1='80' x2='14' y2='86'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover, cover, 120px 120px;
+      animation: bgDrift 24s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .animated-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(4, 10, 20, 0.35) 0%,
+        rgba(4, 10, 20, 0.62) 100%
+      );
+    }
+
+    @keyframes bgDrift {
+      0% {
+        transform: scale(1.02) translate3d(0%, 0%, 0);
+      }
+      50% {
+        transform: scale(1.06) translate3d(-1.5%, -1%, 0);
+      }
+      100% {
+        transform: scale(1.03) translate3d(1.5%, 1%, 0);
+      }
     }
 
     .container {
-      max-width: 800px;
+      max-width: 780px;
       margin: 0 auto;
-      background: linear-gradient(180deg, rgba(17, 28, 51, 0.96) 0%, rgba(15, 25, 45, 0.98) 100%);
-      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(13, 27, 46, 0.88) 0%, rgba(9, 19, 34, 0.93) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 24px;
       padding: 22px;
-      box-shadow:
-        0 26px 60px rgba(0, 0, 0, 0.68),
-        0 0 0 1px rgba(56, 189, 248, 0.12);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
       border: 1px solid var(--border);
       position: relative;
       overflow: hidden;
@@ -71,14 +109,14 @@
       top: 0;
       right: 0;
       left: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--accent-dark), var(--accent), var(--gold-bright), var(--emerald), var(--accent));
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-dark), var(--accent), var(--gold-bright), var(--emerald));
     }
 
     .header {
       text-align: center;
       margin-bottom: 18px;
-      padding: 8px 0 16px;
+      padding: 6px 0 16px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -86,7 +124,7 @@
       display: inline-block;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.32);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       font-size: 12px;
       font-weight: bold;
       padding: 4px 14px;
@@ -98,29 +136,30 @@
       margin: 0 0 8px;
       font-size: 24px;
       color: var(--text-main);
-      letter-spacing: -0.2px;
     }
 
     p.subtitle {
       margin: 0 auto;
-      max-width: 660px;
+      max-width: 650px;
       color: var(--text-sub);
       font-size: 13.5px;
       line-height: 1.85;
     }
 
-    .craft-highlight {
+    .journey-note {
       margin-top: 12px;
-      display: block;
-      background: var(--gold-soft);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      color: var(--gold-bright);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      color: var(--text-sub);
       font-size: 12.5px;
-      font-weight: 600;
-      padding: 11px 15px;
+      padding: 12px 15px;
       border-radius: 16px;
-      line-height: 1.8;
+      line-height: 1.85;
       text-align: right;
+    }
+
+    .journey-note strong {
+      color: var(--gold-bright);
     }
 
     .account-bar {
@@ -131,7 +170,7 @@
       gap: 10px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 12px 14px;
       margin-bottom: 16px;
     }
@@ -142,19 +181,6 @@
       gap: 8px;
       font-size: 13px;
       color: var(--text-main);
-      font-weight: bold;
-    }
-
-    .visits-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      color: var(--emerald);
-      background: var(--emerald-soft);
-      border: 1px solid rgba(52, 211, 153, 0.28);
-      padding: 4px 11px;
-      border-radius: 999px;
       font-weight: bold;
     }
 
@@ -185,7 +211,7 @@
       display: none;
       background: rgba(52, 211, 153, 0.08);
       border: 1px solid rgba(52, 211, 153, 0.3);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 12px 14px;
       margin-bottom: 16px;
       font-size: 12.5px;
@@ -201,7 +227,7 @@
       display: none;
       background: rgba(9, 16, 32, 0.95);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 14px;
       margin-bottom: 16px;
     }
@@ -234,7 +260,7 @@
       gap: 10px;
       background: rgba(56, 189, 248, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 11px 14px;
       margin-bottom: 16px;
       font-size: 12.5px;
@@ -253,11 +279,10 @@
 
     .daily-spotlight {
       margin-bottom: 16px;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.11), rgba(56, 189, 248, 0.07));
-      border: 1px solid rgba(251, 191, 36, 0.32);
-      border-radius: 18px;
-      padding: 15px 16px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      background: var(--bg-surface);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 16px;
+      padding: 14px 16px;
     }
 
     .spotlight-top {
@@ -276,8 +301,8 @@
       font-size: 12px;
       font-weight: bold;
       color: var(--gold-bright);
-      background: rgba(251, 191, 36, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.3);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.28);
       padding: 3px 11px;
       border-radius: 999px;
     }
@@ -287,19 +312,14 @@
       padding: 5px 12px;
       font-size: 12px;
       border-radius: 999px;
-      background: rgba(15, 25, 45, 0.85);
+      background: var(--bg-card);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    .refresh-quote-btn:hover {
-      background: var(--accent-soft);
-      color: #ffffff;
+      border: 1px solid rgba(56, 189, 248, 0.3);
     }
 
     .spotlight-text {
       font-size: 14px;
-      line-height: 1.85;
+      line-height: 1.8;
       color: var(--text-main);
       font-weight: 600;
     }
@@ -313,9 +333,9 @@
     .top-listened-card {
       margin-bottom: 16px;
       background: var(--bg-surface);
-      border: 1px solid rgba(52, 211, 153, 0.28);
-      border-radius: 18px;
-      padding: 15px 16px;
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 16px;
+      padding: 14px 16px;
     }
 
     .top-listened-head {
@@ -363,7 +383,7 @@
       flex-wrap: wrap;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 11px 13px;
     }
 
@@ -393,19 +413,13 @@
 
     .filter-chip {
       width: auto;
-      padding: 7px 13px;
+      padding: 7px 14px;
       font-size: 12px;
       border-radius: 999px;
       background: var(--bg-surface);
       color: var(--text-sub);
       border: 1px solid var(--border);
       font-weight: 700;
-    }
-
-    .filter-chip:hover {
-      background: var(--bg-hover);
-      color: var(--text-main);
-      filter: none;
     }
 
     .filter-chip.active {
@@ -424,14 +438,6 @@
       align-items: center;
     }
 
-    .arrow-badge {
-      position: absolute;
-      right: 13px;
-      color: var(--accent);
-      font-size: 12px;
-      pointer-events: none;
-    }
-
     .controls {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -440,7 +446,7 @@
     }
 
     @media (max-width: 620px) {
-      .container { padding: 16px; border-radius: 20px; }
+      .container { padding: 16px; border-radius: 18px; }
       .controls { grid-template-columns: 1fr; }
       h1 { font-size: 21px; }
     }
@@ -474,7 +480,6 @@
     }
 
     input.picker-input {
-      padding-right: 34px;
       padding-left: 64px;
     }
 
@@ -490,11 +495,6 @@
       border: 1px solid var(--border);
     }
 
-    .clear-btn:hover {
-      background: #25395e;
-      color: var(--text-main);
-    }
-
     input, select {
       background: var(--bg-surface);
       color: var(--text-main);
@@ -506,30 +506,163 @@
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
 
-    .player-box {
+    /* قوائم عصرية داخلية بدل شكل الـ select التقليدي */
+    .modern-picker {
       position: relative;
-      background:
-        radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 55%),
-        radial-gradient(circle at bottom left, rgba(251, 191, 36, 0.08), transparent 55%),
-        linear-gradient(165deg, #0e1b33 0%, #070e1c 100%);
-      border: 1px solid rgba(56, 189, 248, 0.34);
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .modern-picker-btn {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(16, 31, 52, 0.96) 0%, rgba(9, 20, 36, 0.98) 100%);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .modern-picker-btn:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: linear-gradient(180deg, rgba(22, 42, 70, 0.98) 0%, rgba(12, 25, 44, 0.98) 100%);
+      filter: none;
+    }
+
+    .modern-picker-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .modern-picker-chevron {
+      color: var(--accent);
+      font-size: 12px;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .modern-picker.open .modern-picker-chevron {
+      transform: rotate(180deg);
+    }
+
+    .modern-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      left: 0;
+      z-index: 40;
+      background: #091526;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 16px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72);
       overflow: hidden;
     }
 
-    .player-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 20px;
-      left: 20px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold-bright), var(--accent), transparent);
-      opacity: 0.85;
+    .modern-picker.open .modern-dropdown {
+      display: block;
+    }
+
+    .modern-dropdown-search-wrap {
+      padding: 9px;
+      border-bottom: 1px solid var(--border);
+      background: #060f1c;
+    }
+
+    .modern-dropdown-search {
+      padding: 8px 11px;
+      font-size: 12.5px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+    }
+
+    .modern-options-list {
+      max-height: 245px;
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .modern-option-item {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: right;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .modern-option-item:hover {
+      background: rgba(56, 189, 248, 0.11);
+      border-color: rgba(56, 189, 248, 0.25);
+      color: var(--text-main);
+      filter: none;
+    }
+
+    .modern-option-item.active {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(251, 191, 36, 0.1));
+      border-color: rgba(56, 189, 248, 0.48);
+      color: #ffffff;
+    }
+
+    .modern-option-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .surah-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .modern-option-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .modern-option-check {
+      color: var(--gold-bright);
+      font-size: 13px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .player-box {
+      background: linear-gradient(165deg, #0e1e33 0%, #07111e 100%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
     }
 
     .player-top-bar {
@@ -554,25 +687,11 @@
       border-radius: 999px;
     }
 
-    .audio-edit-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: bold;
-      color: var(--gold-bright);
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
     .live-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
     }
 
     .now-playing {
@@ -598,19 +717,18 @@
       gap: 4px;
       font-size: 12px;
       color: var(--text-sub);
-      background: rgba(15, 25, 45, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 25, 45, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
       padding: 5px 12px;
       border-radius: 999px;
     }
 
     .custom-player {
       background: rgba(6, 11, 22, 0.88);
-      border: 1px solid rgba(56, 189, 248, 0.26);
-      border-radius: 18px;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 16px;
       padding: 14px;
       margin-bottom: 14px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .cp-main-row {
@@ -631,7 +749,6 @@
       justify-content: center;
       font-size: 17px;
       background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.32);
     }
 
     .cp-progress-wrap {
@@ -644,12 +761,15 @@
     .cp-slider {
       -webkit-appearance: none;
       appearance: none;
+      direction: ltr;
       width: 100%;
       height: 7px;
       border-radius: 999px;
       padding: 0;
       border: none;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--seek-pct, 0%), #1e2d4a var(--seek-pct, 0%), #1e2d4a 100%);
+      background-color: #1e2d4a;
+      background-image: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--seek-pct, 0%), #1e2d4a var(--seek-pct, 0%), #1e2d4a 100%);
+      background-repeat: no-repeat;
       cursor: pointer;
     }
 
@@ -661,17 +781,6 @@
       border-radius: 50%;
       background: var(--gold-bright);
       border: 2px solid #081020;
-      box-shadow: 0 0 10px rgba(253, 224, 71, 0.65);
-      cursor: pointer;
-    }
-
-    .cp-slider::-moz-range-thumb {
-      width: 17px;
-      height: 17px;
-      border-radius: 50%;
-      background: var(--gold-bright);
-      border: 2px solid #081020;
-      box-shadow: 0 0 10px rgba(253, 224, 71, 0.65);
       cursor: pointer;
     }
 
@@ -766,7 +875,7 @@
 
     @media (max-width: 600px) {
       .actions { grid-template-columns: 1fr 1fr; }
-      .player-box { padding: 16px; border-radius: 20px; }
+      .player-box { padding: 16px; border-radius: 18px; }
       .now-playing { font-size: 16.5px; }
     }
 
@@ -780,7 +889,6 @@
 
     button:hover {
       filter: brightness(1.08);
-      transform: translateY(-1px);
     }
 
     button.secondary {
@@ -812,7 +920,7 @@
       margin-top: 16px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 15px;
     }
 
@@ -889,8 +997,8 @@
     .ajr-box {
       margin-top: 16px;
       background: var(--gold-soft);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      border-radius: 18px;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 16px;
       padding: 15px 16px;
       display: flex;
       flex-wrap: wrap;
@@ -913,7 +1021,7 @@
     .ajr-dua {
       font-size: 12.5px;
       color: var(--text-sub);
-      line-height: 1.75;
+      line-height: 1.8;
     }
 
     .share-btn {
@@ -926,11 +1034,6 @@
       font-size: 13px;
       font-weight: bold;
       white-space: nowrap;
-    }
-
-    .share-btn:hover {
-      background: rgba(251, 191, 36, 0.28);
-      color: #ffffff;
     }
 
     .footer {
@@ -986,21 +1089,13 @@
       font-weight: bold;
       padding: 10px 15px;
       border-radius: 12px;
-      transition: 0.2s ease;
       direction: ltr;
-      box-shadow: 0 6px 18px rgba(0, 136, 204, 0.28);
-    }
-
-    .telegram-btn:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
     }
 
     .dev-credit {
       direction: ltr;
       font-size: 13px;
       color: var(--text-muted);
-      letter-spacing: 0.2px;
     }
 
     .dev-credit strong {
@@ -1009,13 +1104,20 @@
   </style>
 </head>
 <body>
+  <div class="animated-bg" aria-hidden="true">
+    <div class="animated-bg-pattern"></div>
+    <div class="animated-bg-overlay"></div>
+  </div>
+
   <div class="container">
     <div class="header">
-      <div class="brand-tag">✨ مكتبة صوتية منقاة • تعديل وتنقية أصوات استمرت لأكثر من سنة</div>
+      <div class="brand-tag">✨ حلم وتعب سنين • مكتبة صوتية للقرآن الكريم</div>
       <h1>🎧 مكتبة التلاوات القرآنية الشاملة</h1>
-      <p class="subtitle">صوتيات عالية الجودة — تلاوات منقاة بعناية ومش هتلاقي غيرها في أي حتة تانية، مع تجربة استماع سلسة ومنظمة في مكان واحد 🌙📖</p>
-      <div class="craft-highlight">
-        🎚️ تعديلي للصوت بنسبة <strong>70%</strong> على تلاوات (ماهر المعيقلي، مشاري العفاسي، فارس عبّاد)، وبنسبة <strong>10%</strong> على باقي القراء لأن تعديل كل المكتبة يدوياً مجهود مرهق جداً • مشروع تعديل وتنقية أصوات استمر لأكثر من سنة ⏳✨
+      <p class="subtitle">
+        مكان جمعت فيه تعب سنين وشغف طويل بحلم إن يكون عندي برنامج وموقع متكامل لخدمة كتاب الله، بتجربة استماع هادئة ومنظمة وسهلة في أي وقت.
+      </p>
+      <div class="journey-note">
+        <strong>🌱 رحلة وتعب سنين:</strong> الفكرة دي كانت حلم استنيته وتعبت عشانه سنين، وحرصت أن تكون التلاوات مختارة ومرتبة بعناية لتجربة استماع مريحة ومميزة في مكان واحد، مع تشغيل التلاوات مباشرة من مصادرها المعروفة في مكتبات التلاوة القرآنية.
       </div>
     </div>
 
@@ -1023,7 +1125,6 @@
       <div class="user-status">
         <span>👤</span>
         <span id="userGreeting">زائر كريم</span>
-        <span class="visits-badge" id="visitsBadge">👁️ الزيارات: 1</span>
       </div>
       <div class="account-actions">
         <button type="button" id="installAppBtn" class="install-btn">📲 إضافة للشاشة الرئيسية</button>
@@ -1034,12 +1135,12 @@
 
     <div class="install-guide" id="installGuide">
       <strong>📲 تثبيت الموقع على الشاشة الرئيسية:</strong><br>
-      • على <strong>أندرويد أو كمبيوتر (Chrome / Edge):</strong> إذا لم يظهر التثبيت التلقائي، افتح قائمة المتصفح (⋮) واختر <strong>إضافة إلى الشاشة الرئيسية</strong> أو <strong>تثبيت التطبيق</strong>.<br>
+      • على <strong>أندرويد أو كمبيوتر (Chrome / Edge):</strong> افتح قائمة المتصفح (⋮) واختر <strong>إضافة إلى الشاشة الرئيسية</strong> أو <strong>تثبيت التطبيق</strong>.<br>
       • على <strong>آيفون (Safari):</strong> اضغط زر المشاركة (⬆️) في الأسفل ثم اختر <strong>إضافة إلى الشاشة الرئيسية</strong>.
     </div>
 
     <div class="login-panel" id="loginPanel">
-      <label for="usernameInput">اكتب اسمك أو حسابك لحفظ مفضلتك واستئناف تلاواتك على هذا الجهاز</label>
+      <label for="usernameInput">اكتب اسمك لحفظ مفضلتك واستئناف تلاواتك على هذا الجهاز</label>
       <div class="login-row">
         <input type="text" id="usernameInput" placeholder="مثال: محمد أو عبد الرحمن..." maxlength="35" />
         <button type="button" id="saveLoginBtn">دخول وحفظ</button>
@@ -1062,7 +1163,7 @@
 
     <div class="top-listened-card">
       <div class="top-listened-head">
-        <span class="top-listened-title">🏆 الأكثر استماعاً (بعد 4 دقائق استماع متواصل)</span>
+        <span class="top-listened-title">🏆 الأكثر استماعاً</span>
         <div class="period-tabs" id="periodTabs">
           <button type="button" class="period-tab active" data-period="day">اليوم</button>
           <button type="button" class="period-tab" data-period="week">الأسبوع</button>
@@ -1072,7 +1173,7 @@
       <div class="top-listened-body" id="topListenedBody">
         <div class="top-track-info">
           <div id="topTrackTitle">جاري تجهيز التلاوة الأكثر استماعاً...</div>
-          <div class="top-track-sub" id="topTrackMeta">تُحسب التلاوة بعد 4 دقائق استماع أو اكتمال السورة</div>
+          <div class="top-track-sub" id="topTrackMeta">تُحسب التلاوة تلقائياً بعد مدة استماع مناسبة أو اكتمال السورة</div>
         </div>
         <button type="button" id="topPlayBtn" class="top-play-btn" style="display:none;">تشغيل ▶️</button>
       </div>
@@ -1080,57 +1181,75 @@
 
     <div class="quick-filters" id="quickFilters">
       <button type="button" class="filter-chip active" data-filter="all">الكل</button>
-      <button type="button" class="filter-chip" data-filter="top70">🎚️ تعديل 70% (المعيقلي • العفاسي • فارس عباد)</button>
       <button type="button" class="filter-chip" data-filter="favs">⭐ في المفضلة</button>
     </div>
 
     <div class="search-box">
       <label for="reciterSearch">
-        <span>🔍 بحث سريع أو اختيار مباشر من القائمة</span>
-        <span>▼</span>
+        <span>🔍 بحث سريع عن قارئ أو رواية</span>
+        <span>⚡</span>
       </label>
       <div class="combo-wrap">
-        <span class="arrow-badge">▼</span>
         <input
           type="text"
           id="reciterSearch"
           class="picker-input"
-          list="reciterDatalist"
-          placeholder="اضغط هنا لعرض القراء أو اكتب اسم القارئ..."
+          placeholder="اكتب اسم القارئ أو الرواية للفلترة الفورية..."
           autocomplete="off"
         />
         <button type="button" id="clearSearchBtn" class="clear-btn" title="مسح البحث">مسح</button>
       </div>
-      <datalist id="reciterDatalist"></datalist>
     </div>
 
     <div class="controls">
       <div>
-        <label for="reciterSelect">
+        <label for="reciterPickerBtn">
           <span>🎙️ القارئ (مرتب أبجدياً)</span>
           <span class="count-pill" id="reciterCount">0</span>
         </label>
-        <select id="reciterSelect"></select>
+        <div class="modern-picker" id="reciterPicker">
+          <button type="button" id="reciterPickerBtn" class="modern-picker-btn">
+            <span class="modern-picker-text" id="reciterPickerLabel">🎙️ جاري تحميل القراء...</span>
+            <span class="modern-picker-chevron">▼</span>
+          </button>
+          <div class="modern-dropdown">
+            <div class="modern-dropdown-search-wrap">
+              <input type="text" id="reciterInnerSearch" class="modern-dropdown-search" placeholder="ابحث داخل القراء..." autocomplete="off" />
+            </div>
+            <div class="modern-options-list" id="reciterOptionsList"></div>
+          </div>
+        </div>
       </div>
+
       <div>
-        <label for="surahSelect">
+        <label for="surahPickerBtn">
           <span>📜 السورة</span>
+          <span class="count-pill" id="surahCountPill">114</span>
         </label>
-        <select id="surahSelect"></select>
+        <div class="modern-picker" id="surahPicker">
+          <button type="button" id="surahPickerBtn" class="modern-picker-btn">
+            <span class="modern-picker-text" id="surahPickerLabel">📜 1. سورة الفاتحة</span>
+            <span class="modern-picker-chevron">▼</span>
+          </button>
+          <div class="modern-dropdown">
+            <div class="modern-dropdown-search-wrap">
+              <input type="text" id="surahInnerSearch" class="modern-dropdown-search" placeholder="ابحث باسم أو رقم السورة..." autocomplete="off" />
+            </div>
+            <div class="modern-options-list" id="surahOptionsList"></div>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="player-box">
       <div class="player-top-bar">
         <span class="live-pill"><span class="live-dot"></span> <span id="playerStatePill">مشغل التلاوة</span></span>
-        <span class="audio-edit-pill" id="audioEditBadge">🎚️ تعديل صوتي: 10%</span>
       </div>
       <div class="now-playing" id="nowPlaying">⏳ جاري تحميل مكتبة القراء...</div>
       <div class="badges-row">
         <span class="info-badge" id="riwayaInfo">📚 الرواية: حفص عن عاصم</span>
         <span class="info-badge" id="surahNumberInfo">🔢 رقم السورة: 1</span>
         <span class="info-badge" id="orderInfo">🔤 الترتيب: أبجدي (أ - ي)</span>
-        <span class="info-badge" id="projectSpanInfo">⏳ تعديل وتنقية أصوات لأكثر من سنة</span>
       </div>
 
       <audio id="audioPlayer" preload="metadata"></audio>
@@ -1189,9 +1308,9 @@
 
     <div class="ajr-box">
       <div class="ajr-content">
-        <div class="ajr-title">🤲 لو عجبتك التلاوات واستفدت.. ادعُ لصاحبه وشاركه للأجر</div>
+        <div class="ajr-title">🤲 دعوة صادقة لي ولوالدي ولكل من شارك الخير</div>
         <div class="ajr-dua">
-          اللهم اجعل هذا العمل خالصاً لوجهك الكريم، واجعله صدقة جارية ورفعة في الميزان لصاحبه ولكل من سمع وشارك الخير 🌟
+          اللهم بارك في تعب السنين واجعل هذا العمل خالصاً لوجهك الكريم، واغفر لي ولوالدي وارحمهما كما ربياني صغيراً، واجعله صدقة جارية ونوراً في ميزاننا وميزان كل من سمع وشارك 🌟
         </div>
       </div>
       <button type="button" id="shareSiteBtn" class="share-btn">مشاركة للأجر ↗️</button>
@@ -1200,8 +1319,8 @@
     <div class="footer">
       <div class="support-box">
         <div class="support-text">
-          <div class="support-title">🛠️ لقيت أي خطأ في التلاوات أو حاجة محتاجة تتغير وتتظبط؟</div>
-          <div class="support-desc">كلمني فوراً لتغيير التلاوة وتظبيطها — تواصل معي بالضغط على اسم المستخدم ده 👇</div>
+          <div class="support-title">🛠️ لقيت ملاحظة أو حاجة محتاجة تتظبط في الموقع؟</div>
+          <div class="support-desc">تواصل معي مباشرة لأي ملاحظة أو اقتراح يطوّر التجربة 👇</div>
         </div>
         <a
           class="telegram-btn"
@@ -1220,110 +1339,41 @@
 
   <script>
     const MP3QURAN_API = "https://mp3quran.net/api/v3/reciters?language=ar";
-    const MIN_LISTEN_SECONDS = 4 * 60; // 4 دقائق استماع متواصل
-
-    // اختياري: ضع هنا رابط Firestore REST API الخاص بمشروعك إذا أردت مشاركة العداد عالمياً
-    // مثال: "https://firestore.googleapis.com/v1/projects/YOUR_PROJECT_ID/databases/(default)/documents"
+    const MIN_LISTEN_SECONDS = 4 * 60;
     const FIRESTORE_REST_BASE = "";
 
     const STORAGE_KEYS = {
       USER: "quran_library_user_v1",
       FAVS: "quran_library_favs_v1",
       LAST: "quran_library_last_v1",
-      VISITS: "quran_library_visits_v1",
       POPULAR: "quran_library_popular_v1"
     };
 
     const dailyItems = [
       {
         badge: "📖 وردك اليومي",
-        text: "ولو صفحة واحدة بتدبّر كل يوم كفيلة تفتح في قلبك باب طمأنينة ونور لا ينقطع 🌿✨",
+        text: "ولو صفحة واحدة بتدبّر كل يوم كفيلة تفتح في قلبك باب طمأنينة ونور لا ينقطع، وتجعل تعبك وأيامك مليئة بالبركة 🌿✨",
         note: "اجعل للقرآن نصيباً ثابتاً مهما انشغلت"
       },
       {
-        badge: "🤲 دعاء مستجاب",
-        text: "اللهم ارزقنا لذة النظر إلى وجهك الكريم، واجعل القرآن ربيع قلوبنا ونور صدورنا وجلاء أحزاننا 🤲🌙",
-        note: "دعاء مأثور للسكينة والبركة"
+        badge: "🤲 دعاء لي ولوالدي",
+        text: "اللهم اجعل هذا الجهد خالصاً لوجهك الكريم، واغفر لي ولوالدي وألبسهما ثوب الصحة والعافية والرضا والطمأنينة 🤲🌙",
+        note: "دعاء للوالدين ولصاحب العمل ولكل من يستمع"
       },
       {
         badge: "🎧 رفيق الاستماع",
-        text: "اسمع التلاوة وأنت حاضر القلب؛ فالقرآن لا يُسمع بالأذن فقط، بل يُستقبل بالقلب الخاشع 💚📖",
+        text: "اسمع التلاوة وأنت حاضر القلب؛ فالقرآن لا يُسمع بالأذن فقط، بل يُستقبل بالقلب الخاشع ويجبر خاطر صاحبه 💚📖",
         note: "تأمل في المعاني أثناء الاستماع"
       },
       {
-        badge: "🌟 تذكير بالورد",
-        text: "لا تهجر وردك اليومي في الأيام الصعبة؛ ففي الورد ثبات، وفي الآيات طمأنينة، وفي الذكر حياة ✨🕊️",
-        note: "القليل الدائم خير من الكثير المنقطع"
+        badge: "🌟 ثمرة الصبر والتعب",
+        text: "ما تعبت يداك أو صبر قلبك على حلمٍ طيب إلا وكتب الله لك فيه خيراً ورفعة؛ استمر واجعل نيتك خالصة لله ✨🕊️",
+        note: "ثمرة الصبر والعمل المستمر"
       },
       {
         badge: "🤲 دعاء للوالدين والأحبة",
-        text: "اللهم اغفر لنا ولوالدينا ولأحبابنا، واجمعنا جميعاً في جنات النعيم على سرر متقابلين 🌸🤲",
-        note: "اذكر من تحب بدعوة صادقة"
-      },
-      {
-        badge: "💎 نور القرآن",
-        text: "ما أُغلق باب في وجه عبد إلا وفتح الله له خيراً منه؛ فاستعن بالله واملأ يومك بتلاوة كتابه ☀️📖",
-        note: "رسالة طمأنينة لقلبك اليوم"
-      },
-      {
-        badge: "🕊️ سكينة القلب",
-        text: "إذا ضاق صدرك وتعقّدت أمورك، فاجعل أول خطوتك آيات تُتلى وقلباً يوقن أن الله قريب لا يغفل 🌿🤲",
-        note: "بالقرآن تطمئن القلوب"
-      },
-      {
-        badge: "🌙 دعاء التوفيق والهداية",
-        text: "اللهم اهدنا فيمن هديت، وعافنا فيمن عافيت، وتولّنا فيمن تولّيت، وبارك لنا فيما أعطيت ✨🤲",
-        note: "دعاء جامع للخير والتوفيق"
-      },
-      {
-        badge: "📜 تدبّر الآيات",
-        text: "القرآن مائدة الله؛ كلما اقتربت منه ذقت من حلاوته ولطفه ما يُغنيك عن ضجيج الدنيا كلها 📖💎",
-        note: "قف مع آية تلامس واقعك اليوم"
-      },
-      {
-        badge: "🌱 بركة الوقت",
-        text: "دقائق قليلة تقضيها مع التلاوة أو الورد اليومي تبارك لك في سائر يومك وتعيد ترتيب قلبك من جديد 🍃⏰",
-        note: "البركة في الطاعة لا في كثرة الساعات"
-      },
-      {
-        badge: "🤲 دعاء تفريج الهم",
-        text: "اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والجبن والبخل، وضَلَع الدين وغلبة الرجال 🤲🌧️",
-        note: "دعاء نبوي عظيم لتفريج الكرب"
-      },
-      {
-        badge: "🎧 خشوع وتلاوة",
-        text: "اختر صوتاً يريح قلبك، واجعل سماعتك في أذنيك بداية لحظة صفاء بعيداً عن كل توتر وضوضاء 🎧🌌",
-        note: "لحظة صفاء لنفسك"
-      },
-      {
-        badge: "✨ نور الطريق",
-        text: "من جعل القرآن إمامه قاده إلى الجنة، ومن جعله وراء ظهره ساقه إلى الشقاء؛ فاجعله دائماً أمام عينيك وقلبك 📖🌟",
-        note: "رفيقك في الدنيا والآخرة"
-      },
-      {
-        badge: "🤲 دعاء حسن الخاتمة",
-        text: "اللهم أحسن عاقبتنا في الأمور كلها، وأجرنا من خزي الدنيا وعذاب الآخرة، واجعل خير أعمالنا خواتيمها 🌸🤲",
-        note: "اسأل الله الثبات وحسن الختام"
-      },
-      {
-        badge: "🌿 عودة للورد",
-        text: "حتى لو انقطعت أياماً عن وردك، ارجع ولا تلم نفسك؛ فباب الله مفتوح والصفحة الجديدة تبدأ الآن 💚📖",
-        note: "المهم أن تعود وتستمر"
-      },
-      {
-        badge: "☀️ بداية مشرقة",
-        text: "ابدأ يومك بتلاوة مباركة واستغفار صادق؛ فما افتُتح يوم بخير إلا وكان أهدى سبيلاً وأشرح صدراً ☀️✨",
-        note: "طاقة نور مع بداية يومك"
-      },
-      {
-        badge: "🤲 دعاء بالرزق والبركة",
-        text: "اللهم ارزقنا رزقاً حلالاً طيباً واسعاً مباركاً فيه، واغننا بفضلك عمن سواك يا أرحم الراحمين 🤲🌾",
-        note: "دعاء بالرزق الطيب والبركة"
-      },
-      {
-        badge: "💎 أجر المشاركة",
-        text: "كم من شخص سمع تلاوة بسبب مشاركتك فهداه الله أو طمأن قلبه؟ لا تستصغر كلمة خير أو رابطاً تنشره 🌟🤝",
-        note: "الدال على الخير كفاعله"
+        text: "اللهم ارحم والديّ واغفر لهما واجمعنا بهما في جنات النعيم، وبارك في كل من أحب الخير وشارك في نشره 🌸🤲",
+        note: "اذكر والديك ومن تحب بدعوة صادقة"
       }
     ];
 
@@ -1332,7 +1382,6 @@
       { name: "إدريس أبكر", riwaya: "حفص عن عاصم", server: "https://server6.mp3quran.net/abkr/", surahs: [] },
       { name: "سعد الغامدي", riwaya: "حفص عن عاصم", server: "https://server7.mp3quran.net/s_gmd/", surahs: [] },
       { name: "عبد الباسط عبد الصمد (المجود)", riwaya: "حفص عن عاصم", server: "https://server7.mp3quran.net/basit/Almusshaf-Al-Mojawwad/", surahs: [] },
-      { name: "عبد الله علي جابر", riwaya: "حفص عن عاصم", server: "https://download.quranicaudio.com/quran/abdullaah_alee_jaabir_studio/", surahs: [] },
       { name: "فارس عباد", riwaya: "حفص عن عاصم", server: "https://server8.mp3quran.net/frs_a/", surahs: [] },
       { name: "ماهر المعيقلي", riwaya: "حفص عن عاصم", server: "https://server12.mp3quran.net/maher/", surahs: [] },
       { name: "محمد صديق المنشاوي (المجود)", riwaya: "حفص عن عاصم", server: "https://server10.mp3quran.net/minsh/Almusshaf-Al-Mojawwad/", surahs: [] },
@@ -1359,6 +1408,9 @@
 
     let allReciters = [];
     let filteredReciters = [];
+    let currentSurahList = Array.from({ length: 114 }, (_, i) => i + 1);
+    let selectedReciterIndex = 0;
+    let selectedSurahNum = 1;
     let currentUrl = "";
     let currentSpotlightIndex = -1;
     let pendingResumeData = null;
@@ -1371,7 +1423,6 @@
     let accumulatedListenSeconds = 0;
 
     const userGreeting = document.getElementById("userGreeting");
-    const visitsBadge = document.getElementById("visitsBadge");
     const installAppBtn = document.getElementById("installAppBtn");
     const installGuide = document.getElementById("installGuide");
     const toggleLoginBtn = document.getElementById("toggleLoginBtn");
@@ -1392,11 +1443,19 @@
     const topPlayBtn = document.getElementById("topPlayBtn");
     const quickFilters = document.getElementById("quickFilters");
     const reciterSearch = document.getElementById("reciterSearch");
-    const reciterDatalist = document.getElementById("reciterDatalist");
     const clearSearchBtn = document.getElementById("clearSearchBtn");
-    const reciterSelect = document.getElementById("reciterSelect");
+    const reciterPicker = document.getElementById("reciterPicker");
+    const reciterPickerBtn = document.getElementById("reciterPickerBtn");
+    const reciterPickerLabel = document.getElementById("reciterPickerLabel");
+    const reciterInnerSearch = document.getElementById("reciterInnerSearch");
+    const reciterOptionsList = document.getElementById("reciterOptionsList");
     const reciterCount = document.getElementById("reciterCount");
-    const surahSelect = document.getElementById("surahSelect");
+    const surahPicker = document.getElementById("surahPicker");
+    const surahPickerBtn = document.getElementById("surahPickerBtn");
+    const surahPickerLabel = document.getElementById("surahPickerLabel");
+    const surahInnerSearch = document.getElementById("surahInnerSearch");
+    const surahOptionsList = document.getElementById("surahOptionsList");
+    const surahCountPill = document.getElementById("surahCountPill");
     const audioPlayer = document.getElementById("audioPlayer");
     const cpPlayBtn = document.getElementById("cpPlayBtn");
     const cpSeekBar = document.getElementById("cpSeekBar");
@@ -1408,7 +1467,6 @@
     const cpSleepSelect = document.getElementById("cpSleepSelect");
     const cpLoopBtn = document.getElementById("cpLoopBtn");
     const playerStatePill = document.getElementById("playerStatePill");
-    const audioEditBadge = document.getElementById("audioEditBadge");
     const nowPlaying = document.getElementById("nowPlaying");
     const riwayaInfo = document.getElementById("riwayaInfo");
     const surahNumberInfo = document.getElementById("surahNumberInfo");
@@ -1421,9 +1479,133 @@
     const favList = document.getElementById("favList");
     const shareSiteBtn = document.getElementById("shareSiteBtn");
 
+    function closeAllPickers(exceptPicker = null) {
+      [reciterPicker, surahPicker].forEach(picker => {
+        if (picker !== exceptPicker) picker.classList.remove("open");
+      });
+    }
+
+    reciterPickerBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !reciterPicker.classList.contains("open");
+      closeAllPickers(reciterPicker);
+      reciterPicker.classList.toggle("open", willOpen);
+      if (willOpen) {
+        reciterInnerSearch.value = "";
+        renderReciterOptions("");
+        reciterInnerSearch.focus();
+      }
+    });
+
+    surahPickerBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !surahPicker.classList.contains("open");
+      closeAllPickers(surahPicker);
+      surahPicker.classList.toggle("open", willOpen);
+      if (willOpen) {
+        surahInnerSearch.value = "";
+        renderSurahOptions("");
+        surahInnerSearch.focus();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".modern-picker")) {
+        closeAllPickers(null);
+      }
+    });
+
+    reciterInnerSearch.addEventListener("input", () => {
+      renderReciterOptions(reciterInnerSearch.value);
+    });
+
+    surahInnerSearch.addEventListener("input", () => {
+      renderSurahOptions(surahInnerSearch.value);
+    });
+
+    function renderReciterOptions(query = "") {
+      reciterOptionsList.innerHTML = "";
+      const normQ = normalizeArabicForSort(query.trim());
+
+      const entries = filteredReciters
+        .map((r, idx) => ({ r, idx }))
+        .filter(({ r }) => {
+          if (!normQ) return true;
+          return normalizeArabicForSort(r.name).includes(normQ) || normalizeArabicForSort(r.riwaya).includes(normQ);
+        });
+
+      if (!entries.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-fav";
+        empty.textContent = "لا يوجد قارئ مطابق";
+        reciterOptionsList.appendChild(empty);
+        return;
+      }
+
+      entries.forEach(({ r, idx }) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `modern-option-item${idx === selectedReciterIndex ? " active" : ""}`;
+        btn.innerHTML = `
+          <span class="modern-option-main">
+            <span>🎙️</span>
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.name}</span>
+          </span>
+          <span class="modern-option-sub">${r.riwaya}</span>
+          ${idx === selectedReciterIndex ? '<span class="modern-option-check">✓</span>' : ""}
+        `;
+        btn.addEventListener("click", () => {
+          selectedReciterIndex = idx;
+          closeAllPickers(null);
+          onReciterChange(true);
+        });
+        reciterOptionsList.appendChild(btn);
+      });
+    }
+
+    function renderSurahOptions(query = "") {
+      surahOptionsList.innerHTML = "";
+      const q = (query || "").trim();
+      const normQ = normalizeArabicForSort(q);
+
+      const list = currentSurahList.filter(num => {
+        if (!q) return true;
+        const name = surahNames[num - 1] || "";
+        return String(num).includes(q) || normalizeArabicForSort(name).includes(normQ);
+      });
+
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-fav";
+        empty.textContent = "لا توجد سورة مطابقة";
+        surahOptionsList.appendChild(empty);
+        return;
+      }
+
+      list.forEach(num => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `modern-option-item${num === selectedSurahNum ? " active" : ""}`;
+        btn.innerHTML = `
+          <span class="modern-option-main">
+            <span class="surah-num-badge">${num}</span>
+            <span>سورة ${surahNames[num - 1]}</span>
+          </span>
+          ${num === selectedSurahNum ? '<span class="modern-option-check">✓</span>' : ""}
+        `;
+        btn.addEventListener("click", () => {
+          selectedSurahNum = num;
+          surahPickerLabel.textContent = `📜 ${num}. سورة ${surahNames[num - 1]}`;
+          closeAllPickers(null);
+          loadTrack(true);
+        });
+        surahOptionsList.appendChild(btn);
+      });
+    }
+
     function setupPwaSupport() {
       try {
-        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#091020"/><circle cx="96" cy="96" r="62" fill="none" stroke="#38bdf8" stroke-width="6"/><text x="96" y="116" text-anchor="middle" font-size="68" fill="#fde047">📖</text></svg>`;
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#091526"/><circle cx="96" cy="96" r="62" fill="none" stroke="#38bdf8" stroke-width="6"/><text x="96" y="116" text-anchor="middle" font-size="68" fill="#fde047">📖</text></svg>`;
         const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
 
         const appleLink = document.createElement("link");
@@ -1437,8 +1619,8 @@
           start_url: "./",
           scope: "./",
           display: "standalone",
-          background_color: "#040812",
-          theme_color: "#040812",
+          background_color: "#06101d",
+          theme_color: "#06101d",
           icons: [
             {
               src: iconUrl,
@@ -1626,24 +1808,9 @@
         topPlayBtn.onclick = () => playSpecificTrack(best, 0);
       } else {
         topTrackTitle.textContent = `لا توجد تلاوة مؤهلة مسجلة بعد في (${periodLabel})`;
-        topTrackMeta.textContent = `تُحسب التلاوة تلقائياً بعد 4 دقائق استماع متواصل أو اكتمال السورة القصيرة`;
+        topTrackMeta.textContent = `تُحسب التلاوة تلقائياً بعد مدة استماع مناسبة أو اكتمال السورة`;
         topPlayBtn.style.display = "none";
       }
-    }
-
-    function isTop70Reciter(reciterName) {
-      const n = reciterName || "";
-      return (
-        n.includes("المعيقلي") ||
-        n.includes("مشاري") ||
-        n.includes("العفاسي") ||
-        n.includes("فارس عباد") ||
-        n.includes("فارس عبّاد")
-      );
-    }
-
-    function getReciterEditRatio(reciterName) {
-      return isTop70Reciter(reciterName) ? "70%" : "10%";
     }
 
     function sanitizeFileName(str) {
@@ -1661,18 +1828,22 @@
       return `${String(mins).padStart(2, "0")}:${secs}`;
     }
 
-    function updateSeekVisual() {
-      const pct = audioPlayer.duration
-        ? Math.min(100, Math.max(0, (audioPlayer.currentTime / audioPlayer.duration) * 100))
-        : 0;
-      cpSeekBar.value = pct;
-      cpSeekBar.style.setProperty("--seek-pct", `${pct}%`);
+    function setSeekVisualByPct(pct) {
+      const clamped = Math.min(100, Math.max(0, Number(pct) || 0));
+      cpSeekBar.value = clamped;
+      const trackWidth = cpSeekBar.clientWidth || 1;
+      const thumbWidth = 17;
+      const usableWidth = Math.max(1, trackWidth - thumbWidth);
+      const thumbCenterPx = (clamped / 100) * usableWidth + (thumbWidth / 2);
+      const visualPct = Math.min(100, Math.max(0, (thumbCenterPx / trackWidth) * 100));
+      cpSeekBar.style.setProperty("--seek-pct", `${visualPct}%`);
     }
 
-    function initVisitsCounter() {
-      const current = Number(localStorage.getItem(STORAGE_KEYS.VISITS) || "0") + 1;
-      localStorage.setItem(STORAGE_KEYS.VISITS, String(current));
-      visitsBadge.textContent = `👁️ الزيارات: ${current}`;
+    function updateSeekVisual() {
+      const pct = (isFinite(audioPlayer.duration) && audioPlayer.duration > 0)
+        ? (audioPlayer.currentTime / audioPlayer.duration) * 100
+        : 0;
+      setSeekVisualByPct(pct);
     }
 
     function getCurrentUser() {
@@ -1708,8 +1879,8 @@
     }
 
     function getCurrentTrackMeta() {
-      const reciter = filteredReciters[Number(reciterSelect.value)];
-      const surahNum = Number(surahSelect.value);
+      const reciter = filteredReciters[selectedReciterIndex];
+      const surahNum = Number(selectedSurahNum);
       if (!reciter || !surahNum) return null;
       const server = reciter.server.endsWith("/") ? reciter.server : reciter.server + "/";
       const url = `${server}${padThree(surahNum)}.mp3`;
@@ -1816,24 +1987,24 @@
         r => r.name === item.reciterName && r.riwaya === item.riwaya
       );
       if (matchIdx !== -1) {
-        reciterSelect.value = matchIdx;
+        selectedReciterIndex = matchIdx;
+        syncReciterButtonLabel();
         updateSurahDropdown(filteredReciters[matchIdx].surahs);
       }
       if (item.surahNum) {
-        surahSelect.value = item.surahNum;
+        selectedSurahNum = Number(item.surahNum);
+        surahPickerLabel.textContent = `📜 ${selectedSurahNum}. سورة ${surahNames[selectedSurahNum - 1]}`;
       }
 
       resetListenProgressForTrack();
       currentUrl = item.url;
       audioPlayer.src = currentUrl;
       audioPlayer.playbackRate = Number(cpSpeedSelect.value) || 1;
-      cpSeekBar.value = 0;
-      cpSeekBar.style.setProperty("--seek-pct", "0%");
+      setSeekVisualByPct(0);
       cpCurrentTime.textContent = "00:00";
       nowPlaying.textContent = `🎧 سورة ${item.surahName} — ${item.reciterName}`;
       riwayaInfo.textContent = `📚 الرواية / المصحف: ${item.riwaya}`;
       surahNumberInfo.textContent = `🔢 رقم السورة: ${item.surahNum}`;
-      audioEditBadge.textContent = `🎚️ تعديل صوتي: ${getReciterEditRatio(item.reciterName)}`;
       playerStatePill.textContent = "جاري التحميل";
       statusText.textContent = "⏳ جاري تجهيز التلاوة...";
       updateFavButtonState();
@@ -1845,6 +2016,7 @@
         if (resumeSeconds > 0 && resumeSeconds < audioPlayer.duration) {
           audioPlayer.currentTime = resumeSeconds;
         }
+        updateSeekVisual();
         audioPlayer.play().catch(() => {
           playerStatePill.textContent = "جاهز للتشغيل";
           statusText.textContent = "▶️ اضغط على زر التشغيل لبدء الاستماع.";
@@ -1892,21 +2064,19 @@
       return `${r.name} — ${r.riwaya}`;
     }
 
-    function populateDatalist(list) {
-      reciterDatalist.innerHTML = "";
-      list.forEach(r => {
-        const opt = document.createElement("option");
-        opt.value = formatReciterLabel(r);
-        reciterDatalist.appendChild(opt);
-      });
+    function syncReciterButtonLabel() {
+      const r = filteredReciters[selectedReciterIndex];
+      if (!r) {
+        reciterPickerLabel.textContent = activeFilter === "favs" ? "⭐ لا توجد قراءات في المفضلة" : "🎙️ لا يوجد قارئ مطابق";
+        return;
+      }
+      reciterPickerLabel.textContent = `🎙️ ${r.name} • ${r.riwaya}`;
     }
 
     function applyFiltersAndSearch(autoPlayOnSelect = false) {
       let baseList = allReciters;
 
-      if (activeFilter === "top70") {
-        baseList = allReciters.filter(r => isTop70Reciter(r.name));
-      } else if (activeFilter === "favs") {
+      if (activeFilter === "favs") {
         const favNames = new Set(getFavorites().map(f => `${f.reciterName}__${f.riwaya}`));
         baseList = allReciters.filter(r => favNames.has(`${r.name}__${r.riwaya}`));
       }
@@ -1917,7 +2087,6 @@
         return;
       }
 
-      const exactIdx = baseList.findIndex(r => formatReciterLabel(r) === val);
       const normVal = normalizeArabicForSort(val);
       const searched = baseList.filter(r =>
         normalizeArabicForSort(r.name).includes(normVal) ||
@@ -1925,82 +2094,64 @@
       );
 
       renderReciters(searched, autoPlayOnSelect);
-      if (exactIdx !== -1 && searched.length > 0) {
-        const idxInSorted = filteredReciters.findIndex(r => formatReciterLabel(r) === val);
-        if (idxInSorted !== -1) {
-          reciterSelect.value = idxInSorted;
-          onReciterChange(true);
-        }
-      }
     }
 
     function updateSurahDropdown(availableSurahs) {
-      const prevSurah = Number(surahSelect.value) || 1;
-      surahSelect.innerHTML = "";
-      const list = (availableSurahs && availableSurahs.length > 0)
-        ? availableSurahs
+      currentSurahList = (availableSurahs && availableSurahs.length > 0)
+        ? [...availableSurahs]
         : Array.from({ length: 114 }, (_, i) => i + 1);
 
-      list.forEach(num => {
-        const opt = document.createElement("option");
-        opt.value = num;
-        opt.textContent = `${num}. سورة ${surahNames[num - 1]}`;
-        surahSelect.appendChild(opt);
-      });
+      surahCountPill.textContent = currentSurahList.length;
 
-      if (list.includes(prevSurah)) {
-        surahSelect.value = prevSurah;
+      if (!currentSurahList.includes(selectedSurahNum)) {
+        selectedSurahNum = currentSurahList[0] || 1;
       }
+      surahPickerLabel.textContent = `📜 ${selectedSurahNum}. سورة ${surahNames[selectedSurahNum - 1]}`;
     }
 
     function renderReciters(list, autoPlayOnSelect = false) {
       filteredReciters = sortRecitersAlphabetically(list);
-      reciterSelect.innerHTML = "";
       reciterCount.textContent = filteredReciters.length;
 
       if (!filteredReciters.length) {
-        const opt = document.createElement("option");
-        opt.textContent = activeFilter === "favs" ? "لا توجد قراءات في المفضلة بعد" : "لا يوجد قارئ مطابق";
-        reciterSelect.appendChild(opt);
+        selectedReciterIndex = -1;
+        syncReciterButtonLabel();
         return;
       }
 
-      filteredReciters.forEach((r, idx) => {
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.textContent = formatReciterLabel(r);
-        reciterSelect.appendChild(opt);
-      });
-
+      if (selectedReciterIndex < 0 || selectedReciterIndex >= filteredReciters.length) {
+        selectedReciterIndex = 0;
+      }
+      syncReciterButtonLabel();
       onReciterChange(autoPlayOnSelect);
     }
 
     function onReciterChange(autoPlay = true) {
-      const reciter = filteredReciters[Number(reciterSelect.value)];
+      const reciter = filteredReciters[selectedReciterIndex];
       if (!reciter) return;
+      syncReciterButtonLabel();
       updateSurahDropdown(reciter.surahs);
       loadTrack(autoPlay);
     }
 
     function loadTrack(autoPlay = false) {
-      const reciter = filteredReciters[Number(reciterSelect.value)];
-      const surahNum = Number(surahSelect.value);
+      const reciter = filteredReciters[selectedReciterIndex];
+      const surahNum = Number(selectedSurahNum);
       if (!reciter || !surahNum) return;
 
       resetListenProgressForTrack();
       const server = reciter.server.endsWith("/") ? reciter.server : reciter.server + "/";
       currentUrl = `${server}${padThree(surahNum)}.mp3`;
+      surahPickerLabel.textContent = `📜 ${surahNum}. سورة ${surahNames[surahNum - 1]}`;
 
       audioPlayer.src = currentUrl;
       audioPlayer.playbackRate = Number(cpSpeedSelect.value) || 1;
-      cpSeekBar.value = 0;
-      cpSeekBar.style.setProperty("--seek-pct", "0%");
+      setSeekVisualByPct(0);
       cpCurrentTime.textContent = "00:00";
       cpDuration.textContent = "00:00";
       nowPlaying.textContent = `🎧 سورة ${surahNames[surahNum - 1]} — ${reciter.name}`;
       riwayaInfo.textContent = `📚 الرواية / المصحف: ${reciter.riwaya}`;
       surahNumberInfo.textContent = `🔢 رقم السورة: ${surahNum}`;
-      audioEditBadge.textContent = `🎚️ تعديل صوتي: ${getReciterEditRatio(reciter.name)}`;
       playerStatePill.textContent = "جاري التحميل";
       statusText.textContent = "⏳ جاري تجهيز التلاوة...";
 
@@ -2040,7 +2191,6 @@
 
         if (list.length > 0) {
           allReciters = sortRecitersAlphabetically(list);
-          populateDatalist(allReciters);
           statusText.textContent = `✅ تم تحميل ${allReciters.length} مصحف وقارئ مرتبين أبجدياً.`;
           applyFiltersAndSearch(false);
           return;
@@ -2048,7 +2198,6 @@
         throw new Error("Empty");
       } catch (e) {
         allReciters = sortRecitersAlphabetically(fallbackReciters);
-        populateDatalist(allReciters);
         statusText.textContent = "✅ تم تحميل قائمة القراء مرتبة أبجدياً.";
         applyFiltersAndSearch(false);
       }
@@ -2076,12 +2225,22 @@
     });
 
     cpSeekBar.addEventListener("input", () => {
-      if (!audioPlayer.duration) return;
       const pct = Number(cpSeekBar.value);
-      audioPlayer.currentTime = (pct / 100) * audioPlayer.duration;
-      cpSeekBar.style.setProperty("--seek-pct", `${pct}%`);
-      cpCurrentTime.textContent = formatTime(audioPlayer.currentTime);
+      setSeekVisualByPct(pct);
+      if (isFinite(audioPlayer.duration) && audioPlayer.duration > 0) {
+        const targetTime = (pct / 100) * audioPlayer.duration;
+        audioPlayer.currentTime = targetTime;
+        cpCurrentTime.textContent = formatTime(targetTime);
+      }
       lastTickTime = Date.now();
+    });
+
+    cpSeekBar.addEventListener("change", () => {
+      const pct = Number(cpSeekBar.value);
+      setSeekVisualByPct(pct);
+      if (isFinite(audioPlayer.duration) && audioPlayer.duration > 0) {
+        audioPlayer.currentTime = (pct / 100) * audioPlayer.duration;
+      }
     });
 
     cpVolBar.addEventListener("input", () => {
@@ -2174,19 +2333,18 @@
       applyFiltersAndSearch(false);
     });
 
-    reciterSelect.addEventListener("change", () => onReciterChange(true));
-    surahSelect.addEventListener("change", () => loadTrack(true));
-
     prevBtn.addEventListener("click", () => {
-      if (surahSelect.selectedIndex > 0) {
-        surahSelect.selectedIndex -= 1;
+      const pos = currentSurahList.indexOf(selectedSurahNum);
+      if (pos > 0) {
+        selectedSurahNum = currentSurahList[pos - 1];
         loadTrack(true);
       }
     });
 
     nextBtn.addEventListener("click", () => {
-      if (surahSelect.selectedIndex < surahSelect.options.length - 1) {
-        surahSelect.selectedIndex += 1;
+      const pos = currentSurahList.indexOf(selectedSurahNum);
+      if (pos !== -1 && pos < currentSurahList.length - 1) {
+        selectedSurahNum = currentSurahList[pos + 1];
         loadTrack(true);
       }
     });
@@ -2229,7 +2387,7 @@
     });
 
     shareSiteBtn.addEventListener("click", async () => {
-      const shareText = "مكتبة التلاوات القرآنية الشاملة — تلاوات منقاة بعناية وصوت نقي. شاركها للأجر وادعُ لصاحبها بالخير 🌟";
+      const shareText = "مكتبة التلاوات القرآنية الشاملة — استماع منظم وتلاوات مختارة بعناية. شاركها للأجر وادعُ لصاحبها ولوالديه 🌟";
       const shareUrl = window.location.href;
 
       if (navigator.share) {
@@ -2258,6 +2416,16 @@
 
     audioPlayer.addEventListener("loadedmetadata", () => {
       cpDuration.textContent = formatTime(audioPlayer.duration);
+      updateSeekVisual();
+    });
+
+    audioPlayer.addEventListener("durationchange", () => {
+      cpDuration.textContent = formatTime(audioPlayer.duration);
+      updateSeekVisual();
+    });
+
+    audioPlayer.addEventListener("seeked", () => {
+      cpCurrentTime.textContent = formatTime(audioPlayer.currentTime);
       updateSeekVisual();
     });
 
@@ -2305,6 +2473,7 @@
 
     audioPlayer.addEventListener("canplay", () => {
       cpDuration.textContent = formatTime(audioPlayer.duration);
+      updateSeekVisual();
       if (audioPlayer.paused) {
         playerStatePill.textContent = "جاهز للتشغيل";
       }
@@ -2322,8 +2491,9 @@
         resetListenProgressForTrack();
         return;
       }
-      if (surahSelect.selectedIndex < surahSelect.options.length - 1) {
-        surahSelect.selectedIndex += 1;
+      const pos = currentSurahList.indexOf(selectedSurahNum);
+      if (pos !== -1 && pos < currentSurahList.length - 1) {
+        selectedSurahNum = currentSurahList[pos + 1];
         loadTrack(true);
       } else {
         playerStatePill.textContent = "اكتملت التلاوة";
@@ -2338,7 +2508,6 @@
     });
 
     setupPwaSupport();
-    initVisitsCounter();
     renderUserUI();
     checkLastPlayedBanner();
     showRandomSpotlight();
