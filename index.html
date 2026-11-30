@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>طمأنينة — مكتبة تلاوات قرآنية منقاة</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #121821;
+      --surface-2: #18212e;
+      --text: #eef2f6;
+      --muted: #9aa7b8;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding: 20px;
+    }
+
+    .app {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      color: var(--accent);
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 2px;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      font-size: 1.02rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .recitation-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .recitation-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .recitation-item:hover {
+      border-color: rgba(45, 212, 191, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .recitation-item.active {
+      border-color: var(--accent);
+      background: rgba(45, 212, 191, 0.08);
+    }
+
+    .recitation-meta strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .recitation-meta span {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .play-pill {
+      background: var(--accent);
+      color: #06201d;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 7px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .player-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .now-playing {
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    audio {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 10px 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>طمأنينة</h1>
+        <p>مكتبة تلاوات قرآنية منقاة — تجربة هادئة بدون إعلانات أو قاعدة بيانات خارجية</p>
+      </div>
+      <div class="badge">تخزين محلي بالكامل</div>
+    </header>
+
+    <section class="panel player-box" aria-label="مشغل التلاوة">
+      <div class="panel-title">المشغل الصوتي</div>
+      <div class="now-playing" id="nowPlaying">اختر تلاوة للبدء</div>
+      <audio id="audioPlayer" controls preload="metadata"></audio>
+      <div class="controls-row">
+        <button class="btn" id="clearSavedBtn" type="button">مسح آخر تلاوة محفوظة</button>
+        <span class="note" id="storageStatus">يتم حفظ آخر تلاوة محلياً على جهازك فقط.</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="قائمة التلاوات">
+      <div class="panel-title">التلاوات المتاحة</div>
+      <div class="recitation-list" id="recitation
