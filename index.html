@@ -3,91 +3,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>طمأنينة — مكتبة تلاوات قرآنية منقاة</title>
+  <title>طمأنينة — مكتبة القرآن الصوتية</title>
   <style>
     :root {
-      --bg: #0b0f14;
-      --surface: #121821;
-      --surface-2: #18212e;
-      --text: #eef2f6;
-      --muted: #9aa7b8;
-      --accent: #2dd4bf;
-      --accent-soft: rgba(45, 212, 191, 0.14);
-      --border: rgba(255, 255, 255, 0.08);
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --emerald: #34d399;
+      --border: rgba(148, 163, 184, 0.16);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      line-height: 1.65;
+      line-height: 1.7;
       padding: 20px;
     }
 
-    .app {
-      max-width: 780px;
+    .container {
+      max-width: 860px;
       margin: 0 auto;
     }
 
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 20px 22px;
-      background: var(--surface);
+    .header {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      margin-bottom: 18px;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
     }
 
-    .brand h1 {
-      font-size: 1.5rem;
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .logo-box {
+      width: 58px;
+      height: 58px;
+      min-width: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(52, 211, 153, 0.12));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-tag {
+      display: inline-block;
       color: var(--accent);
-      letter-spacing: 0.2px;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
     }
 
-    .brand p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 2px;
+    .craft-highlight {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      font-size: 0.95rem;
     }
 
-    .badge {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(45, 212, 191, 0.28);
-      padding: 6px 12px;
+    .info-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--gold);
+      font-size: 0.85rem;
     }
 
     .panel {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 22px;
-      margin-bottom: 18px;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
     }
 
-    .panel-title {
-      font-size: 1.02rem;
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-
-    .recitation-list {
-      display: grid;
+    .row {
+      display: flex;
       gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    input, select, button {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #06121e;
+      font-weight: 700;
+      border: none;
     }
 
     .recitation-item {
@@ -95,118 +123,22 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .recitation-item:hover {
-      border-color: rgba(45, 212, 191, 0.45);
-      transform: translateY(-1px);
-    }
-
-    .recitation-item.active {
-      border-color: var(--accent);
-      background: rgba(45, 212, 191, 0.08);
-    }
-
-    .recitation-meta strong {
-      display: block;
-      font-size: 1rem;
-    }
-
-    .recitation-meta span {
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    .play-pill {
-      background: var(--accent);
-      color: #06201d;
-      font-weight: 700;
-      font-size: 0.84rem;
-      padding: 7px 14px;
-      border-radius: 10px;
-      white-space: nowrap;
-    }
-
-    .player-box {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .now-playing {
-      font-size: 0.95rem;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    audio {
-      width: 100%;
+      padding: 12px 14px;
       border-radius: 12px;
-    }
-
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 4px;
-    }
-
-    .btn {
-      background: var(--surface-2);
-      color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.88rem;
+      margin-top: 10px;
+      background: rgba(15, 23, 42, 0.65);
     }
 
-    .btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .note {
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.84rem;
-      padding: 10px 0 4px;
-    }
+    .muted { color: var(--muted); font-size: 0.9rem; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div class="brand">
-        <h1>طمأنينة</h1>
-        <p>مكتبة تلاوات قرآنية منقاة — تجربة هادئة بدون إعلانات أو قاعدة بيانات خارجية</p>
-      </div>
-      <div class="badge">تخزين محلي بالكامل</div>
-    </header>
-
-    <section class="panel player-box" aria-label="مشغل التلاوة">
-      <div class="panel-title">المشغل الصوتي</div>
-      <div class="now-playing" id="nowPlaying">اختر تلاوة للبدء</div>
-      <audio id="audioPlayer" controls preload="metadata"></audio>
-      <div class="controls-row">
-        <button class="btn" id="clearSavedBtn" type="button">مسح آخر تلاوة محفوظة</button>
-        <span class="note" id="storageStatus">يتم حفظ آخر تلاوة محلياً على جهازك فقط.</span>
-      </div>
-    </section>
-
-    <section class="panel" aria-label="قائمة التلاوات">
-      <div class="panel-title">التلاوات المتاحة</div>
-      <div class="recitation-list" id="recitation
+  <div class="container">
+    <header class="header">
+      <div class="brand-row">
+        <div class="logo-box" aria-label="شعار طمأنينة">
+          <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 5L39 13V25.5C39 34.4 32.6 41.4 24 44C15.4 41.4 9 34.4 9 25.5V13L24 5Z" stroke="#fbbf24" stroke-width="2.2" fill="rgba(251, 191, 36, 0.08)"/>
+            <path d="M24 14C19.8 14 16.5 17.3 16.5 21.5C16.5 25.7 19.8 29 24 29C25.8 29 27.5 28.4 28.8 27.3C25.6 27.6 22.8 25.1 22.8 21.8C22.8 18.8 24.9 16.3 27.8 15.7C26.7 14.6 25.4 14 24 14Z" fill="#38bdf8"/>
+            <path d="M15 33.5C18.5 31.2 21.2 31.2 24 33.5C26.8 35.8 29.5 35.8 33 33.5" stroke="#34d399" stroke-width="2
