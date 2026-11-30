@@ -12,11 +12,11 @@
   <link rel="dns-prefetch" href="https://mp3quran.net">
   <style>
     :root {
-      --bg-main: #06101d;
-      --bg-card: #0e1e33;
-      --bg-surface: #091526;
-      --bg-hover: #172e4c;
-      --border: #213c5e;
+      --bg-main: #071220;
+      --bg-card: #0e1d30;
+      --bg-surface: #0a1524;
+      --bg-hover: #162b45;
+      --border: #203754;
       --accent: #38bdf8;
       --accent-dark: #0284c7;
       --accent-soft: rgba(56, 189, 248, 0.14);
@@ -44,7 +44,6 @@
       position: relative;
     }
 
-    /* خلفية زخرفية مدمجة متحركة بهدوء بدون الحاجة لرفع ملف خارجي */
     .animated-bg {
       position: fixed;
       inset: 0;
@@ -52,18 +51,10 @@
       overflow: hidden;
       pointer-events: none;
       background-color: var(--bg-main);
-    }
-
-    .animated-bg-pattern {
-      position: absolute;
-      inset: -8%;
-      background-color: #071426;
-      background-image:
-        radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.12), transparent 55%),
-        radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.07), transparent 50%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2338bdf8' stroke-opacity='0.11' stroke-width='1'%3E%3Cpolygon points='60,8 106,34 106,86 60,112 14,86 14,34'/%3E%3Cpolygon points='60,22 92,40 92,80 60,98 28,80 28,40'/%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3Cline x1='60' y1='8' x2='60' y2='22'/%3E%3Cline x1='60' y1='98' x2='60' y2='112'/%3E%3Cline x1='14' y1='34' x2='28' y2='40'/%3E%3Cline x1='92' y1='80' x2='106' y2='86'/%3E%3Cline x1='106' y1='34' x2='92' y2='40'/%3E%3Cline x1='28' y1='80' x2='14' y2='86'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: cover, cover, 120px 120px;
-      animation: bgDrift 24s ease-in-out infinite alternate;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      animation: bgDrift 26s ease-in-out infinite alternate;
       will-change: transform;
     }
 
@@ -72,8 +63,8 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(4, 10, 20, 0.35) 0%,
-        rgba(4, 10, 20, 0.62) 100%
+        rgba(5, 13, 24, 0.32) 0%,
+        rgba(5, 13, 24, 0.52) 100%
       );
     }
 
@@ -82,25 +73,25 @@
         transform: scale(1.02) translate3d(0%, 0%, 0);
       }
       50% {
-        transform: scale(1.06) translate3d(-1.5%, -1%, 0);
+        transform: scale(1.06) translate3d(-1%, -0.8%, 0);
       }
       100% {
-        transform: scale(1.03) translate3d(1.5%, 1%, 0);
+        transform: scale(1.03) translate3d(1%, 0.8%, 0);
       }
     }
 
     .container {
       max-width: 780px;
       margin: 0 auto;
-      background: linear-gradient(180deg, rgba(13, 27, 46, 0.88) 0%, rgba(9, 19, 34, 0.93) 100%);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(13, 26, 44, 0.85) 0%, rgba(10, 20, 35, 0.9) 100%);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border-radius: 24px;
       padding: 22px;
       box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
       border: 1px solid var(--border);
       position: relative;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .container::before {
@@ -110,6 +101,7 @@
       right: 0;
       left: 0;
       height: 3px;
+      border-radius: 24px 24px 0 0;
       background: linear-gradient(90deg, var(--accent-dark), var(--accent), var(--gold-bright), var(--emerald));
     }
 
@@ -319,7 +311,7 @@
 
     .spotlight-text {
       font-size: 14px;
-      line-height: 1.8;
+      line-height: 1.85;
       color: var(--text-main);
       font-weight: 600;
     }
@@ -428,16 +420,6 @@
       border-color: rgba(56, 189, 248, 0.45);
     }
 
-    .search-box {
-      margin-bottom: 16px;
-    }
-
-    .combo-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
     .controls {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -479,22 +461,6 @@
       transition: all 0.2s ease;
     }
 
-    input.picker-input {
-      padding-left: 64px;
-    }
-
-    .clear-btn {
-      position: absolute;
-      left: 8px;
-      width: auto;
-      padding: 5px 10px;
-      font-size: 12px;
-      background: var(--bg-hover);
-      color: var(--text-sub);
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
     input, select {
       background: var(--bg-surface);
       color: var(--text-main);
@@ -506,159 +472,103 @@
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
 
-    /* قوائم عصرية داخلية بدل شكل الـ select التقليدي */
-    .modern-picker {
+    .custom-select-box {
       position: relative;
+      width: 100%;
     }
 
-    .modern-picker-btn {
+    .custom-select-trigger {
       width: 100%;
-      background: linear-gradient(180deg, rgba(16, 31, 52, 0.96) 0%, rgba(9, 20, 36, 0.98) 100%);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 14px;
       padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 13.5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       text-align: right;
-      font-weight: 700;
-      font-size: 13.5px;
+      cursor: pointer;
     }
 
-    .modern-picker-btn:hover {
-      border-color: rgba(56, 189, 248, 0.5);
-      background: linear-gradient(180deg, rgba(22, 42, 70, 0.98) 0%, rgba(12, 25, 44, 0.98) 100%);
-      filter: none;
-    }
-
-    .modern-picker-text {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      flex: 1;
-    }
-
-    .modern-picker-chevron {
-      color: var(--accent);
-      font-size: 12px;
-      transition: transform 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .modern-picker.open .modern-picker-chevron {
-      transform: rotate(180deg);
-    }
-
-    .modern-dropdown {
+    .custom-select-dropdown {
       display: none;
       position: absolute;
       top: calc(100% + 6px);
       right: 0;
       left: 0;
-      z-index: 40;
-      background: #091526;
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      border-radius: 16px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72);
+      z-index: 120;
+      background: var(--bg-card);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
       overflow: hidden;
     }
 
-    .modern-picker.open .modern-dropdown {
+    .custom-select-box.open .custom-select-dropdown {
       display: block;
     }
 
-    .modern-dropdown-search-wrap {
-      padding: 9px;
+    .custom-select-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px;
       border-bottom: 1px solid var(--border);
-      background: #060f1c;
-    }
-
-    .modern-dropdown-search {
-      padding: 8px 11px;
-      font-size: 12.5px;
-      border-radius: 10px;
       background: var(--bg-surface);
     }
 
-    .modern-options-list {
-      max-height: 245px;
+    .custom-select-search {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .custom-select-clear {
+      width: auto;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      background: var(--bg-hover);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+    }
+
+    .custom-select-list {
+      max-height: 250px;
       overflow-y: auto;
       padding: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .modern-option-item {
-      width: 100%;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 11px;
-      padding: 9px 11px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      text-align: right;
-      color: var(--text-sub);
+    .custom-select-option {
+      padding: 10px 12px;
+      border-radius: 10px;
       font-size: 13px;
-      font-weight: 600;
-    }
-
-    .modern-option-item:hover {
-      background: rgba(56, 189, 248, 0.11);
-      border-color: rgba(56, 189, 248, 0.25);
       color: var(--text-main);
-      filter: none;
+      cursor: pointer;
+      line-height: 1.5;
     }
 
-    .modern-option-item.active {
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(251, 191, 36, 0.1));
-      border-color: rgba(56, 189, 248, 0.48);
-      color: #ffffff;
+    .custom-select-option:hover {
+      background: var(--bg-hover);
     }
 
-    .modern-option-main {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .surah-num-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 28px;
-      height: 24px;
-      padding: 0 6px;
-      border-radius: 8px;
-      background: rgba(56, 189, 248, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+    .custom-select-option.selected {
+      background: var(--accent-soft);
       color: var(--accent);
-      font-size: 11.5px;
       font-weight: bold;
-      flex-shrink: 0;
-    }
-
-    .modern-option-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .modern-option-check {
-      color: var(--gold-bright);
-      font-size: 13px;
-      font-weight: bold;
-      flex-shrink: 0;
     }
 
     .player-box {
-      background: linear-gradient(165deg, #0e1e33 0%, #07111e 100%);
+      background: linear-gradient(165deg, #0e1d30 0%, #07111e 100%);
       border: 1px solid rgba(56, 189, 248, 0.3);
       border-radius: 20px;
       padding: 20px;
@@ -1104,8 +1014,7 @@
   </style>
 </head>
 <body>
-  <div class="animated-bg" aria-hidden="true">
-    <div class="animated-bg-pattern"></div>
+  <div class="animated-bg" id="animatedBg" aria-hidden="true">
     <div class="animated-bg-overlay"></div>
   </div>
 
@@ -1154,11 +1063,11 @@
 
     <div class="daily-spotlight">
       <div class="spotlight-top">
-        <span class="spotlight-tag" id="spotlightBadge">📖 وردك اليومي</span>
+        <span class="spotlight-tag" id="spotlightBadge">🤲 دعاء من القرآن</span>
         <button type="button" id="refreshSpotlightBtn" class="refresh-quote-btn">رسالة جديدة ✨</button>
       </div>
-      <div class="spotlight-text" id="spotlightText">جاري تجهيز رسالة اليوم...</div>
-      <div class="spotlight-note" id="spotlightNote">يتجدد تلقائياً مع كل دخول للموقع</div>
+      <div class="spotlight-text" id="spotlightText">جاري تجهيز الرسالة...</div>
+      <div class="spotlight-note" id="spotlightNote">يتجدد عشوائياً مع كل دخول ومع كل ضغطة على رسالة جديدة</div>
     </div>
 
     <div class="top-listened-card">
@@ -1184,60 +1093,38 @@
       <button type="button" class="filter-chip" data-filter="favs">⭐ في المفضلة</button>
     </div>
 
-    <div class="search-box">
-      <label for="reciterSearch">
-        <span>🔍 بحث سريع عن قارئ أو رواية</span>
-        <span>⚡</span>
-      </label>
-      <div class="combo-wrap">
-        <input
-          type="text"
-          id="reciterSearch"
-          class="picker-input"
-          placeholder="اكتب اسم القارئ أو الرواية للفلترة الفورية..."
-          autocomplete="off"
-        />
-        <button type="button" id="clearSearchBtn" class="clear-btn" title="مسح البحث">مسح</button>
-      </div>
-    </div>
-
     <div class="controls">
       <div>
-        <label for="reciterPickerBtn">
+        <label for="customReciterTrigger">
           <span>🎙️ القارئ (مرتب أبجدياً)</span>
           <span class="count-pill" id="reciterCount">0</span>
         </label>
-        <div class="modern-picker" id="reciterPicker">
-          <button type="button" id="reciterPickerBtn" class="modern-picker-btn">
-            <span class="modern-picker-text" id="reciterPickerLabel">🎙️ جاري تحميل القراء...</span>
-            <span class="modern-picker-chevron">▼</span>
+        <div class="custom-select-box" id="customReciterBox">
+          <button type="button" class="custom-select-trigger" id="customReciterTrigger">
+            <span id="customReciterLabel">اختر القارئ...</span>
+            <span>▼</span>
           </button>
-          <div class="modern-dropdown">
-            <div class="modern-dropdown-search-wrap">
-              <input type="text" id="reciterInnerSearch" class="modern-dropdown-search" placeholder="ابحث داخل القراء..." autocomplete="off" />
+          <div class="custom-select-dropdown" id="customReciterDropdown">
+            <div class="custom-select-search-wrap">
+              <input
+                type="text"
+                id="dropdownSearchInput"
+                class="custom-select-search"
+                placeholder="اكتب اسم القارئ للفلترة (اختياري)..."
+                autocomplete="off"
+              />
+              <button type="button" id="dropdownClearBtn" class="custom-select-clear">مسح</button>
             </div>
-            <div class="modern-options-list" id="reciterOptionsList"></div>
+            <div class="custom-select-list" id="customReciterList"></div>
           </div>
         </div>
       </div>
 
       <div>
-        <label for="surahPickerBtn">
+        <label for="surahSelect">
           <span>📜 السورة</span>
-          <span class="count-pill" id="surahCountPill">114</span>
         </label>
-        <div class="modern-picker" id="surahPicker">
-          <button type="button" id="surahPickerBtn" class="modern-picker-btn">
-            <span class="modern-picker-text" id="surahPickerLabel">📜 1. سورة الفاتحة</span>
-            <span class="modern-picker-chevron">▼</span>
-          </button>
-          <div class="modern-dropdown">
-            <div class="modern-dropdown-search-wrap">
-              <input type="text" id="surahInnerSearch" class="modern-dropdown-search" placeholder="ابحث باسم أو رقم السورة..." autocomplete="off" />
-            </div>
-            <div class="modern-options-list" id="surahOptionsList"></div>
-          </div>
-        </div>
+        <select id="surahSelect"></select>
       </div>
     </div>
 
@@ -1308,9 +1195,9 @@
 
     <div class="ajr-box">
       <div class="ajr-content">
-        <div class="ajr-title">🤲 دعوة صادقة لي ولوالدي ولكل من شارك الخير</div>
+        <div class="ajr-title">🤲 ابتغاء وجه الله وفي ميزان حسناتي أنا ووالديّ</div>
         <div class="ajr-dua">
-          اللهم بارك في تعب السنين واجعل هذا العمل خالصاً لوجهك الكريم، واغفر لي ولوالدي وارحمهما كما ربياني صغيراً، واجعله صدقة جارية ونوراً في ميزاننا وميزان كل من سمع وشارك 🌟
+          هذا العمل ابتغاء وجه الله الكريم، اللهم اجعله خالصاً لوجهك وفي ميزان حسناتي أنا ووالديّ، واحفظهما وبارك في عمرهما وألبسهما ثوب الصحة والعافية، واجعله نوراً وبركة لكل من استمع وشارك 🌟
         </div>
       </div>
       <button type="button" id="shareSiteBtn" class="share-btn">مشاركة للأجر ↗️</button>
@@ -1338,6 +1225,8 @@
   </div>
 
   <script>
+    const BACKGROUND_IMAGE_DATA_URL = "";
+
     const MP3QURAN_API = "https://mp3quran.net/api/v3/reciters?language=ar";
     const MIN_LISTEN_SECONDS = 4 * 60;
     const FIRESTORE_REST_BASE = "";
@@ -1346,35 +1235,65 @@
       USER: "quran_library_user_v1",
       FAVS: "quran_library_favs_v1",
       LAST: "quran_library_last_v1",
-      POPULAR: "quran_library_popular_v1"
+      POPULAR: "quran_library_popular_v1",
+      LAST_SPOTLIGHT: "quran_library_last_spotlight_v1"
     };
 
     const dailyItems = [
-      {
-        badge: "📖 وردك اليومي",
-        text: "ولو صفحة واحدة بتدبّر كل يوم كفيلة تفتح في قلبك باب طمأنينة ونور لا ينقطع، وتجعل تعبك وأيامك مليئة بالبركة 🌿✨",
-        note: "اجعل للقرآن نصيباً ثابتاً مهما انشغلت"
-      },
-      {
-        badge: "🤲 دعاء لي ولوالدي",
-        text: "اللهم اجعل هذا الجهد خالصاً لوجهك الكريم، واغفر لي ولوالدي وألبسهما ثوب الصحة والعافية والرضا والطمأنينة 🤲🌙",
-        note: "دعاء للوالدين ولصاحب العمل ولكل من يستمع"
-      },
-      {
-        badge: "🎧 رفيق الاستماع",
-        text: "اسمع التلاوة وأنت حاضر القلب؛ فالقرآن لا يُسمع بالأذن فقط، بل يُستقبل بالقلب الخاشع ويجبر خاطر صاحبه 💚📖",
-        note: "تأمل في المعاني أثناء الاستماع"
-      },
-      {
-        badge: "🌟 ثمرة الصبر والتعب",
-        text: "ما تعبت يداك أو صبر قلبك على حلمٍ طيب إلا وكتب الله لك فيه خيراً ورفعة؛ استمر واجعل نيتك خالصة لله ✨🕊️",
-        note: "ثمرة الصبر والعمل المستمر"
-      },
-      {
-        badge: "🤲 دعاء للوالدين والأحبة",
-        text: "اللهم ارحم والديّ واغفر لهما واجمعنا بهما في جنات النعيم، وبارك في كل من أحب الخير وشارك في نشره 🌸🤲",
-        note: "اذكر والديك ومن تحب بدعوة صادقة"
-      }
+      { badge: "🤲 دعاء من القرآن", text: "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.", note: "دعاء قرآني جامع للخير" },
+      { badge: "🤲 دعاء من القرآن", text: "ربنا لا تزغ قلوبنا بعد إذ هديتنا وهب لنا من لدنك رحمة إنك أنت الوهاب.", note: "دعاء قرآني للثبات على الهداية" },
+      { badge: "🤲 دعاء من القرآن", text: "ربنا هب لنا من أزواجنا وذرياتنا قرة أعين واجعلنا للمتقين إماماً.", note: "دعاء قرآني للذرية والسكينة" },
+      { badge: "🤲 دعاء من القرآن", text: "رب اشرح لي صدري ويسر لي أمري واحلل عقدة من لساني يفقهوا قولي.", note: "دعاء قرآني لتيسير الأمور وانشراح الصدر" },
+      { badge: "🤲 دعاء من القرآن", text: "ربنا أفرغ علينا صبراً وثبت أقدامنا وانصرنا على القوم الكافرين.", note: "دعاء قرآني للصبر والثبات" },
+      { badge: "🤲 دعاء من القرآن", text: "ربنا اغفر لنا ذنوبنا وإسرافنا في أمرنا وثبت أقدامنا.", note: "دعاء قرآني للمغفرة والثبات" },
+      { badge: "🤲 دعاء من القرآن", text: "رب اجعلني مقيم الصلاة ومن ذريتي ربنا وتقبل دعاء.", note: "دعاء قرآني للثبات في الصلاة" },
+      { badge: "🤲 دعاء من القرآن", text: "ربنا اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب.", note: "دعاء قرآني للوالدين" },
+      { badge: "🤲 دعاء من القرآن", text: "رب زدني علماً.", note: "دعاء قرآني لطلب العلم والزيادة" },
+      { badge: "🤲 دعاء من القرآن", text: "لا إله إلا أنت سبحانك إني كنت من الظالمين.", note: "دعاء قرآني لتفريج الكرب" },
+
+      { badge: "🌱 صحبة القرآن", text: "ما أجمل أن تعود إلى القرآن من جديد؛ ففيه يجد القلب طمأنينته التي يفتقدها وسط زحام الأيام.", note: "عودة صادقة إلى كتاب الله" },
+      { badge: "📖 نصيبك من القرآن", text: "اجعل لك نصيباً من القرآن قبل نهاية يومك، ولو آيات قليلة بتدبّر وحضور قلب.", note: "نصيب يومي من كلام الله" },
+      { badge: "✨ تذكير طيب", text: "لا تنس نصيبك اليوم من كتاب الله؛ فالقرآن ربيع القلب ونور الطريق.", note: "المداومة على تلاوة القرآن" },
+      { badge: "🤲 دعاء بالقرآن", text: "اللهم اجعل القرآن العظيم ربيع قلوبنا ونور صدورنا وجلاء أحزاننا وذهاب همومنا وغمومنا.", note: "دعاء بنور القرآن وطمأنينته" },
+      { badge: "📖 لا تهجر القرآن", text: "احذر هجر القرآن؛ فصحبته حياة للروح وسكينة للبيت وبركة في الوقت والعمل.", note: "حفظ صحبة القرآن" },
+      { badge: "🕊️ سنن التلاوة", text: "من سنن التلاوة الطهارة، واستقبال القبلة، والاستعاذة عند البدء، والترتيل مع الخشوع.", note: "آداب وسنن تعين على التدبّر" },
+      { badge: "🌿 سكون القلب", text: "عندما يثقل عليك الهم، افتح المصحف أو استمع لتلاوة هادئة؛ فكلام الله يشرح الصدر ويجبر الخاطر.", note: "القرآن سكينة في كل حال" },
+      { badge: "🤲 دعاء بالقرآن", text: "اللهم ذكرنا منه ما نسينا وعلمنا منه ما جهلنا وارزقنا تلاوته آناء الليل وأطراف النهار.", note: "دعاء للثبات والبركة" },
+      { badge: "✨ تعاهد التلاوة", text: "تلاوة قليلة مستمرة خير من انقطاع طويل؛ فداوم على تلاوتك مهما كثرت المشاغل.", note: "الاستمرار على ملازمة القرآن" },
+      { badge: "🤲 دعاء بالقرآن", text: "اللهم ارزقنا حفظ كتابك والعمل به واجعله حجة لنا لا علينا، واجعل هذا العمل ابتغاء وجهك وفي ميزان حسناتي أنا ووالدي.", note: "دعاء بالقبول والبركة" },
+
+      { badge: "🌙 حديث شريف", text: "حث النبي ﷺ على قراءة القرآن مبيناً أنه يأتي يوم القيامة شفيعاً لأصحابه.", note: "فضل قراءة القرآن وملازمته" },
+      { badge: "✨ حديث شريف", text: "بيّن النبي ﷺ أن خير الناس من تعلم القرآن وعلمه.", note: "فضل تعلم القرآن وتعليمه" },
+      { badge: "📖 حديث شريف", text: "بشّر النبي ﷺ الماهر بالقرآن بأنه مع السفرة الكرام البررة، ومن يقرؤه بمشقة وتعتعة فله أجران.", note: "الأجر العظيم للمجتهد في التلاوة" },
+      { badge: "🌿 حديث شريف", text: "أخبر النبي ﷺ أن بكل حرف من كتاب الله حسنة، والحسنة بعشر أمثالها.", note: "مضاعفة الأجر بكل حرف" },
+      { badge: "🕊️ حديث شريف", text: "شبّه النبي ﷺ المؤمن الذي يقرأ القرآن بالأترجة التي يطيب ريحها وطعمها.", note: "أثر القرآن في طهارة القلب واللسان" },
+      { badge: "🔄 حديث شريف", text: "أوصى النبي ﷺ بتعاهد القرآن ومراجعته حتى لا يتفلت من الحفظ.", note: "تعاهد القرآن ومراجعته" },
+      { badge: "⬆️ حديث شريف", text: "يُقال لصاحب القرآن يوم القيامة: اقرأ وارتقِ ورتّل فإن منزلتك عند آخر آية تقرؤها.", note: "رفعة أهل القرآن وملازميه" },
+      { badge: "💚 حديث شريف", text: "يأتي القرآن يوم القيامة وأهله الذين يعملون به، متقدماً بسورتي البقرة وآل عمران.", note: "العمل بما في القرآن" },
+      { badge: "🏡 حديث شريف", text: "ما اجتمع قوم في بيت من بيوت الله يتلون كتاب الله ويتدارسونه إلا نزلت عليهم السكينة وحفتهم الملائكة.", note: "السكينة عند تلاوة القرآن ومدارسته" },
+      { badge: "🧭 حديث شريف", text: "القرآن حجة لك أو عليك، ومن جعله أمامه قاده إلى الجنة.", note: "جعل القرآن إماماً ودليلاً" },
+
+      { badge: "👑 حديث شريف", text: "من قرأ القرآن وتعلم وعمل به أُلبس والداه يوم القيامة تاجاً من نور.", note: "بر الوالدين بصحبة القرآن" },
+      { badge: "📈 حديث شريف", text: "أخبر النبي ﷺ أن الله يرفع بهذا الكتاب أقواماً ويضع به آخرين.", note: "رفعة من يعظّم كتاب الله" },
+      { badge: "☁️ حديث شريف", text: "حث النبي ﷺ على قراءة سورتي البقرة وآل عمران لما فيهما من فضل عظيم يوم القيامة.", note: "فضل البقرة وآل عمران" },
+      { badge: "🛡️ حديث شريف", text: "نهى النبي ﷺ عن جعل البيوت كالقبور، وبيّن أن البيت الذي تُقرأ فيه البقرة لا يدخله الشيطان.", note: "تحصين البيت بسورة البقرة" },
+      { badge: "🌙 حديث شريف", text: "من قرأ بالآيتين من آخر سورة البقرة في ليلة كفتاه.", note: "من سنن الليل بالقرآن" },
+      { badge: "☀️ حديث شريف", text: "من قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين.", note: "من سنن يوم الجمعة" },
+      { badge: "🛌 حديث شريف", text: "سورة الملك ثلاثون آية تشفع لصاحبها حتى يُغفر له.", note: "مدارسة سورة الملك" },
+      { badge: "💎 حديث شريف", text: "أخبر النبي ﷺ أن سورة الإخلاص تعدل ثلث القرآن.", note: "فضل سورة الإخلاص" },
+      { badge: "🛡️ حديث شريف", text: "أرشد النبي ﷺ إلى قراءة الفلق والناس لما فيهما من التحصين العظيم.", note: "التحصن بالمعوذات" },
+      { badge: "🛌 حديث شريف", text: "كان النبي ﷺ إذا أوى إلى فراشه كل ليلة يجمع كفيه ويقرأ فيهما الإخلاص والمعوذتين ويمسح بهما ما استطاع.", note: "من سنن النوم بالقرآن" },
+
+      { badge: "🎶 حديث شريف", text: "ما أذن الله لشيء كإذنه لنبي حسن الصوت يتغنى بالقرآن ويجهر به.", note: "تحسين الصوت بالقرآن بخشوع" },
+      { badge: "🕊️ حديث شريف", text: "عندما كان يُقرأ القرآن في الليل تنزلت السكينة وحضرت الملائكة لتستمع.", note: "نزول السكينة وحضور الملائكة" },
+      { badge: "🏡 حديث شريف", text: "شبّه النبي ﷺ الذي ليس في جوفه شيء من القرآن بالبيت الخرب.", note: "إعمار القلب بالقرآن" },
+      { badge: "🔦 حديث شريف", text: "أوصى النبي ﷺ بتلاوة القرآن؛ فإنه نور في الأرض وذخر في السماء.", note: "القرآن نور وذخر" },
+      { badge: "🎧 حديث شريف", text: "كان النبي ﷺ يحب أن يستمع إلى القرآن من غيره بتدبّر وخشوع.", note: "أدب الاستماع للقرآن" },
+      { badge: "🌿 حديث شريف", text: "من هدي النبي ﷺ عند التلاوة الوقوف والتفاعل مع المعاني بسؤال الرحمة والتعوذ من العذاب.", note: "التدبّر أثناء التلاوة" },
+      { badge: "🌟 حديث شريف", text: "أخبر النبي ﷺ أن أهل القرآن هم أهل الله وخاصته.", note: "منزلة أهل القرآن" },
+      { badge: "🤲 حديث شريف", text: "من شغله القرآن وذكر الله عن المسألة أعطاه الله أفضل ما يُعطى السائلون.", note: "بركة الانشغال بالقرآن" },
+      { badge: "🕌 حديث شريف", text: "من قرأ آية الكرسي دبر كل صلاة مكتوبة لم يمنعه من دخول الجنة إلا الموت.", note: "من سنن أذكار ما بعد الصلاة" },
+      { badge: "🛟 حديث شريف", text: "كتاب الله فيه نبأ ما قبلكم وخبر ما بعدكم وحكم ما بينكم، وهو المخرج عند الفتن.", note: "الاعتصام بكتاب الله" }
     ];
 
     const fallbackReciters = [
@@ -1408,9 +1327,7 @@
 
     let allReciters = [];
     let filteredReciters = [];
-    let currentSurahList = Array.from({ length: 114 }, (_, i) => i + 1);
     let selectedReciterIndex = 0;
-    let selectedSurahNum = 1;
     let currentUrl = "";
     let currentSpotlightIndex = -1;
     let pendingResumeData = null;
@@ -1422,6 +1339,7 @@
     let lastTickTime = null;
     let accumulatedListenSeconds = 0;
 
+    const animatedBg = document.getElementById("animatedBg");
     const userGreeting = document.getElementById("userGreeting");
     const installAppBtn = document.getElementById("installAppBtn");
     const installGuide = document.getElementById("installGuide");
@@ -1442,20 +1360,14 @@
     const topTrackMeta = document.getElementById("topTrackMeta");
     const topPlayBtn = document.getElementById("topPlayBtn");
     const quickFilters = document.getElementById("quickFilters");
-    const reciterSearch = document.getElementById("reciterSearch");
-    const clearSearchBtn = document.getElementById("clearSearchBtn");
-    const reciterPicker = document.getElementById("reciterPicker");
-    const reciterPickerBtn = document.getElementById("reciterPickerBtn");
-    const reciterPickerLabel = document.getElementById("reciterPickerLabel");
-    const reciterInnerSearch = document.getElementById("reciterInnerSearch");
-    const reciterOptionsList = document.getElementById("reciterOptionsList");
+    const customReciterBox = document.getElementById("customReciterBox");
+    const customReciterTrigger = document.getElementById("customReciterTrigger");
+    const customReciterLabel = document.getElementById("customReciterLabel");
+    const dropdownSearchInput = document.getElementById("dropdownSearchInput");
+    const dropdownClearBtn = document.getElementById("dropdownClearBtn");
+    const customReciterList = document.getElementById("customReciterList");
     const reciterCount = document.getElementById("reciterCount");
-    const surahPicker = document.getElementById("surahPicker");
-    const surahPickerBtn = document.getElementById("surahPickerBtn");
-    const surahPickerLabel = document.getElementById("surahPickerLabel");
-    const surahInnerSearch = document.getElementById("surahInnerSearch");
-    const surahOptionsList = document.getElementById("surahOptionsList");
-    const surahCountPill = document.getElementById("surahCountPill");
+    const surahSelect = document.getElementById("surahSelect");
     const audioPlayer = document.getElementById("audioPlayer");
     const cpPlayBtn = document.getElementById("cpPlayBtn");
     const cpSeekBar = document.getElementById("cpSeekBar");
@@ -1479,133 +1391,18 @@
     const favList = document.getElementById("favList");
     const shareSiteBtn = document.getElementById("shareSiteBtn");
 
-    function closeAllPickers(exceptPicker = null) {
-      [reciterPicker, surahPicker].forEach(picker => {
-        if (picker !== exceptPicker) picker.classList.remove("open");
-      });
-    }
-
-    reciterPickerBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const willOpen = !reciterPicker.classList.contains("open");
-      closeAllPickers(reciterPicker);
-      reciterPicker.classList.toggle("open", willOpen);
-      if (willOpen) {
-        reciterInnerSearch.value = "";
-        renderReciterOptions("");
-        reciterInnerSearch.focus();
+    function applyBackgroundImage() {
+      const cleanUrl = (BACKGROUND_IMAGE_DATA_URL || "").trim();
+      if (cleanUrl) {
+        animatedBg.style.backgroundImage = `url("${cleanUrl}")`;
+      } else {
+        animatedBg.style.backgroundImage = "radial-gradient(circle at 25% 20%, rgba(56, 189, 248, 0.14), transparent 55%), radial-gradient(circle at 80% 75%, rgba(251, 191, 36, 0.1), transparent 55%)";
       }
-    });
-
-    surahPickerBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const willOpen = !surahPicker.classList.contains("open");
-      closeAllPickers(surahPicker);
-      surahPicker.classList.toggle("open", willOpen);
-      if (willOpen) {
-        surahInnerSearch.value = "";
-        renderSurahOptions("");
-        surahInnerSearch.focus();
-      }
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".modern-picker")) {
-        closeAllPickers(null);
-      }
-    });
-
-    reciterInnerSearch.addEventListener("input", () => {
-      renderReciterOptions(reciterInnerSearch.value);
-    });
-
-    surahInnerSearch.addEventListener("input", () => {
-      renderSurahOptions(surahInnerSearch.value);
-    });
-
-    function renderReciterOptions(query = "") {
-      reciterOptionsList.innerHTML = "";
-      const normQ = normalizeArabicForSort(query.trim());
-
-      const entries = filteredReciters
-        .map((r, idx) => ({ r, idx }))
-        .filter(({ r }) => {
-          if (!normQ) return true;
-          return normalizeArabicForSort(r.name).includes(normQ) || normalizeArabicForSort(r.riwaya).includes(normQ);
-        });
-
-      if (!entries.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty-fav";
-        empty.textContent = "لا يوجد قارئ مطابق";
-        reciterOptionsList.appendChild(empty);
-        return;
-      }
-
-      entries.forEach(({ r, idx }) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `modern-option-item${idx === selectedReciterIndex ? " active" : ""}`;
-        btn.innerHTML = `
-          <span class="modern-option-main">
-            <span>🎙️</span>
-            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.name}</span>
-          </span>
-          <span class="modern-option-sub">${r.riwaya}</span>
-          ${idx === selectedReciterIndex ? '<span class="modern-option-check">✓</span>' : ""}
-        `;
-        btn.addEventListener("click", () => {
-          selectedReciterIndex = idx;
-          closeAllPickers(null);
-          onReciterChange(true);
-        });
-        reciterOptionsList.appendChild(btn);
-      });
-    }
-
-    function renderSurahOptions(query = "") {
-      surahOptionsList.innerHTML = "";
-      const q = (query || "").trim();
-      const normQ = normalizeArabicForSort(q);
-
-      const list = currentSurahList.filter(num => {
-        if (!q) return true;
-        const name = surahNames[num - 1] || "";
-        return String(num).includes(q) || normalizeArabicForSort(name).includes(normQ);
-      });
-
-      if (!list.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty-fav";
-        empty.textContent = "لا توجد سورة مطابقة";
-        surahOptionsList.appendChild(empty);
-        return;
-      }
-
-      list.forEach(num => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `modern-option-item${num === selectedSurahNum ? " active" : ""}`;
-        btn.innerHTML = `
-          <span class="modern-option-main">
-            <span class="surah-num-badge">${num}</span>
-            <span>سورة ${surahNames[num - 1]}</span>
-          </span>
-          ${num === selectedSurahNum ? '<span class="modern-option-check">✓</span>' : ""}
-        `;
-        btn.addEventListener("click", () => {
-          selectedSurahNum = num;
-          surahPickerLabel.textContent = `📜 ${num}. سورة ${surahNames[num - 1]}`;
-          closeAllPickers(null);
-          loadTrack(true);
-        });
-        surahOptionsList.appendChild(btn);
-      });
     }
 
     function setupPwaSupport() {
       try {
-        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#091526"/><circle cx="96" cy="96" r="62" fill="none" stroke="#38bdf8" stroke-width="6"/><text x="96" y="116" text-anchor="middle" font-size="68" fill="#fde047">📖</text></svg>`;
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#0a1524"/><circle cx="96" cy="96" r="62" fill="none" stroke="#38bdf8" stroke-width="6"/><text x="96" y="116" text-anchor="middle" font-size="68" fill="#fde047">📖</text></svg>`;
         const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
 
         const appleLink = document.createElement("link");
@@ -1619,8 +1416,8 @@
           start_url: "./",
           scope: "./",
           display: "standalone",
-          background_color: "#06101d",
-          theme_color: "#06101d",
+          background_color: "#071220",
+          theme_color: "#071220",
           icons: [
             {
               src: iconUrl,
@@ -1664,7 +1461,6 @@
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      installAppBtn.textContent = "📲 تثبيت على الشاشة الرئيسية";
     });
 
     installAppBtn.addEventListener("click", async () => {
@@ -1672,7 +1468,6 @@
         deferredInstallPrompt.prompt();
         await deferredInstallPrompt.userChoice;
         deferredInstallPrompt = null;
-        installAppBtn.textContent = "📲 إضافة للشاشة الرئيسية";
         return;
       }
       installGuide.classList.toggle("open");
@@ -1878,9 +1673,13 @@
       updateFavButtonState();
     }
 
+    function getSelectedReciter() {
+      return filteredReciters[selectedReciterIndex] || null;
+    }
+
     function getCurrentTrackMeta() {
-      const reciter = filteredReciters[selectedReciterIndex];
-      const surahNum = Number(selectedSurahNum);
+      const reciter = getSelectedReciter();
+      const surahNum = Number(surahSelect.value);
       if (!reciter || !surahNum) return null;
       const server = reciter.server.endsWith("/") ? reciter.server : reciter.server + "/";
       const url = `${server}${padThree(surahNum)}.mp3`;
@@ -1988,12 +1787,11 @@
       );
       if (matchIdx !== -1) {
         selectedReciterIndex = matchIdx;
-        syncReciterButtonLabel();
+        customReciterLabel.textContent = formatReciterLabel(filteredReciters[matchIdx]);
         updateSurahDropdown(filteredReciters[matchIdx].surahs);
       }
       if (item.surahNum) {
-        selectedSurahNum = Number(item.surahNum);
-        surahPickerLabel.textContent = `📜 ${selectedSurahNum}. سورة ${surahNames[selectedSurahNum - 1]}`;
+        surahSelect.value = item.surahNum;
       }
 
       resetListenProgressForTrack();
@@ -2025,11 +1823,22 @@
     }
 
     function showRandomSpotlight() {
+      let excludeIdx = currentSpotlightIndex;
+      if (excludeIdx < 0) {
+        const saved = Number(localStorage.getItem(STORAGE_KEYS.LAST_SPOTLIGHT));
+        if (!Number.isNaN(saved) && saved >= 0 && saved < dailyItems.length) {
+          excludeIdx = saved;
+        }
+      }
+
       let nextIdx = Math.floor(Math.random() * dailyItems.length);
-      if (dailyItems.length > 1 && nextIdx === currentSpotlightIndex) {
+      if (dailyItems.length > 1 && nextIdx === excludeIdx) {
         nextIdx = (nextIdx + 1) % dailyItems.length;
       }
+
       currentSpotlightIndex = nextIdx;
+      localStorage.setItem(STORAGE_KEYS.LAST_SPOTLIGHT, String(nextIdx));
+
       const item = dailyItems[nextIdx];
       spotlightBadge.textContent = item.badge;
       spotlightText.textContent = item.text;
@@ -2064,15 +1873,6 @@
       return `${r.name} — ${r.riwaya}`;
     }
 
-    function syncReciterButtonLabel() {
-      const r = filteredReciters[selectedReciterIndex];
-      if (!r) {
-        reciterPickerLabel.textContent = activeFilter === "favs" ? "⭐ لا توجد قراءات في المفضلة" : "🎙️ لا يوجد قارئ مطابق";
-        return;
-      }
-      reciterPickerLabel.textContent = `🎙️ ${r.name} • ${r.riwaya}`;
-    }
-
     function applyFiltersAndSearch(autoPlayOnSelect = false) {
       let baseList = allReciters;
 
@@ -2081,7 +1881,7 @@
         baseList = allReciters.filter(r => favNames.has(`${r.name}__${r.riwaya}`));
       }
 
-      const val = reciterSearch.value.trim();
+      const val = dropdownSearchInput.value.trim();
       if (!val) {
         renderReciters(baseList, autoPlayOnSelect);
         return;
@@ -2097,52 +1897,76 @@
     }
 
     function updateSurahDropdown(availableSurahs) {
-      currentSurahList = (availableSurahs && availableSurahs.length > 0)
-        ? [...availableSurahs]
+      const prevSurah = Number(surahSelect.value) || 1;
+      surahSelect.innerHTML = "";
+      const list = (availableSurahs && availableSurahs.length > 0)
+        ? availableSurahs
         : Array.from({ length: 114 }, (_, i) => i + 1);
 
-      surahCountPill.textContent = currentSurahList.length;
+      list.forEach(num => {
+        const opt = document.createElement("option");
+        opt.value = num;
+        opt.textContent = `${num}. سورة ${surahNames[num - 1]}`;
+        surahSelect.appendChild(opt);
+      });
 
-      if (!currentSurahList.includes(selectedSurahNum)) {
-        selectedSurahNum = currentSurahList[0] || 1;
+      if (list.includes(prevSurah)) {
+        surahSelect.value = prevSurah;
       }
-      surahPickerLabel.textContent = `📜 ${selectedSurahNum}. سورة ${surahNames[selectedSurahNum - 1]}`;
     }
 
     function renderReciters(list, autoPlayOnSelect = false) {
       filteredReciters = sortRecitersAlphabetically(list);
       reciterCount.textContent = filteredReciters.length;
+      customReciterList.innerHTML = "";
 
       if (!filteredReciters.length) {
         selectedReciterIndex = -1;
-        syncReciterButtonLabel();
+        customReciterLabel.textContent = activeFilter === "favs"
+          ? "لا توجد قراءات في المفضلة بعد"
+          : "لا يوجد قارئ مطابق";
+        customReciterList.innerHTML = `<div class="custom-select-option">لا توجد نتائج مطابقة</div>`;
         return;
       }
 
       if (selectedReciterIndex < 0 || selectedReciterIndex >= filteredReciters.length) {
         selectedReciterIndex = 0;
       }
-      syncReciterButtonLabel();
+
+      filteredReciters.forEach((r, idx) => {
+        const item = document.createElement("div");
+        item.className = "custom-select-option" + (idx === selectedReciterIndex ? " selected" : "");
+        item.textContent = formatReciterLabel(r);
+        item.addEventListener("click", () => {
+          selectedReciterIndex = idx;
+          customReciterLabel.textContent = formatReciterLabel(r);
+          customReciterBox.classList.remove("open");
+          renderReciters(filteredReciters, false);
+          onReciterChange(true);
+        });
+        customReciterList.appendChild(item);
+      });
+
+      const current = getSelectedReciter();
+      customReciterLabel.textContent = current ? formatReciterLabel(current) : "اختر القارئ...";
       onReciterChange(autoPlayOnSelect);
     }
 
     function onReciterChange(autoPlay = true) {
-      const reciter = filteredReciters[selectedReciterIndex];
+      const reciter = getSelectedReciter();
       if (!reciter) return;
-      syncReciterButtonLabel();
       updateSurahDropdown(reciter.surahs);
       loadTrack(autoPlay);
     }
 
     function loadTrack(autoPlay = false) {
-      const reciter = filteredReciters[selectedReciterIndex];
-      const surahNum = Number(selectedSurahNum);
+      const reciter = getSelectedReciter();
+      const surahNum = Number(surahSelect.value);
       if (!reciter || !surahNum) return;
 
       resetListenProgressForTrack();
       const server = reciter.server.endsWith("/") ? reciter.server : reciter.server + "/";
       currentUrl = `${server}${padThree(surahNum)}.mp3`;
-      surahPickerLabel.textContent = `📜 ${surahNum}. سورة ${surahNames[surahNum - 1]}`;
 
       audioPlayer.src = currentUrl;
       audioPlayer.playbackRate = Number(cpSpeedSelect.value) || 1;
@@ -2202,6 +2026,31 @@
         applyFiltersAndSearch(false);
       }
     }
+
+    customReciterTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      customReciterBox.classList.toggle("open");
+      if (document.activeElement && document.activeElement.blur) {
+        document.activeElement.blur();
+      }
+    });
+
+    dropdownSearchInput.addEventListener("input", () => {
+      selectedReciterIndex = 0;
+      applyFiltersAndSearch(false);
+    });
+
+    dropdownClearBtn.addEventListener("click", () => {
+      dropdownSearchInput.value = "";
+      selectedReciterIndex = 0;
+      applyFiltersAndSearch(false);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!customReciterBox.contains(e.target)) {
+        customReciterBox.classList.remove("open");
+      }
+    });
 
     periodTabs.addEventListener("click", (e) => {
       const btn = e.target.closest(".period-tab");
@@ -2326,25 +2175,18 @@
 
     refreshSpotlightBtn.addEventListener("click", showRandomSpotlight);
 
-    reciterSearch.addEventListener("input", () => applyFiltersAndSearch(true));
-
-    clearSearchBtn.addEventListener("click", () => {
-      reciterSearch.value = "";
-      applyFiltersAndSearch(false);
-    });
+    surahSelect.addEventListener("change", () => loadTrack(true));
 
     prevBtn.addEventListener("click", () => {
-      const pos = currentSurahList.indexOf(selectedSurahNum);
-      if (pos > 0) {
-        selectedSurahNum = currentSurahList[pos - 1];
+      if (surahSelect.selectedIndex > 0) {
+        surahSelect.selectedIndex -= 1;
         loadTrack(true);
       }
     });
 
     nextBtn.addEventListener("click", () => {
-      const pos = currentSurahList.indexOf(selectedSurahNum);
-      if (pos !== -1 && pos < currentSurahList.length - 1) {
-        selectedSurahNum = currentSurahList[pos + 1];
+      if (surahSelect.selectedIndex < surahSelect.options.length - 1) {
+        surahSelect.selectedIndex += 1;
         loadTrack(true);
       }
     });
@@ -2387,7 +2229,7 @@
     });
 
     shareSiteBtn.addEventListener("click", async () => {
-      const shareText = "مكتبة التلاوات القرآنية الشاملة — استماع منظم وتلاوات مختارة بعناية. شاركها للأجر وادعُ لصاحبها ولوالديه 🌟";
+      const shareText = "مكتبة التلاوات القرآنية الشاملة — ابتغاء وجه الله وفي ميزان الحسنات. شاركها للأجر 🌟";
       const shareUrl = window.location.href;
 
       if (navigator.share) {
@@ -2491,9 +2333,8 @@
         resetListenProgressForTrack();
         return;
       }
-      const pos = currentSurahList.indexOf(selectedSurahNum);
-      if (pos !== -1 && pos < currentSurahList.length - 1) {
-        selectedSurahNum = currentSurahList[pos + 1];
+      if (surahSelect.selectedIndex < surahSelect.options.length - 1) {
+        surahSelect.selectedIndex += 1;
         loadTrack(true);
       } else {
         playerStatePill.textContent = "اكتملت التلاوة";
@@ -2507,6 +2348,7 @@
       statusText.textContent = "⚠️ تعذر تشغيل هذه السورة، جرب سورة أو قارئاً آخر.";
     });
 
+    applyBackgroundImage();
     setupPwaSupport();
     renderUserUI();
     checkLastPlayedBanner();
