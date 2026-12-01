@@ -69,15 +69,9 @@
     }
 
     @keyframes bgDrift {
-      0% {
-        transform: scale(1.02) translate3d(0%, 0%, 0);
-      }
-      50% {
-        transform: scale(1.06) translate3d(-1%, -0.8%, 0);
-      }
-      100% {
-        transform: scale(1.03) translate3d(1%, 0.8%, 0);
-      }
+      0% { transform: scale(1.02) translate3d(0%, 0%, 0); }
+      50% { transform: scale(1.06) translate3d(-1%, -0.8%, 0); }
+      100% { transform: scale(1.03) translate3d(1%, 0.8%, 0); }
     }
 
     .container {
@@ -211,9 +205,7 @@
       color: var(--text-sub);
     }
 
-    .install-guide.open {
-      display: block;
-    }
+    .install-guide.open { display: block; }
 
     .login-panel {
       display: none;
@@ -224,9 +216,7 @@
       margin-bottom: 16px;
     }
 
-    .login-panel.open {
-      display: block;
-    }
+    .login-panel.open { display: block; }
 
     .login-row {
       display: flex;
@@ -258,9 +248,7 @@
       font-size: 12.5px;
     }
 
-    .resume-banner.visible {
-      display: flex;
-    }
+    .resume-banner.visible { display: flex; }
 
     .resume-btn {
       width: auto;
@@ -507,9 +495,7 @@
       overflow: hidden;
     }
 
-    .custom-select-box.open .custom-select-dropdown {
-      display: block;
-    }
+    .custom-select-box.open .custom-select-dropdown { display: block; }
 
     .custom-select-search-wrap {
       display: flex;
@@ -557,9 +543,7 @@
       line-height: 1.5;
     }
 
-    .custom-select-option:hover {
-      background: var(--bg-hover);
-    }
+    .custom-select-option:hover { background: var(--bg-hover); }
 
     .custom-select-option.selected {
       background: var(--accent-soft);
@@ -634,38 +618,81 @@
     }
 
     .custom-player {
-      background: rgba(6, 11, 22, 0.88);
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
+      position: relative;
+      background:
+        radial-gradient(circle at 88% 15%, rgba(251, 191, 36, 0.14), transparent 45%),
+        radial-gradient(circle at 14% 88%, rgba(56, 189, 248, 0.15), transparent 50%),
+        linear-gradient(155deg, rgba(13, 25, 44, 0.94) 0%, rgba(6, 12, 24, 0.96) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 22px;
+      padding: 18px 18px 20px;
+      margin-bottom: 16px;
+      box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .custom-player::before {
+      content: "✦ ۞ ✦";
+      position: absolute;
+      top: 8px;
+      left: 16px;
+      font-size: 10.5px;
+      letter-spacing: 3px;
+      color: rgba(251, 191, 36, 0.42);
+      pointer-events: none;
+    }
+
+    .custom-player::after {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 0;
+      height: 12px;
+      background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.34) 0%, rgba(56, 189, 248, 0.16) 48%, transparent 78%);
+      filter: blur(5px);
+      pointer-events: none;
     }
 
     .cp-main-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
+      gap: 14px;
+      margin-bottom: 14px;
     }
 
     .cp-play-btn {
-      width: 48px;
-      height: 48px;
-      min-width: 48px;
+      width: 54px;
+      height: 54px;
+      min-width: 54px;
       border-radius: 50%;
       padding: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
-      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      font-size: 18px;
+      color: #06101e;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, #f59e0b 48%, #38bdf8 135%);
+      border: 2px solid rgba(253, 224, 71, 0.55);
+      box-shadow:
+        0 8px 22px rgba(245, 158, 11, 0.28),
+        0 0 0 4px rgba(251, 191, 36, 0.08);
+    }
+
+    .cp-play-btn:hover {
+      transform: translateY(-1px) scale(1.03);
+      box-shadow:
+        0 10px 26px rgba(251, 191, 36, 0.38),
+        0 0 0 5px rgba(56, 189, 248, 0.14);
     }
 
     .cp-progress-wrap {
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .cp-slider {
@@ -673,12 +700,12 @@
       appearance: none;
       direction: ltr;
       width: 100%;
-      height: 7px;
+      height: 8px;
       border-radius: 999px;
       padding: 0;
-      border: none;
-      background-color: #1e2d4a;
-      background-image: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--seek-pct, 0%), #1e2d4a var(--seek-pct, 0%), #1e2d4a 100%);
+      border: 1px solid rgba(251, 191, 36, 0.14);
+      background-color: #16253f;
+      background-image: linear-gradient(to right, var(--accent) 0%, #7dd3fc var(--seek-pct, 0%), #16253f var(--seek-pct, 0%), #16253f 100%);
       background-repeat: no-repeat;
       cursor: pointer;
     }
@@ -686,20 +713,22 @@
     .cp-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 17px;
-      height: 17px;
+      width: 19px;
+      height: 19px;
       border-radius: 50%;
-      background: var(--gold-bright);
-      border: 2px solid #081020;
+      background: radial-gradient(circle at 35% 35%, #fffbeb, var(--gold-bright) 60%, #d97706);
+      border: 2px solid #081222;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.65);
       cursor: pointer;
     }
 
     .cp-time-row {
       display: flex;
       justify-content: space-between;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-sub);
-      font-weight: 600;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       direction: ltr;
     }
 
@@ -708,8 +737,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(148, 163, 184, 0.16);
+      padding: 12px 12px 10px;
+      margin-top: 4px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, rgba(10, 20, 36, 0.85) 0%, rgba(6, 12, 23, 0.95) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 8px 18px rgba(0, 0, 0, 0.35);
       flex-wrap: wrap;
     }
 
@@ -718,8 +753,12 @@
       align-items: center;
       gap: 8px;
       flex: 1;
-      min-width: 135px;
-      max-width: 210px;
+      min-width: 140px;
+      max-width: 215px;
+      background: rgba(14, 27, 48, 0.72);
+      padding: 5px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .cp-extras {
@@ -731,49 +770,65 @@
 
     .cp-icon-btn {
       width: auto;
-      padding: 6px 11px;
+      padding: 7px 12px;
       font-size: 12px;
-      border-radius: 10px;
-      background: var(--bg-card);
+      border-radius: 11px;
+      background: linear-gradient(180deg, #132540 0%, #0c182b 100%);
       color: var(--text-sub);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .cp-icon-btn:hover {
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--text-main);
     }
 
     .cp-icon-btn.active {
       color: var(--gold-bright);
-      border-color: rgba(251, 191, 36, 0.45);
-      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.55);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.22) 0%, rgba(180, 83, 9, 0.18) 100%);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.18);
     }
 
     .cp-mini-select {
       width: auto;
-      padding: 6px 10px;
+      padding: 7px 11px;
       font-size: 12px;
-      border-radius: 10px;
-      background: var(--bg-card);
+      border-radius: 11px;
+      background: linear-gradient(180deg, #132540 0%, #0c182b 100%);
       color: var(--text-sub);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
       font-weight: bold;
+    }
+
+    .cp-mini-select:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--text-main);
     }
 
     .cp-vol-slider {
       -webkit-appearance: none;
       appearance: none;
+      flex: 1;
       height: 5px;
       padding: 0;
       border: none;
       border-radius: 999px;
-      background: #1e2d4a;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.45), #1e3354);
       cursor: pointer;
     }
 
     .cp-vol-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 13px;
-      height: 13px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--gold-bright);
+      border: 1.5px solid #081222;
+      box-shadow: 0 0 6px rgba(251, 191, 36, 0.5);
       cursor: pointer;
     }
 
@@ -797,9 +852,7 @@
       font-weight: bold;
     }
 
-    button:hover {
-      filter: brightness(1.08);
-    }
+    button:hover { filter: brightness(1.08); }
 
     button.secondary {
       background: rgba(17, 28, 51, 0.9);
@@ -917,9 +970,7 @@
       gap: 12px;
     }
 
-    .ajr-content {
-      max-width: 490px;
-    }
+    .ajr-content { max-width: 490px; }
 
     .ajr-title {
       font-size: 13.5px;
@@ -970,9 +1021,7 @@
       gap: 12px;
     }
 
-    .support-text {
-      text-align: right;
-    }
+    .support-text { text-align: right; }
 
     .support-title {
       font-size: 13.5px;
@@ -1008,9 +1057,7 @@
       color: var(--text-muted);
     }
 
-    .dev-credit strong {
-      color: var(--accent);
-    }
+    .dev-credit strong { color: var(--accent); }
   </style>
 </head>
 <body>
@@ -1296,18 +1343,220 @@
       { badge: "🛟 حديث شريف", text: "كتاب الله فيه نبأ ما قبلكم وخبر ما بعدكم وحكم ما بينكم، وهو المخرج عند الفتن.", note: "الاعتصام بكتاب الله" }
     ];
 
+    const extraCuratedReciters = [
+      {
+        name: "عبد الرحمن الجريذي",
+        riwaya: "حفص عن عاصم",
+        server: "https://server16.mp3quran.net/a_juraidhi/Rewayat-Hafs-A-n-Assem/",
+        fallbackServers: [
+          "https://server11.mp3quran.net/a_juraidhi/",
+          "https://download.quranicaudio.com/quran/abdurrahmaan_al_juraidhi/"
+        ],
+        surahs: []
+      },
+      {
+        name: "محمود الشحات أنور",
+        riwaya: "حفص عن عاصم",
+        server: "https://server11.mp3quran.net/shahat/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/mahmood_ash_shahaat/",
+          "https://server8.mp3quran.net/shahat/"
+        ],
+        surahs: []
+      },
+      {
+        name: "الشحات محمد أنور",
+        riwaya: "حفص عن عاصم",
+        server: "https://server11.mp3quran.net/shahat/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/ash_shahaat_muhammad_anwar/",
+          "https://server8.mp3quran.net/shahat/"
+        ],
+        surahs: []
+      },
+      {
+        name: "كدو عبد الباسط",
+        riwaya: "حفص عن عاصم",
+        server: "https://server7.mp3quran.net/basit/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/abdul_basit_murattal/"
+        ],
+        surahs: []
+      },
+      {
+        name: "محمود علي البنا",
+        riwaya: "حفص عن عاصم - مرتل",
+        server: "https://server8.mp3quran.net/bna/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/mahmood_ali_albana/"
+        ],
+        surahs: []
+      },
+      {
+        name: "محمود علي البنا (المجود)",
+        riwaya: "حفص عن عاصم - مجود",
+        server: "https://server8.mp3quran.net/bna/Almusshaf-Al-Mojawwad/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/mahmood_ali_albana_mojawwad/",
+          "https://server8.mp3quran.net/bna/"
+        ],
+        surahs: []
+      },
+      {
+        name: "محمد رفعت (المجود)",
+        riwaya: "حفص عن عاصم - مجود",
+        server: "https://server14.mp3quran.net/refat/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/muhammad_rifat/"
+        ],
+        surahs: []
+      },
+      {
+        name: "مصطفى إسماعيل",
+        riwaya: "حفص عن عاصم - مرتل",
+        server: "https://server8.mp3quran.net/mustafa/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/mustafa_al3azzawi/",
+          "https://download.quranicaudio.com/quran/mustafa_ismaeel/"
+        ],
+        surahs: []
+      },
+      {
+        name: "مصطفى إسماعيل (المجود)",
+        riwaya: "حفص عن عاصم - مجود",
+        server: "https://server8.mp3quran.net/mustafa/Almusshaf-Al-Mojawwad/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/mustafa_ismaeel_mojawwad/",
+          "https://server8.mp3quran.net/mustafa/"
+        ],
+        surahs: []
+      },
+      {
+        name: "محمد محمود الطبلاوي",
+        riwaya: "حفص عن عاصم - مرتل",
+        server: "https://server12.mp3quran.net/tblawi/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/mohammad_altablawi/"
+        ],
+        surahs: []
+      },
+      {
+        name: "محمد جبريل",
+        riwaya: "حفص عن عاصم",
+        server: "https://server8.mp3quran.net/jbrl/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/muhammad_jibreel/"
+        ],
+        surahs: []
+      },
+      {
+        name: "أحمد نعينع",
+        riwaya: "حفص عن عاصم",
+        server: "https://server11.mp3quran.net/ahmad_nu/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/ahmad_nauina/"
+        ],
+        surahs: []
+      },
+      {
+        name: "راغب مصطفى غلوش",
+        riwaya: "حفص عن عاصم",
+        server: "https://server8.mp3quran.net/ragheb/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/ragheb_mustafa_ghalwash/",
+          "https://server11.mp3quran.net/ragheb/"
+        ],
+        surahs: []
+      },
+      {
+        name: "عبد الباسط عبد الصمد",
+        riwaya: "حفص عن عاصم - مرتل",
+        server: "https://server7.mp3quran.net/basit/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/abdul_basit_murattal/"
+        ],
+        surahs: []
+      },
+      {
+        name: "محمد صديق المنشاوي",
+        riwaya: "حفص عن عاصم - مرتل",
+        server: "https://server10.mp3quran.net/minsh/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/muhammad_siddeeq_al-minshaawee/"
+        ],
+        surahs: []
+      },
+      {
+        name: "محمد صديق المنشاوي (المجود)",
+        riwaya: "حفص عن عاصم - مجود",
+        server: "https://server10.mp3quran.net/minsh/Almusshaf-Al-Mojawwad/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/muhammad_siddiq_al-minshawi_mojawwad/"
+        ],
+        surahs: []
+      },
+      {
+        name: "محمود خليل الحصري",
+        riwaya: "حفص عن عاصم - مرتل",
+        server: "https://server13.mp3quran.net/husr/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/mahmood_khaleel_al-husaree/"
+        ],
+        surahs: []
+      },
+      {
+        name: "طارق عبد الغني دعوب",
+        riwaya: "حفص عن عاصم",
+        server: "https://server10.mp3quran.net/tareq/",
+        fallbackServers: [],
+        surahs: []
+      },
+      {
+        name: "محمد عبد الكريم",
+        riwaya: "حفص عن عاصم",
+        server: "https://server12.mp3quran.net/m_krm/",
+        fallbackServers: [],
+        surahs: []
+      },
+      {
+        name: "محمود الرفاعي",
+        riwaya: "حفص عن عاصم",
+        server: "https://server11.mp3quran.net/mrifai/",
+        fallbackServers: [],
+        surahs: []
+      },
+      {
+        name: "عمر القزابري",
+        riwaya: "ورش عن نافع",
+        server: "https://server9.mp3quran.net/omar/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/omar_al_qazabri/"
+        ],
+        surahs: []
+      },
+      {
+        name: "عبد الله كامل",
+        riwaya: "حفص عن عاصم",
+        server: "https://server16.mp3quran.net/kamel/Rewayat-Hafs-A-n-Assem/",
+        fallbackServers: [
+          "https://download.quranicaudio.com/quran/abdullah_kamel/"
+        ],
+        surahs: []
+      }
+    ];
+
     const fallbackReciters = [
-      { name: "أحمد بن علي العجمي", riwaya: "حفص عن عاصم", server: "https://server10.mp3quran.net/ajm/", surahs: [] },
-      { name: "إدريس أبكر", riwaya: "حفص عن عاصم", server: "https://server6.mp3quran.net/abkr/", surahs: [] },
-      { name: "سعد الغامدي", riwaya: "حفص عن عاصم", server: "https://server7.mp3quran.net/s_gmd/", surahs: [] },
-      { name: "عبد الباسط عبد الصمد (المجود)", riwaya: "حفص عن عاصم", server: "https://server7.mp3quran.net/basit/Almusshaf-Al-Mojawwad/", surahs: [] },
-      { name: "فارس عباد", riwaya: "حفص عن عاصم", server: "https://server8.mp3quran.net/frs_a/", surahs: [] },
-      { name: "ماهر المعيقلي", riwaya: "حفص عن عاصم", server: "https://server12.mp3quran.net/maher/", surahs: [] },
-      { name: "محمد صديق المنشاوي (المجود)", riwaya: "حفص عن عاصم", server: "https://server10.mp3quran.net/minsh/Almusshaf-Al-Mojawwad/", surahs: [] },
-      { name: "محمود خليل الحصري (المجود)", riwaya: "حفص عن عاصم", server: "https://server13.mp3quran.net/husr/Almusshaf-Al-Mojawwad/", surahs: [] },
-      { name: "مشاري راشد العفاسي", riwaya: "حفص عن عاصم", server: "https://server8.mp3quran.net/afs/", surahs: [] },
-      { name: "ناصر القطامي", riwaya: "حفص عن عاصم", server: "https://server6.mp3quran.net/qtm/", surahs: [] },
-      { name: "ياسر الدوسري", riwaya: "حفص عن عاصم", server: "https://server11.mp3quran.net/yasser/", surahs: [] }
+      ...extraCuratedReciters,
+      { name: "أحمد بن علي العجمي", riwaya: "حفص عن عاصم", server: "https://server10.mp3quran.net/ajm/", fallbackServers: [], surahs: [] },
+      { name: "إدريس أبكر", riwaya: "حفص عن عاصم", server: "https://server6.mp3quran.net/abkr/", fallbackServers: [], surahs: [] },
+      { name: "سعد الغامدي", riwaya: "حفص عن عاصم", server: "https://server7.mp3quran.net/s_gmd/", fallbackServers: [], surahs: [] },
+      { name: "عبد الباسط عبد الصمد (المجود)", riwaya: "حفص عن عاصم - مجود", server: "https://server7.mp3quran.net/basit/Almusshaf-Al-Mojawwad/", fallbackServers: [], surahs: [] },
+      { name: "فارس عباد", riwaya: "حفص عن عاصم", server: "https://server8.mp3quran.net/frs_a/", fallbackServers: [], surahs: [] },
+      { name: "ماهر المعيقلي", riwaya: "حفص عن عاصم", server: "https://server12.mp3quran.net/maher/", fallbackServers: [], surahs: [] },
+      { name: "محمود خليل الحصري (المجود)", riwaya: "حفص عن عاصم - مجود", server: "https://server13.mp3quran.net/husr/Almusshaf-Al-Mojawwad/", fallbackServers: [], surahs: [] },
+      { name: "مشاري راشد العفاسي", riwaya: "حفص عن عاصم", server: "https://server8.mp3quran.net/afs/", fallbackServers: [], surahs: [] },
+      { name: "ناصر القطامي", riwaya: "حفص عن عاصم", server: "https://server6.mp3quran.net/qtm/", fallbackServers: [], surahs: [] },
+      { name: "ياسر الدوسري", riwaya: "حفص عن عاصم", server: "https://server11.mp3quran.net/yasser/", fallbackServers: [], surahs: [] }
     ];
 
     const surahNames = [
@@ -1327,8 +1576,10 @@
 
     let allReciters = [];
     let filteredReciters = [];
-    let selectedReciterIndex = 0;
+    let activeReciter = null;
     let currentUrl = "";
+    let currentCandidateUrls = [];
+    let currentCandidateIndex = 0;
     let currentSpotlightIndex = -1;
     let pendingResumeData = null;
     let activeFilter = "all";
@@ -1674,7 +1925,7 @@
     }
 
     function getSelectedReciter() {
-      return filteredReciters[selectedReciterIndex] || null;
+      return activeReciter;
     }
 
     function getCurrentTrackMeta() {
@@ -1782,26 +2033,36 @@
 
     function playSpecificTrack(item, resumeSeconds = 0) {
       if (!item || !item.url) return;
-      const matchIdx = filteredReciters.findIndex(
+      const matchedReciter = allReciters.find(
         r => r.name === item.reciterName && r.riwaya === item.riwaya
+      ) || allReciters.find(
+        r => r.name === item.reciterName
+      ) || filteredReciters.find(
+        r => r.name === item.reciterName
       );
-      if (matchIdx !== -1) {
-        selectedReciterIndex = matchIdx;
-        customReciterLabel.textContent = formatReciterLabel(filteredReciters[matchIdx]);
-        updateSurahDropdown(filteredReciters[matchIdx].surahs);
+
+      if (matchedReciter) {
+        activeReciter = matchedReciter;
+        customReciterLabel.textContent = formatReciterLabel(matchedReciter);
+        updateSurahDropdown(matchedReciter.surahs);
+        renderReciters(filteredReciters, false);
       }
       if (item.surahNum) {
         surahSelect.value = item.surahNum;
       }
 
       resetListenProgressForTrack();
-      currentUrl = item.url;
+      const recObj = getSelectedReciter();
+      const built = recObj ? buildCandidateUrls(recObj, item.surahNum) : [];
+      currentCandidateUrls = Array.from(new Set([item.url, ...built].filter(Boolean)));
+      currentCandidateIndex = 0;
+      currentUrl = currentCandidateUrls[0];
       audioPlayer.src = currentUrl;
       audioPlayer.playbackRate = Number(cpSpeedSelect.value) || 1;
       setSeekVisualByPct(0);
       cpCurrentTime.textContent = "00:00";
-      nowPlaying.textContent = `🎧 سورة ${item.surahName} — ${item.reciterName}`;
-      riwayaInfo.textContent = `📚 الرواية / المصحف: ${item.riwaya}`;
+      nowPlaying.textContent = `🎧 سورة ${item.surahName} — ${matchedReciter ? matchedReciter.name : item.reciterName}`;
+      riwayaInfo.textContent = `📚 الرواية / المصحف: ${matchedReciter ? matchedReciter.riwaya : item.riwaya}`;
       surahNumberInfo.textContent = `🔢 رقم السورة: ${item.surahNum}`;
       playerStatePill.textContent = "جاري التحميل";
       statusText.textContent = "⏳ جاري تجهيز التلاوة...";
@@ -1845,8 +2106,22 @@
       spotlightNote.textContent = item.note;
     }
 
+    function normalizeArabicForSearch(text) {
+      return (text || "")
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/[أإآا]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ؤ/g, "و")
+        .replace(/ئ/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/\bعبد\s+ال/g, "عبدال")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
     function normalizeArabicForSort(text) {
       return (text || "")
+        .replace(/[\u064B-\u065F\u0670]/g, "")
         .replace(/[أإآا]/g, "ا")
         .replace(/ى/g, "ي")
         .replace(/ؤ/g, "و")
@@ -1877,8 +2152,8 @@
       let baseList = allReciters;
 
       if (activeFilter === "favs") {
-        const favNames = new Set(getFavorites().map(f => `${f.reciterName}__${f.riwaya}`));
-        baseList = allReciters.filter(r => favNames.has(`${r.name}__${r.riwaya}`));
+        const favKeys = new Set(getFavorites().map(f => `${f.reciterName}__${f.riwaya}`));
+        baseList = allReciters.filter(r => favKeys.has(`${r.name}__${r.riwaya}`));
       }
 
       const val = dropdownSearchInput.value.trim();
@@ -1887,11 +2162,13 @@
         return;
       }
 
-      const normVal = normalizeArabicForSort(val);
-      const searched = baseList.filter(r =>
-        normalizeArabicForSort(r.name).includes(normVal) ||
-        normalizeArabicForSort(r.riwaya).includes(normVal)
-      );
+      const normQuery = normalizeArabicForSearch(val);
+      const queryTokens = normQuery.split(" ").filter(Boolean);
+
+      const searched = baseList.filter(r => {
+        const hay = normalizeArabicForSearch(`${r.name} ${r.riwaya}`);
+        return queryTokens.every(token => hay.includes(token));
+      });
 
       renderReciters(searched, autoPlayOnSelect);
     }
@@ -1915,30 +2192,37 @@
       }
     }
 
-    function renderReciters(list, autoPlayOnSelect = false) {
+    function isSameReciter(a, b) {
+      return Boolean(a && b && a.name === b.name && a.riwaya === b.riwaya && a.server === b.server);
+    }
+
+    function renderReciters(list, initializeDefault = false) {
       filteredReciters = sortRecitersAlphabetically(list);
       reciterCount.textContent = filteredReciters.length;
       customReciterList.innerHTML = "";
 
       if (!filteredReciters.length) {
-        selectedReciterIndex = -1;
-        customReciterLabel.textContent = activeFilter === "favs"
-          ? "لا توجد قراءات في المفضلة بعد"
-          : "لا يوجد قارئ مطابق";
+        if (!activeReciter) {
+          customReciterLabel.textContent = activeFilter === "favs"
+            ? "لا توجد قراءات في المفضلة بعد"
+            : "لا يوجد قارئ مطابق";
+        }
         customReciterList.innerHTML = `<div class="custom-select-option">لا توجد نتائج مطابقة</div>`;
         return;
       }
 
-      if (selectedReciterIndex < 0 || selectedReciterIndex >= filteredReciters.length) {
-        selectedReciterIndex = 0;
+      if (!activeReciter && initializeDefault) {
+        activeReciter = filteredReciters[0];
+        customReciterLabel.textContent = formatReciterLabel(activeReciter);
+        onReciterChange(false);
       }
 
-      filteredReciters.forEach((r, idx) => {
+      filteredReciters.forEach((r) => {
         const item = document.createElement("div");
-        item.className = "custom-select-option" + (idx === selectedReciterIndex ? " selected" : "");
+        item.className = "custom-select-option" + (isSameReciter(r, activeReciter) ? " selected" : "");
         item.textContent = formatReciterLabel(r);
         item.addEventListener("click", () => {
-          selectedReciterIndex = idx;
+          activeReciter = r;
           customReciterLabel.textContent = formatReciterLabel(r);
           customReciterBox.classList.remove("open");
           renderReciters(filteredReciters, false);
@@ -1947,9 +2231,9 @@
         customReciterList.appendChild(item);
       });
 
-      const current = getSelectedReciter();
-      customReciterLabel.textContent = current ? formatReciterLabel(current) : "اختر القارئ...";
-      onReciterChange(autoPlayOnSelect);
+      if (activeReciter) {
+        customReciterLabel.textContent = formatReciterLabel(activeReciter);
+      }
     }
 
     function onReciterChange(autoPlay = true) {
@@ -1959,14 +2243,28 @@
       loadTrack(autoPlay);
     }
 
+    function buildCandidateUrls(reciter, surahNum) {
+      if (!reciter || !surahNum) return [];
+      const fileName = `${padThree(surahNum)}.mp3`;
+      const servers = [reciter.server, ...(reciter.fallbackServers || [])].filter(Boolean);
+      const urls = [];
+      servers.forEach(srv => {
+        const cleanSrv = srv.endsWith("/") ? srv : srv + "/";
+        const full = `${cleanSrv}${fileName}`;
+        if (!urls.includes(full)) urls.push(full);
+      });
+      return urls;
+    }
+
     function loadTrack(autoPlay = false) {
       const reciter = getSelectedReciter();
       const surahNum = Number(surahSelect.value);
       if (!reciter || !surahNum) return;
 
       resetListenProgressForTrack();
-      const server = reciter.server.endsWith("/") ? reciter.server : reciter.server + "/";
-      currentUrl = `${server}${padThree(surahNum)}.mp3`;
+      currentCandidateUrls = buildCandidateUrls(reciter, surahNum);
+      currentCandidateIndex = 0;
+      currentUrl = currentCandidateUrls[0] || "";
 
       audioPlayer.src = currentUrl;
       audioPlayer.playbackRate = Number(cpSpeedSelect.value) || 1;
@@ -2007,6 +2305,7 @@
                 name: r.name,
                 riwaya: m.name || "حفص عن عاصم",
                 server: m.server,
+                fallbackServers: [],
                 surahs: surahArr
               });
             }
@@ -2014,16 +2313,44 @@
         });
 
         if (list.length > 0) {
+          const existingKeys = new Set(
+            list.map(item => `${normalizeArabicForSort(item.name)}__${normalizeArabicForSort(item.riwaya)}__${item.server}`)
+          );
+
+          extraCuratedReciters.forEach(extra => {
+            const normExtraName = normalizeArabicForSort(extra.name);
+            const normExtraRiwaya = normalizeArabicForSort(extra.riwaya);
+
+            list.forEach(existing => {
+              const sameName = normalizeArabicForSort(existing.name) === normExtraName;
+              const sameRiwaya = normalizeArabicForSort(existing.riwaya) === normExtraRiwaya;
+              if (sameName && sameRiwaya && Array.isArray(extra.fallbackServers) && extra.fallbackServers.length > 0) {
+                const merged = [
+                  ...(existing.fallbackServers || []),
+                  extra.server,
+                  ...extra.fallbackServers
+                ].filter(u => u && u !== existing.server);
+                existing.fallbackServers = Array.from(new Set(merged));
+              }
+            });
+
+            const key = `${normExtraName}__${normExtraRiwaya}__${extra.server}`;
+            if (!existingKeys.has(key)) {
+              list.push({ ...extra });
+              existingKeys.add(key);
+            }
+          });
+
           allReciters = sortRecitersAlphabetically(list);
           statusText.textContent = `✅ تم تحميل ${allReciters.length} مصحف وقارئ مرتبين أبجدياً.`;
-          applyFiltersAndSearch(false);
+          applyFiltersAndSearch(true);
           return;
         }
         throw new Error("Empty");
       } catch (e) {
         allReciters = sortRecitersAlphabetically(fallbackReciters);
         statusText.textContent = "✅ تم تحميل قائمة القراء مرتبة أبجدياً.";
-        applyFiltersAndSearch(false);
+        applyFiltersAndSearch(true);
       }
     }
 
@@ -2036,13 +2363,11 @@
     });
 
     dropdownSearchInput.addEventListener("input", () => {
-      selectedReciterIndex = 0;
       applyFiltersAndSearch(false);
     });
 
     dropdownClearBtn.addEventListener("click", () => {
       dropdownSearchInput.value = "";
-      selectedReciterIndex = 0;
       applyFiltersAndSearch(false);
     });
 
@@ -2207,10 +2532,11 @@
     downloadBtn.addEventListener("click", async () => {
       const meta = getCurrentTrackMeta();
       if (!meta || !meta.url) return;
+      const activeSrcUrl = audioPlayer.currentSrc || audioPlayer.src || meta.url;
       const niceName = `سورة_${sanitizeFileName(meta.surahName)}_-_${sanitizeFileName(meta.reciterName)}.mp3`;
       statusText.textContent = "⬇️ جاري تجهيز تحميل الملف...";
       try {
-        const response = await fetch(meta.url);
+        const response = await fetch(activeSrcUrl);
         if (!response.ok) throw new Error("Fetch failed");
         const blob = await response.blob();
         const blobUrl = URL.createObjectURL(blob);
@@ -2223,7 +2549,7 @@
         setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
         statusText.textContent = `✅ تم بدء تحميل: ${niceName}`;
       } catch (err) {
-        window.open(meta.url, "_blank");
+        window.open(activeSrcUrl, "_blank");
         statusText.textContent = "↗️ تم فتح ملف التلاوة للتحميل المباشر.";
       }
     });
@@ -2342,10 +2668,22 @@
     });
 
     audioPlayer.addEventListener("error", () => {
+      if (currentCandidateIndex + 1 < currentCandidateUrls.length) {
+        currentCandidateIndex += 1;
+        currentUrl = currentCandidateUrls[currentCandidateIndex];
+        statusText.textContent = "🔄 جاري التحويل تلقائياً إلى مصدر صوتي بديل...";
+        audioPlayer.src = currentUrl;
+        audioPlayer.playbackRate = Number(cpSpeedSelect.value) || 1;
+        audioPlayer.play().catch(() => {
+          playerStatePill.textContent = "جاهز للتشغيل";
+          statusText.textContent = "▶️ اضغط على زر التشغيل لبدء الاستماع.";
+        });
+        return;
+      }
       cpPlayBtn.textContent = "▶";
       lastTickTime = null;
       playerStatePill.textContent = "تنبيه";
-      statusText.textContent = "⚠️ تعذر تشغيل هذه السورة، جرب سورة أو قارئاً آخر.";
+      statusText.textContent = "⚠️ تعذر تشغيل هذه السورة من المصادر المتاحة حالياً، جرب سورة أو قارئاً آخر.";
     });
 
     applyBackgroundImage();
