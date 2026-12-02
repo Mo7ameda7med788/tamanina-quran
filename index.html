@@ -594,8 +594,6 @@
       margin-bottom: 10px;
       color: #ffffff;
       line-height: 1.55;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.22);
     }
 
     .badges-row {
@@ -688,13 +686,6 @@
         0 0 0 5px rgba(56, 189, 248, 0.14);
     }
 
-    .cp-progress-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
     .cp-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -720,32 +711,6 @@
       border: 2px solid #081222;
       box-shadow: 0 0 10px rgba(251, 191, 36, 0.65);
       cursor: pointer;
-    }
-
-    .cp-time-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-sub);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      direction: ltr;
-    }
-
-    .cp-sub-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 12px 10px;
-      margin-top: 4px;
-      border-radius: 15px;
-      background: linear-gradient(180deg, rgba(10, 20, 36, 0.85) 0%, rgba(6, 12, 23, 0.95) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.04),
-        0 8px 18px rgba(0, 0, 0, 0.35);
-      flex-wrap: wrap;
     }
 
     .cp-vol-wrap {
@@ -779,18 +744,6 @@
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
     }
 
-    .cp-icon-btn:hover {
-      border-color: rgba(251, 191, 36, 0.45);
-      color: var(--text-main);
-    }
-
-    .cp-icon-btn.active {
-      color: var(--gold-bright);
-      border-color: rgba(251, 191, 36, 0.55);
-      background: linear-gradient(180deg, rgba(251, 191, 36, 0.22) 0%, rgba(180, 83, 9, 0.18) 100%);
-      box-shadow: 0 0 14px rgba(251, 191, 36, 0.18);
-    }
-
     .cp-mini-select {
       width: auto;
       padding: 7px 11px;
@@ -801,11 +754,6 @@
       border: 1px solid rgba(148, 163, 184, 0.22);
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
       font-weight: bold;
-    }
-
-    .cp-mini-select:hover {
-      border-color: rgba(56, 189, 248, 0.45);
-      color: var(--text-main);
     }
 
     .cp-vol-slider {
@@ -957,6 +905,73 @@
       padding: 10px;
     }
 
+    .honor-board {
+      margin-top: 16px;
+      background: linear-gradient(155deg, rgba(251, 191, 36, 0.1), rgba(10, 21, 36, 0.94));
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      border-radius: 18px;
+      padding: 15px 16px;
+    }
+
+    .honor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .honor-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--gold-bright);
+    }
+
+    .honor-badge {
+      font-size: 11.5px;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+
+    .honor-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      line-height: 1.7;
+    }
+
+    .honor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .honor-grid { grid-template-columns: 1fr; }
+    }
+
+    .honor-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      border-radius: 13px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: bold;
+      color: var(--text-main);
+    }
+
+    .honor-medal {
+      font-size: 16px;
+    }
+
     .ajr-box {
       margin-top: 16px;
       background: var(--gold-soft);
@@ -1058,6 +1073,39 @@
     }
 
     .dev-credit strong { color: var(--accent); }
+
+    .custom-player.cp-v2 { padding: 22px 16px 14px; }
+    .custom-player.cp-v2::before { left: 50%; transform: translateX(-50%); top: 7px; }
+    .cp-v2 .cp-seek-row { display:flex; align-items:center; gap:8px; direction:ltr; margin-bottom:14px; }
+    .cp-v2 .cp-t { font-size:11px; color:var(--text-sub); font-variant-numeric:tabular-nums; font-weight:700; min-width:34px; }
+    .cp-v2 .cp-seek-row .cp-t:last-child { text-align:right; }
+    .cp-v2 .cp-slider { height:4px; flex:1; width:auto; background-image:linear-gradient(to right, var(--gold) 0%, var(--gold-bright) var(--seek-pct,0%), rgba(255,255,255,.10) var(--seek-pct,0%), rgba(255,255,255,.10) 100%); border:0; }
+    .cp-v2 .cp-slider::-webkit-slider-thumb { width:14px; height:14px; }
+    .cp-v2 .cp-main-row { align-items:center; gap:12px; margin-bottom:8px; }
+    .cp-v2 .cp-play-btn { width:50px; height:50px; min-width:50px; color:#3b2a05; background:radial-gradient(circle at 35% 30%,#fde047,#fbbf24 60%,#f59e0b); border:0; box-shadow:0 8px 22px rgba(251,191,36,.38), inset 0 -2px 6px rgba(0,0,0,.18); }
+    .cp-v2 .cp-info { flex:1; min-width:0; padding-top:0; text-align:right; }
+    .cp-v2 .cp-summary { font-size:12px; color:var(--text-sub); font-weight:700; margin-top:0; white-space:normal; line-height:1.5; min-height:18px; }
+    .cp-v2 .cp-iconcol { display:flex; flex-direction:column; align-items:center; gap:7px; flex:none; }
+    .cp-v2 .cp-icons { display:flex; gap:6px; }
+    .cp-v2 .cp-ibtn { width:36px; height:36px; padding:0; border-radius:11px; display:grid; place-items:center; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.09); box-shadow:none; }
+    .cp-v2 .cp-ibtn svg { width:16px; height:16px; stroke:#cbd5e1; stroke-width:1.8; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .cp-v2 .cp-ibtn.active, .cp-v2 .cp-ibtn.open { border-color:rgba(251,191,36,.45); background:rgba(251,191,36,.10); }
+    .cp-v2 .cp-ibtn.active svg, .cp-v2 .cp-ibtn.open svg { stroke:#fde047; }
+    .cp-v2 .cp-orn { display:flex; align-items:center; gap:4px; width:120px; justify-content:center; }
+    .cp-v2 .cp-orn-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(251,191,36,.55),transparent); }
+    .cp-v2 .cp-star { font-size:8px; color:rgba(253,224,71,.75); line-height:1; }
+    .cp-v2 .cp-dia { font-size:10px; color:rgba(251,191,36,.85); line-height:1; }
+    .cp-v2 .cp-base { display:flex; align-items:center; gap:8px; margin-top:10px; }
+    .cp-v2 .cp-base .cp-dia { font-size:11px; }
+    .cp-v2 .cp-panel { margin:10px 0 0; padding:10px 12px; border-radius:14px; background:rgba(10,21,36,.85); border:1px solid rgba(255,255,255,.08); }
+    .cp-v2 .cp-panel[hidden] { display:none; }
+    .cp-v2 .cp-panel .cp-sec { display:none; }
+    .cp-v2 .cp-panel[data-open="vol"] .cp-sec[data-sec="vol"], .cp-v2 .cp-panel[data-open="speed"] .cp-sec[data-sec="speed"] { display:flex; }
+    .cp-v2 .cp-panel .cp-vol-wrap { max-width:none; width:100%; }
+
+    /* honor board: no medal marks next to names; names centered in their cards */
+    .honor-medal { display: none !important; }
+    .honor-card { justify-content: center; gap: 0; }
   </style>
 </head>
 <body>
@@ -1171,6 +1219,11 @@
         <label for="surahSelect">
           <span>📜 السورة</span>
         </label>
+        <div class="custom-select-search-wrap" id="surahSearchWrap" style="border:1px solid var(--border);border-radius:12px;margin-bottom:8px;">
+          <input type="text" id="surahSearchInput" class="custom-select-search" placeholder="اكتب اسم السورة أو رقمها للفلترة (اختياري)..." autocomplete="off" />
+          <button type="button" id="surahSearchClear" class="custom-select-clear">مسح</button>
+        </div>
+        <div class="custom-select-list" id="surahSearchList" style="display:none;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;"></div>
         <select id="surahSelect"></select>
       </div>
     </div>
@@ -1188,23 +1241,34 @@
 
       <audio id="audioPlayer" preload="metadata"></audio>
 
-      <div class="custom-player">
+      <div class="custom-player cp-v2">
+        <div class="cp-seek-row">
+          <span id="cpCurrentTime" class="cp-t">00:00</span>
+          <input type="range" id="cpSeekBar" class="cp-slider" min="0" max="100" value="0" step="0.1" />
+          <span id="cpDuration" class="cp-t">00:00</span>
+        </div>
         <div class="cp-main-row">
           <button type="button" id="cpPlayBtn" class="cp-play-btn" title="تشغيل / إيقاف">▶</button>
-          <div class="cp-progress-wrap">
-            <input type="range" id="cpSeekBar" class="cp-slider" min="0" max="100" value="0" step="0.1" />
-            <div class="cp-time-row">
-              <span id="cpCurrentTime">00:00</span>
-              <span id="cpDuration">00:00</span>
+          <div class="cp-info">
+            <div class="cp-summary" id="cpSummary"></div>
+          </div>
+          <div class="cp-iconcol">
+            <div class="cp-icons">
+              <button type="button" id="cpLoopBtn" class="cp-ibtn" title="تكرار السورة" aria-label="تكرار السورة"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 018-8h5"/><path d="M14 1l3 3-3 3"/><path d="M20 12a8 8 0 01-8 8H7"/><path d="M10 23l-3-3 3-3"/></svg></button>
+              <button type="button" id="cpSpeedBtn" class="cp-ibtn" title="السرعة والمؤقت" aria-label="السرعة والمؤقت"><svg viewBox="0 0 24 24"><path d="M12 20a8 8 0 118-8"/><path d="M12 12l4-3"/></svg></button>
+              <button type="button" id="cpVolBtn" class="cp-ibtn" title="الصوت" aria-label="الصوت"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8.5a5 5 0 010 7"/></svg></button>
             </div>
+            <div class="cp-orn"><span class="cp-orn-line"></span><span class="cp-star">✦</span><span class="cp-dia">❖</span><span class="cp-star">✦</span><span class="cp-orn-line"></span></div>
           </div>
         </div>
-        <div class="cp-sub-row">
-          <div class="cp-vol-wrap">
-            <button type="button" id="cpMuteBtn" class="cp-icon-btn" title="كتم الصوت">🔊</button>
-            <input type="range" id="cpVolBar" class="cp-vol-slider" min="0" max="1" step="0.02" value="1" />
+        <div class="cp-panel" id="cpPanel" hidden>
+          <div class="cp-sec" data-sec="vol">
+            <div class="cp-vol-wrap">
+              <button type="button" id="cpMuteBtn" class="cp-icon-btn" title="كتم الصوت">🔊</button>
+              <input type="range" id="cpVolBar" class="cp-vol-slider" min="0" max="1" step="0.02" value="1" />
+            </div>
           </div>
-          <div class="cp-extras">
+          <div class="cp-sec cp-extras" data-sec="speed">
             <select id="cpSpeedSelect" class="cp-mini-select" title="سرعة التلاوة">
               <option value="0.9">0.9x</option>
               <option value="1" selected>1x عادي</option>
@@ -1217,9 +1281,9 @@
               <option value="45">45 دقيقة</option>
               <option value="60">60 دقيقة</option>
             </select>
-            <button type="button" id="cpLoopBtn" class="cp-icon-btn">🔁 تكرار السورة</button>
           </div>
         </div>
+        <div class="cp-base"><span class="cp-orn-line"></span><span class="cp-dia">۞</span><span class="cp-orn-line"></span></div>
       </div>
 
       <div class="actions">
@@ -1238,6 +1302,17 @@
       <div class="fav-list" id="favList">
         <div class="empty-fav">لا توجد تلاوات محفوظة بعد — اضغط "🤍 حفظ مفضلة" لحفظ أي تلاوة تعجبك.</div>
       </div>
+    </div>
+
+    <div class="honor-board" id="honorBoard">
+      <div class="honor-header">
+        <span class="honor-title">🏅 لوحة شرف المشاركين في نشر التطبيق</span>
+        <span class="honor-badge">نشر الخير والأجر</span>
+      </div>
+      <div class="honor-subtitle">
+        تقدير لكل من ساهم في مشاركة المنصة ونشرها لتصل إلى أكبر عدد من المستمعين:
+      </div>
+      <div class="honor-grid" id="honorGrid"></div>
     </div>
 
     <div class="ajr-box">
@@ -1278,12 +1353,20 @@
     const MIN_LISTEN_SECONDS = 4 * 60;
     const FIRESTORE_REST_BASE = "";
 
+    const HONOR_ROLL_MEMBERS = [
+      "أحمد سالم",
+      "عبد الرحمن",
+      "طارق",
+      "فريد شوقي"
+    ];
+
     const STORAGE_KEYS = {
       USER: "quran_library_user_v1",
       FAVS: "quran_library_favs_v1",
       LAST: "quran_library_last_v1",
       POPULAR: "quran_library_popular_v1",
-      LAST_SPOTLIGHT: "quran_library_last_spotlight_v1"
+      LAST_SPOTLIGHT: "quran_library_last_spotlight_v1",
+      EXTRA_HONOR: "quran_library_extra_honor_v1"
     };
 
     const dailyItems = [
@@ -1307,201 +1390,134 @@
       { badge: "🌿 سكون القلب", text: "عندما يثقل عليك الهم، افتح المصحف أو استمع لتلاوة هادئة؛ فكلام الله يشرح الصدر ويجبر الخاطر.", note: "القرآن سكينة في كل حال" },
       { badge: "🤲 دعاء بالقرآن", text: "اللهم ذكرنا منه ما نسينا وعلمنا منه ما جهلنا وارزقنا تلاوته آناء الليل وأطراف النهار.", note: "دعاء للثبات والبركة" },
       { badge: "✨ تعاهد التلاوة", text: "تلاوة قليلة مستمرة خير من انقطاع طويل؛ فداوم على تلاوتك مهما كثرت المشاغل.", note: "الاستمرار على ملازمة القرآن" },
-      { badge: "🤲 دعاء بالقرآن", text: "اللهم ارزقنا حفظ كتابك والعمل به واجعله حجة لنا لا علينا، واجعل هذا العمل ابتغاء وجهك وفي ميزان حسناتي أنا ووالدي.", note: "دعاء بالقبول والبركة" },
-
-      { badge: "🌙 حديث شريف", text: "حث النبي ﷺ على قراءة القرآن مبيناً أنه يأتي يوم القيامة شفيعاً لأصحابه.", note: "فضل قراءة القرآن وملازمته" },
-      { badge: "✨ حديث شريف", text: "بيّن النبي ﷺ أن خير الناس من تعلم القرآن وعلمه.", note: "فضل تعلم القرآن وتعليمه" },
-      { badge: "📖 حديث شريف", text: "بشّر النبي ﷺ الماهر بالقرآن بأنه مع السفرة الكرام البررة، ومن يقرؤه بمشقة وتعتعة فله أجران.", note: "الأجر العظيم للمجتهد في التلاوة" },
-      { badge: "🌿 حديث شريف", text: "أخبر النبي ﷺ أن بكل حرف من كتاب الله حسنة، والحسنة بعشر أمثالها.", note: "مضاعفة الأجر بكل حرف" },
-      { badge: "🕊️ حديث شريف", text: "شبّه النبي ﷺ المؤمن الذي يقرأ القرآن بالأترجة التي يطيب ريحها وطعمها.", note: "أثر القرآن في طهارة القلب واللسان" },
-      { badge: "🔄 حديث شريف", text: "أوصى النبي ﷺ بتعاهد القرآن ومراجعته حتى لا يتفلت من الحفظ.", note: "تعاهد القرآن ومراجعته" },
-      { badge: "⬆️ حديث شريف", text: "يُقال لصاحب القرآن يوم القيامة: اقرأ وارتقِ ورتّل فإن منزلتك عند آخر آية تقرؤها.", note: "رفعة أهل القرآن وملازميه" },
-      { badge: "💚 حديث شريف", text: "يأتي القرآن يوم القيامة وأهله الذين يعملون به، متقدماً بسورتي البقرة وآل عمران.", note: "العمل بما في القرآن" },
-      { badge: "🏡 حديث شريف", text: "ما اجتمع قوم في بيت من بيوت الله يتلون كتاب الله ويتدارسونه إلا نزلت عليهم السكينة وحفتهم الملائكة.", note: "السكينة عند تلاوة القرآن ومدارسته" },
-      { badge: "🧭 حديث شريف", text: "القرآن حجة لك أو عليك، ومن جعله أمامه قاده إلى الجنة.", note: "جعل القرآن إماماً ودليلاً" },
-
-      { badge: "👑 حديث شريف", text: "من قرأ القرآن وتعلم وعمل به أُلبس والداه يوم القيامة تاجاً من نور.", note: "بر الوالدين بصحبة القرآن" },
-      { badge: "📈 حديث شريف", text: "أخبر النبي ﷺ أن الله يرفع بهذا الكتاب أقواماً ويضع به آخرين.", note: "رفعة من يعظّم كتاب الله" },
-      { badge: "☁️ حديث شريف", text: "حث النبي ﷺ على قراءة سورتي البقرة وآل عمران لما فيهما من فضل عظيم يوم القيامة.", note: "فضل البقرة وآل عمران" },
-      { badge: "🛡️ حديث شريف", text: "نهى النبي ﷺ عن جعل البيوت كالقبور، وبيّن أن البيت الذي تُقرأ فيه البقرة لا يدخله الشيطان.", note: "تحصين البيت بسورة البقرة" },
-      { badge: "🌙 حديث شريف", text: "من قرأ بالآيتين من آخر سورة البقرة في ليلة كفتاه.", note: "من سنن الليل بالقرآن" },
-      { badge: "☀️ حديث شريف", text: "من قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين.", note: "من سنن يوم الجمعة" },
-      { badge: "🛌 حديث شريف", text: "سورة الملك ثلاثون آية تشفع لصاحبها حتى يُغفر له.", note: "مدارسة سورة الملك" },
-      { badge: "💎 حديث شريف", text: "أخبر النبي ﷺ أن سورة الإخلاص تعدل ثلث القرآن.", note: "فضل سورة الإخلاص" },
-      { badge: "🛡️ حديث شريف", text: "أرشد النبي ﷺ إلى قراءة الفلق والناس لما فيهما من التحصين العظيم.", note: "التحصن بالمعوذات" },
-      { badge: "🛌 حديث شريف", text: "كان النبي ﷺ إذا أوى إلى فراشه كل ليلة يجمع كفيه ويقرأ فيهما الإخلاص والمعوذتين ويمسح بهما ما استطاع.", note: "من سنن النوم بالقرآن" },
-
-      { badge: "🎶 حديث شريف", text: "ما أذن الله لشيء كإذنه لنبي حسن الصوت يتغنى بالقرآن ويجهر به.", note: "تحسين الصوت بالقرآن بخشوع" },
-      { badge: "🕊️ حديث شريف", text: "عندما كان يُقرأ القرآن في الليل تنزلت السكينة وحضرت الملائكة لتستمع.", note: "نزول السكينة وحضور الملائكة" },
-      { badge: "🏡 حديث شريف", text: "شبّه النبي ﷺ الذي ليس في جوفه شيء من القرآن بالبيت الخرب.", note: "إعمار القلب بالقرآن" },
-      { badge: "🔦 حديث شريف", text: "أوصى النبي ﷺ بتلاوة القرآن؛ فإنه نور في الأرض وذخر في السماء.", note: "القرآن نور وذخر" },
-      { badge: "🎧 حديث شريف", text: "كان النبي ﷺ يحب أن يستمع إلى القرآن من غيره بتدبّر وخشوع.", note: "أدب الاستماع للقرآن" },
-      { badge: "🌿 حديث شريف", text: "من هدي النبي ﷺ عند التلاوة الوقوف والتفاعل مع المعاني بسؤال الرحمة والتعوذ من العذاب.", note: "التدبّر أثناء التلاوة" },
-      { badge: "🌟 حديث شريف", text: "أخبر النبي ﷺ أن أهل القرآن هم أهل الله وخاصته.", note: "منزلة أهل القرآن" },
-      { badge: "🤲 حديث شريف", text: "من شغله القرآن وذكر الله عن المسألة أعطاه الله أفضل ما يُعطى السائلون.", note: "بركة الانشغال بالقرآن" },
-      { badge: "🕌 حديث شريف", text: "من قرأ آية الكرسي دبر كل صلاة مكتوبة لم يمنعه من دخول الجنة إلا الموت.", note: "من سنن أذكار ما بعد الصلاة" },
-      { badge: "🛟 حديث شريف", text: "كتاب الله فيه نبأ ما قبلكم وخبر ما بعدكم وحكم ما بينكم، وهو المخرج عند الفتن.", note: "الاعتصام بكتاب الله" }
+      { badge: "🤲 دعاء بالقرآن", text: "اللهم ارزقنا حفظ كتابك والعمل به واجعله حجة لنا لا علينا، واجعل هذا العمل ابتغاء وجهك وفي ميزان حسناتي أنا ووالدي.", note: "دعاء بالقبول والبركة" }
     ];
 
     const extraCuratedReciters = [
       {
+        name: "عمر ضياء الدين",
+        riwaya: "حفص عن عاصم",
+        server: "https://media.way2quran.com/omar-diaa-al-din/hafs-an-asim/",
+        fallbackServers: ["https://archive.org/download/omar-ben-diya-al-din/"],
+        surahs: [2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 17, 18, 19, 20, 23, 24, 25, 29, 31, 32, 33, 34, 35, 40, 44, 47, 49, 50, 53, 55, 56, 57, 58, 59, 60, 62, 63, 64, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78]
+      },
+      {
         name: "عبد الرحمن الجريذي",
         riwaya: "حفص عن عاصم",
-        server: "https://server16.mp3quran.net/a_juraidhi/Rewayat-Hafs-A-n-Assem/",
-        fallbackServers: [
-          "https://server11.mp3quran.net/a_juraidhi/",
-          "https://download.quranicaudio.com/quran/abdurrahmaan_al_juraidhi/"
-        ],
+        server: "https://download.tvquran.com/download/tvQuran.com_Abderrahman-aljouraidy/",
+        fallbackServers: [],
         surahs: []
       },
       {
         name: "محمود الشحات أنور",
         riwaya: "حفص عن عاصم",
-        server: "https://server11.mp3quran.net/shahat/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/mahmood_ash_shahaat/",
-          "https://server8.mp3quran.net/shahat/"
-        ],
-        surahs: []
+        server: "https://archive.org/download/Mahmoud-Shahat-Anwar/",
+        fallbackServers: ["https://download.quranplayermp3.com/quran/mix/Mahmoud-Shahat-Anwar/"],
+        surahs: [1, 2, 3, 5, 6, 11, 12, 13, 18, 19, 20, 21, 27, 31, 32, 33, 35, 36, 41, 42, 44, 46, 49, 50, 53, 55, 56, 62, 63, 66, 67, 75, 83, 87, 90, 91, 92, 93, 102, 103, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114]
       },
       {
         name: "الشحات محمد أنور",
         riwaya: "حفص عن عاصم",
-        server: "https://server11.mp3quran.net/shahat/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/ash_shahaat_muhammad_anwar/",
-          "https://server8.mp3quran.net/shahat/"
-        ],
+        server: "https://media.way2quran.com/al-shahat-muhammad-anwar/hafs-an-asim/",
+        fallbackServers: ["https://download.tvquran.com/download/recitations/375/291/"],
         surahs: []
       },
       {
         name: "كدو عبد الباسط",
         riwaya: "حفص عن عاصم",
         server: "https://server7.mp3quran.net/basit/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/abdul_basit_murattal/"
-        ],
+        fallbackServers: ["https://download.quranicaudio.com/quran/abdul_basit_murattal/"],
         surahs: []
       },
       {
         name: "محمود علي البنا",
         riwaya: "حفص عن عاصم - مرتل",
         server: "https://server8.mp3quran.net/bna/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/mahmood_ali_albana/"
-        ],
+        fallbackServers: ["https://download.quranicaudio.com/quran/mahmood_ali_albana/"],
         surahs: []
       },
       {
         name: "محمود علي البنا (المجود)",
         riwaya: "حفص عن عاصم - مجود",
         server: "https://server8.mp3quran.net/bna/Almusshaf-Al-Mojawwad/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/mahmood_ali_albana_mojawwad/",
-          "https://server8.mp3quran.net/bna/"
-        ],
+        fallbackServers: ["https://download.quranicaudio.com/quran/mahmood_ali_albana_mojawwad/", "https://server8.mp3quran.net/bna/"],
         surahs: []
       },
       {
         name: "محمد رفعت (المجود)",
         riwaya: "حفص عن عاصم - مجود",
         server: "https://server14.mp3quran.net/refat/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/muhammad_rifat/"
-        ],
+        fallbackServers: ["https://download.quranicaudio.com/quran/muhammad_rifat/"],
         surahs: []
       },
       {
         name: "مصطفى إسماعيل",
         riwaya: "حفص عن عاصم - مرتل",
         server: "https://server8.mp3quran.net/mustafa/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/mustafa_al3azzawi/",
-          "https://download.quranicaudio.com/quran/mustafa_ismaeel/"
-        ],
+        fallbackServers: ["https://download.quranicaudio.com/quran/mustafa_al3azzawi/", "https://download.quranicaudio.com/quran/mustafa_ismaeel/"],
         surahs: []
       },
       {
         name: "مصطفى إسماعيل (المجود)",
         riwaya: "حفص عن عاصم - مجود",
         server: "https://server8.mp3quran.net/mustafa/Almusshaf-Al-Mojawwad/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/mustafa_ismaeel_mojawwad/",
-          "https://server8.mp3quran.net/mustafa/"
-        ],
+        fallbackServers: ["https://download.quranicaudio.com/quran/mustafa_ismaeel_mojawwad/", "https://server8.mp3quran.net/mustafa/"],
         surahs: []
       },
       {
         name: "محمد محمود الطبلاوي",
         riwaya: "حفص عن عاصم - مرتل",
         server: "https://server12.mp3quran.net/tblawi/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/mohammad_altablawi/"
-        ],
+        fallbackServers: ["https://download.quranicaudio.com/quran/mohammad_altablawi/"],
         surahs: []
       },
       {
         name: "محمد جبريل",
         riwaya: "حفص عن عاصم",
         server: "https://server8.mp3quran.net/jbrl/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/muhammad_jibreel/"
-        ],
+        fallbackServers: ["https://download.quranicaudio.com/quran/muhammad_jibreel/"],
         surahs: []
       },
       {
         name: "أحمد نعينع",
         riwaya: "حفص عن عاصم",
         server: "https://server11.mp3quran.net/ahmad_nu/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/ahmad_nauina/"
-        ],
+        fallbackServers: ["https://download.quranicaudio.com/quran/ahmad_nauina/"],
         surahs: []
       },
       {
         name: "راغب مصطفى غلوش",
         riwaya: "حفص عن عاصم",
-        server: "https://server8.mp3quran.net/ragheb/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/ragheb_mustafa_ghalwash/",
-          "https://server11.mp3quran.net/ragheb/"
-        ],
-        surahs: []
+        server: "https://media.way2quran.com/raghib-mostafa-ghalwash/hafs-an-asim/",
+        fallbackServers: [],
+        surahs: [7, 17, 21, 25, 36, 37, 42, 49, 50, 54, 83, 90, 96]
       },
       {
         name: "عبد الباسط عبد الصمد",
         riwaya: "حفص عن عاصم - مرتل",
         server: "https://server7.mp3quran.net/basit/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/abdul_basit_murattal/"
-        ],
+        fallbackServers: ["https://download.quranicaudio.com/quran/abdul_basit_murattal/"],
         surahs: []
       },
       {
         name: "محمد صديق المنشاوي",
         riwaya: "حفص عن عاصم - مرتل",
         server: "https://server10.mp3quran.net/minsh/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/muhammad_siddeeq_al-minshaawee/"
-        ],
+        fallbackServers: ["https://download.quranicaudio.com/quran/muhammad_siddeeq_al-minshaawee/"],
         surahs: []
       },
       {
         name: "محمد صديق المنشاوي (المجود)",
         riwaya: "حفص عن عاصم - مجود",
         server: "https://server10.mp3quran.net/minsh/Almusshaf-Al-Mojawwad/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/muhammad_siddiq_al-minshawi_mojawwad/"
-        ],
+        fallbackServers: ["https://download.quranicaudio.com/quran/muhammad_siddiq_al-minshawi_mojawwad/"],
         surahs: []
       },
       {
         name: "محمود خليل الحصري",
         riwaya: "حفص عن عاصم - مرتل",
         server: "https://server13.mp3quran.net/husr/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/mahmood_khaleel_al-husaree/"
-        ],
+        fallbackServers: ["https://download.quranicaudio.com/quran/mahmood_khaleel_al-husaree/"],
         surahs: []
       },
       {
@@ -1527,20 +1543,16 @@
       },
       {
         name: "عمر القزابري",
-        riwaya: "ورش عن نافع",
-        server: "https://server9.mp3quran.net/omar/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/omar_al_qazabri/"
-        ],
+        riwaya: "ورش عن نافع - مرتل",
+        server: "https://cdn.mp3quran.net/audio/omar-kazabri/r1/",
+        fallbackServers: [],
         surahs: []
       },
       {
         name: "عبد الله كامل",
         riwaya: "حفص عن عاصم",
         server: "https://server16.mp3quran.net/kamel/Rewayat-Hafs-A-n-Assem/",
-        fallbackServers: [
-          "https://download.quranicaudio.com/quran/abdullah_kamel/"
-        ],
+        fallbackServers: ["https://download.quranicaudio.com/quran/abdullah_kamel/"],
         surahs: []
       }
     ];
@@ -1619,6 +1631,7 @@
     const customReciterList = document.getElementById("customReciterList");
     const reciterCount = document.getElementById("reciterCount");
     const surahSelect = document.getElementById("surahSelect");
+
     const audioPlayer = document.getElementById("audioPlayer");
     const cpPlayBtn = document.getElementById("cpPlayBtn");
     const cpSeekBar = document.getElementById("cpSeekBar");
@@ -1640,7 +1653,44 @@
     const nextBtn = document.getElementById("nextBtn");
     const favCount = document.getElementById("favCount");
     const favList = document.getElementById("favList");
+    const honorGrid = document.getElementById("honorGrid");
     const shareSiteBtn = document.getElementById("shareSiteBtn");
+
+    function renderHonorRoll() {
+      let extraNames = [];
+      try {
+        extraNames = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXTRA_HONOR) || "[]");
+      } catch (e) {}
+
+      const merged = [...HONOR_ROLL_MEMBERS];
+      extraNames.forEach(n => {
+        if (n && !merged.includes(n)) merged.push(n);
+      });
+
+      const medals = ["🥇", "🥈", "🥉", "🌟"];
+      honorGrid.innerHTML = "";
+      merged.forEach((name, index) => {
+        const card = document.createElement("div");
+        card.className = "honor-card";
+        card.innerHTML = `<span class="honor-medal">${medals[index] || "🌟"}</span><span>${name}</span>`;
+        honorGrid.appendChild(card);
+      });
+    }
+
+    function addCurrentUserToHonorRoll() {
+      const user = getCurrentUser().trim();
+      if (!user) return;
+      if (HONOR_ROLL_MEMBERS.includes(user)) return;
+      let extraNames = [];
+      try {
+        extraNames = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXTRA_HONOR) || "[]");
+      } catch (e) {}
+      if (!extraNames.includes(user)) {
+        extraNames.push(user);
+        localStorage.setItem(STORAGE_KEYS.EXTRA_HONOR, JSON.stringify(extraNames));
+        renderHonorRoll();
+      }
+    }
 
     function applyBackgroundImage() {
       const cleanUrl = (BACKGROUND_IMAGE_DATA_URL || "").trim();
@@ -1669,14 +1719,7 @@
           display: "standalone",
           background_color: "#071220",
           theme_color: "#071220",
-          icons: [
-            {
-              src: iconUrl,
-              sizes: "192x192",
-              type: "image/svg+xml",
-              purpose: "any"
-            }
-          ]
+          icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any" }]
         };
 
         const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
@@ -1688,23 +1731,15 @@
 
         if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
           const swCode = `
-            const CACHE_NAME = "quran-lib-shell-v1";
-            self.addEventListener("install", (event) => {
-              self.skipWaiting();
-            });
-            self.addEventListener("activate", (event) => {
-              event.waitUntil(self.clients.claim());
-            });
+            self.addEventListener("install", (event) => self.skipWaiting());
+            self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
             self.addEventListener("fetch", (event) => {
               if (event.request.method !== "GET") return;
-              event.respondWith(
-                fetch(event.request).catch(() => caches.match(event.request))
-              );
+              event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
             });
           `;
           const swBlob = new Blob([swCode], { type: "application/javascript" });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {});
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
         }
       } catch (e) {}
     }
@@ -1731,12 +1766,10 @@
       const d = String(now.getDate()).padStart(2, "0");
       const dayKey = `day_${y}-${m}-${d}`;
       const monthKey = `month_${y}-${m}`;
-
       const startOfYear = new Date(y, 0, 1);
       const pastDays = Math.floor((now - startOfYear) / 86400000);
       const weekNum = Math.ceil((pastDays + startOfYear.getDay() + 1) / 7);
       const weekKey = `week_${y}-W${String(weekNum).padStart(2, "0")}`;
-
       return { day: dayKey, week: weekKey, month: monthKey };
     }
 
@@ -1752,102 +1785,29 @@
       localStorage.setItem(STORAGE_KEYS.POPULAR, JSON.stringify(data));
     }
 
-    async function pushToFirestoreIfConfigured(periodKey, meta) {
-      if (!FIRESTORE_REST_BASE) return;
-      try {
-        const docId = encodeURIComponent(meta.id);
-        const url = `${FIRESTORE_REST_BASE}/popular_${periodKey}/${docId}`;
-        const getRes = await fetch(url);
-        let currentCount = 0;
-        if (getRes.ok) {
-          const json = await getRes.json();
-          currentCount = Number(json.fields?.count?.integerValue || 0);
-        }
-        await fetch(url, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            fields: {
-              id: { stringValue: meta.id },
-              reciterName: { stringValue: meta.reciterName },
-              riwaya: { stringValue: meta.riwaya },
-              surahNum: { integerValue: String(meta.surahNum) },
-              surahName: { stringValue: meta.surahName },
-              url: { stringValue: meta.url },
-              count: { integerValue: String(currentCount + 1) }
-            }
-          })
-        });
-      } catch (e) {}
-    }
-
-    async function fetchFirestoreTopForPeriod(periodKey) {
-      if (!FIRESTORE_REST_BASE) return null;
-      try {
-        const res = await fetch(`${FIRESTORE_REST_BASE}/popular_${periodKey}`);
-        if (!res.ok) return null;
-        const data = await res.json();
-        const docs = data.documents || [];
-        if (!docs.length) return null;
-        let best = null;
-        docs.forEach(doc => {
-          const f = doc.fields || {};
-          const count = Number(f.count?.integerValue || 0);
-          if (!best || count > best.count) {
-            best = {
-              id: f.id?.stringValue || "",
-              reciterName: f.reciterName?.stringValue || "",
-              riwaya: f.riwaya?.stringValue || "",
-              surahNum: Number(f.surahNum?.integerValue || 1),
-              surahName: f.surahName?.stringValue || "",
-              url: f.url?.stringValue || "",
-              count
-            };
-          }
-        });
-        return best;
-      } catch (e) {
-        return null;
-      }
-    }
-
     function recordQualifiedListen(meta) {
-      if (!meta || !meta.id) return;
-      if (countedSessionTracks.has(meta.id)) return;
+      if (!meta || !meta.id || countedSessionTracks.has(meta.id)) return;
       countedSessionTracks.add(meta.id);
-
       const keys = getPeriodKeys();
       const pop = getLocalPopularData();
       [keys.day, keys.week, keys.month].forEach(pKey => {
         if (!pop[pKey]) pop[pKey] = {};
-        if (!pop[pKey][meta.id]) {
-          pop[pKey][meta.id] = { ...meta, count: 0 };
-        }
+        if (!pop[pKey][meta.id]) pop[pKey][meta.id] = { ...meta, count: 0 };
         pop[pKey][meta.id].count += 1;
-        pushToFirestoreIfConfigured(pKey, meta);
       });
       saveLocalPopularData(pop);
       renderTopListened(activePeriod);
     }
 
-    async function renderTopListened(period = "day") {
+    function renderTopListened(period = "day") {
       activePeriod = period;
       const keys = getPeriodKeys();
-      const keyForPeriod = keys[period] || keys.day;
-
-      let best = await fetchFirestoreTopForPeriod(keyForPeriod);
-      if (!best) {
-        const pop = getLocalPopularData();
-        const bucket = pop[keyForPeriod] || {};
-        const items = Object.values(bucket);
-        if (items.length > 0) {
-          best = items.sort((a, b) => b.count - a.count)[0];
-        }
-      }
-
+      const bucket = getLocalPopularData()[keys[period] || keys.day] || {};
+      const items = Object.values(bucket);
       const periodLabel = period === "day" ? "اليوم" : period === "week" ? "هذا الأسبوع" : "هذا الشهر";
 
-      if (best && best.count > 0) {
+      if (items.length > 0) {
+        const best = items.sort((a, b) => b.count - a.count)[0];
         topTrackTitle.textContent = `🎧 سورة ${best.surahName} — ${best.reciterName}`;
         topTrackMeta.textContent = `الأكثر استماعاً في (${periodLabel}) • عدد مرات الاستماع المؤهلة: ${best.count}`;
         topPlayBtn.style.display = "inline-block";
@@ -1860,10 +1820,7 @@
     }
 
     function sanitizeFileName(str) {
-      return (str || "")
-        .replace(/[\\/:*?"<>|]/g, "")
-        .trim()
-        .replace(/\s+/g, "_");
+      return (str || "").replace(/[\\/:*?"<>|]/g, "").trim().replace(/\s+/g, "_");
     }
 
     function formatTime(sec) {
@@ -1908,6 +1865,7 @@
         toggleLoginBtn.textContent = "🔐 تسجيل الدخول";
       }
       renderFavorites();
+      renderHonorRoll();
     }
 
     function getFavorites() {
@@ -1928,20 +1886,23 @@
       return activeReciter;
     }
 
+    function padThree(num) {
+      return String(num).padStart(3, "0");
+    }
+
     function getCurrentTrackMeta() {
       const reciter = getSelectedReciter();
       const surahNum = Number(surahSelect.value);
       if (!reciter || !surahNum) return null;
       const server = reciter.server.endsWith("/") ? reciter.server : reciter.server + "/";
-      const url = `${server}${padThree(surahNum)}.mp3`;
       return {
         id: `${reciter.name}__${reciter.riwaya}__${surahNum}`,
         reciterName: reciter.name,
         riwaya: reciter.riwaya,
-        server: server,
-        surahNum: surahNum,
+        server,
+        surahNum,
         surahName: surahNames[surahNum - 1],
-        url: url
+        url: `${server}${padThree(surahNum)}.mp3`
       };
     }
 
@@ -1989,8 +1950,7 @@
         delBtn.className = "fav-del-btn";
         delBtn.textContent = "حذف";
         delBtn.addEventListener("click", () => {
-          const updated = getFavorites().filter((_, i) => i !== idx);
-          setFavorites(updated);
+          setFavorites(getFavorites().filter((_, i) => i !== idx));
         });
 
         btns.appendChild(playBtn);
@@ -2004,19 +1964,16 @@
     function saveLastPlayed(seconds = 0) {
       const meta = getCurrentTrackMeta();
       if (!meta) return;
-      const payload = {
+      localStorage.setItem(STORAGE_KEYS.LAST, JSON.stringify({
         ...meta,
         seconds: Math.floor(seconds || audioPlayer.currentTime || 0),
         updatedAt: Date.now()
-      };
-      localStorage.setItem(STORAGE_KEYS.LAST, JSON.stringify(payload));
+      }));
     }
 
     function checkLastPlayedBanner() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEYS.LAST);
-        if (!raw) return;
-        const data = JSON.parse(raw);
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEYS.LAST) || "null");
         if (!data || !data.url) return;
         pendingResumeData = data;
         const mins = Math.floor((data.seconds || 0) / 60);
@@ -2033,13 +1990,8 @@
 
     function playSpecificTrack(item, resumeSeconds = 0) {
       if (!item || !item.url) return;
-      const matchedReciter = allReciters.find(
-        r => r.name === item.reciterName && r.riwaya === item.riwaya
-      ) || allReciters.find(
-        r => r.name === item.reciterName
-      ) || filteredReciters.find(
-        r => r.name === item.reciterName
-      );
+      const matchedReciter = allReciters.find(r => r.name === item.reciterName && r.riwaya === item.riwaya)
+        || allReciters.find(r => r.name === item.reciterName);
 
       if (matchedReciter) {
         activeReciter = matchedReciter;
@@ -2047,13 +1999,10 @@
         updateSurahDropdown(matchedReciter.surahs);
         renderReciters(filteredReciters, false);
       }
-      if (item.surahNum) {
-        surahSelect.value = item.surahNum;
-      }
+      if (item.surahNum) surahSelect.value = item.surahNum;
 
       resetListenProgressForTrack();
-      const recObj = getSelectedReciter();
-      const built = recObj ? buildCandidateUrls(recObj, item.surahNum) : [];
+      const built = matchedReciter ? buildCandidateUrls(matchedReciter, item.surahNum) : [];
       currentCandidateUrls = Array.from(new Set([item.url, ...built].filter(Boolean)));
       currentCandidateIndex = 0;
       currentUrl = currentCandidateUrls[0];
@@ -2087,19 +2036,12 @@
       let excludeIdx = currentSpotlightIndex;
       if (excludeIdx < 0) {
         const saved = Number(localStorage.getItem(STORAGE_KEYS.LAST_SPOTLIGHT));
-        if (!Number.isNaN(saved) && saved >= 0 && saved < dailyItems.length) {
-          excludeIdx = saved;
-        }
+        if (!Number.isNaN(saved) && saved >= 0 && saved < dailyItems.length) excludeIdx = saved;
       }
-
       let nextIdx = Math.floor(Math.random() * dailyItems.length);
-      if (dailyItems.length > 1 && nextIdx === excludeIdx) {
-        nextIdx = (nextIdx + 1) % dailyItems.length;
-      }
-
+      if (dailyItems.length > 1 && nextIdx === excludeIdx) nextIdx = (nextIdx + 1) % dailyItems.length;
       currentSpotlightIndex = nextIdx;
       localStorage.setItem(STORAGE_KEYS.LAST_SPOTLIGHT, String(nextIdx));
-
       const item = dailyItems[nextIdx];
       spotlightBadge.textContent = item.badge;
       spotlightText.textContent = item.text;
@@ -2132,16 +2074,10 @@
 
     function sortRecitersAlphabetically(list) {
       return [...list].sort((a, b) => {
-        const nameA = normalizeArabicForSort(a.name);
-        const nameB = normalizeArabicForSort(b.name);
-        const byName = nameA.localeCompare(nameB, "ar");
+        const byName = normalizeArabicForSort(a.name).localeCompare(normalizeArabicForSort(b.name), "ar");
         if (byName !== 0) return byName;
         return normalizeArabicForSort(a.riwaya).localeCompare(normalizeArabicForSort(b.riwaya), "ar");
       });
-    }
-
-    function padThree(num) {
-      return String(num).padStart(3, "0");
     }
 
     function formatReciterLabel(r) {
@@ -2150,7 +2086,6 @@
 
     function applyFiltersAndSearch(autoPlayOnSelect = false) {
       let baseList = allReciters;
-
       if (activeFilter === "favs") {
         const favKeys = new Set(getFavorites().map(f => `${f.reciterName}__${f.riwaya}`));
         baseList = allReciters.filter(r => favKeys.has(`${r.name}__${r.riwaya}`));
@@ -2162,14 +2097,11 @@
         return;
       }
 
-      const normQuery = normalizeArabicForSearch(val);
-      const queryTokens = normQuery.split(" ").filter(Boolean);
-
+      const tokens = normalizeArabicForSearch(val).split(" ").filter(Boolean);
       const searched = baseList.filter(r => {
         const hay = normalizeArabicForSearch(`${r.name} ${r.riwaya}`);
-        return queryTokens.every(token => hay.includes(token));
+        return tokens.every(token => hay.includes(token));
       });
-
       renderReciters(searched, autoPlayOnSelect);
     }
 
@@ -2187,9 +2119,7 @@
         surahSelect.appendChild(opt);
       });
 
-      if (list.includes(prevSurah)) {
-        surahSelect.value = prevSurah;
-      }
+      if (list.includes(prevSurah)) surahSelect.value = prevSurah;
     }
 
     function isSameReciter(a, b) {
@@ -2202,11 +2132,6 @@
       customReciterList.innerHTML = "";
 
       if (!filteredReciters.length) {
-        if (!activeReciter) {
-          customReciterLabel.textContent = activeFilter === "favs"
-            ? "لا توجد قراءات في المفضلة بعد"
-            : "لا يوجد قارئ مطابق";
-        }
         customReciterList.innerHTML = `<div class="custom-select-option">لا توجد نتائج مطابقة</div>`;
         return;
       }
@@ -2231,9 +2156,7 @@
         customReciterList.appendChild(item);
       });
 
-      if (activeReciter) {
-        customReciterLabel.textContent = formatReciterLabel(activeReciter);
-      }
+      if (activeReciter) customReciterLabel.textContent = formatReciterLabel(activeReciter);
     }
 
     function onReciterChange(autoPlay = true) {
@@ -2293,14 +2216,12 @@
         const res = await fetch(MP3QURAN_API);
         if (!res.ok) throw new Error("Network error");
         const data = await res.json();
-
         const list = [];
+
         (data.reciters || []).forEach(r => {
           (r.moshaf || []).forEach(m => {
             if (m.server) {
-              const surahArr = m.surah_list
-                ? m.surah_list.split(",").map(Number).filter(Boolean)
-                : [];
+              const surahArr = m.surah_list ? m.surah_list.split(",").map(Number).filter(Boolean) : [];
               list.push({
                 name: r.name,
                 riwaya: m.name || "حفص عن عاصم",
@@ -2320,17 +2241,18 @@
           extraCuratedReciters.forEach(extra => {
             const normExtraName = normalizeArabicForSort(extra.name);
             const normExtraRiwaya = normalizeArabicForSort(extra.riwaya);
-
             list.forEach(existing => {
-              const sameName = normalizeArabicForSort(existing.name) === normExtraName;
-              const sameRiwaya = normalizeArabicForSort(existing.riwaya) === normExtraRiwaya;
-              if (sameName && sameRiwaya && Array.isArray(extra.fallbackServers) && extra.fallbackServers.length > 0) {
-                const merged = [
+              if (
+                normalizeArabicForSort(existing.name) === normExtraName &&
+                normalizeArabicForSort(existing.riwaya) === normExtraRiwaya &&
+                Array.isArray(extra.fallbackServers) &&
+                extra.fallbackServers.length > 0
+              ) {
+                existing.fallbackServers = Array.from(new Set([
                   ...(existing.fallbackServers || []),
                   extra.server,
                   ...extra.fallbackServers
-                ].filter(u => u && u !== existing.server);
-                existing.fallbackServers = Array.from(new Set(merged));
+                ].filter(u => u && u !== existing.server)));
               }
             });
 
@@ -2357,34 +2279,23 @@
     customReciterTrigger.addEventListener("click", (e) => {
       e.stopPropagation();
       customReciterBox.classList.toggle("open");
-      if (document.activeElement && document.activeElement.blur) {
-        document.activeElement.blur();
-      }
     });
 
-    dropdownSearchInput.addEventListener("input", () => {
-      applyFiltersAndSearch(false);
-    });
-
+    dropdownSearchInput.addEventListener("input", () => applyFiltersAndSearch(false));
     dropdownClearBtn.addEventListener("click", () => {
       dropdownSearchInput.value = "";
       applyFiltersAndSearch(false);
     });
 
     document.addEventListener("click", (e) => {
-      if (!customReciterBox.contains(e.target)) {
-        customReciterBox.classList.remove("open");
-      }
+      if (!customReciterBox.contains(e.target)) customReciterBox.classList.remove("open");
     });
 
     periodTabs.addEventListener("click", (e) => {
       const btn = e.target.closest(".period-tab");
       if (!btn) return;
-      const period = btn.dataset.period || "day";
-      periodTabs.querySelectorAll(".period-tab").forEach(t => {
-        t.classList.toggle("active", t === btn);
-      });
-      renderTopListened(period);
+      periodTabs.querySelectorAll(".period-tab").forEach(t => t.classList.toggle("active", t === btn));
+      renderTopListened(btn.dataset.period || "day");
     });
 
     cpPlayBtn.addEventListener("click", () => {
@@ -2402,19 +2313,10 @@
       const pct = Number(cpSeekBar.value);
       setSeekVisualByPct(pct);
       if (isFinite(audioPlayer.duration) && audioPlayer.duration > 0) {
-        const targetTime = (pct / 100) * audioPlayer.duration;
-        audioPlayer.currentTime = targetTime;
-        cpCurrentTime.textContent = formatTime(targetTime);
+        audioPlayer.currentTime = (pct / 100) * audioPlayer.duration;
+        cpCurrentTime.textContent = formatTime(audioPlayer.currentTime);
       }
       lastTickTime = Date.now();
-    });
-
-    cpSeekBar.addEventListener("change", () => {
-      const pct = Number(cpSeekBar.value);
-      setSeekVisualByPct(pct);
-      if (isFinite(audioPlayer.duration) && audioPlayer.duration > 0) {
-        audioPlayer.currentTime = (pct / 100) * audioPlayer.duration;
-      }
     });
 
     cpVolBar.addEventListener("input", () => {
@@ -2442,16 +2344,11 @@
         sleepTimerId = null;
       }
       const mins = Number(cpSleepSelect.value);
-      if (!mins) {
-        statusText.textContent = "💤 تم إلغاء مؤقت النوم.";
-        return;
-      }
-      statusText.textContent = `💤 تم ضبط مؤقت النوم على ${mins} دقيقة.`;
+      if (!mins) return;
       sleepTimerId = setTimeout(() => {
         audioPlayer.pause();
         cpSleepSelect.value = "0";
         playerStatePill.textContent = "توقف بالمؤقت";
-        statusText.textContent = "💤 تم إيقاف التشغيل تلقائياً حسب مؤقت النوم.";
       }, mins * 60 * 1000);
     });
 
@@ -2464,9 +2361,7 @@
       const btn = e.target.closest(".filter-chip");
       if (!btn) return;
       activeFilter = btn.dataset.filter || "all";
-      quickFilters.querySelectorAll(".filter-chip").forEach(c => {
-        c.classList.toggle("active", c === btn);
-      });
+      quickFilters.querySelectorAll(".filter-chip").forEach(c => c.classList.toggle("active", c === btn));
       applyFiltersAndSearch(false);
     });
 
@@ -2478,10 +2373,7 @@
 
     saveLoginBtn.addEventListener("click", () => {
       const name = usernameInput.value.trim();
-      if (!name) {
-        alert("من فضلك اكتب اسمك أولاً.");
-        return;
-      }
+      if (!name) return;
       localStorage.setItem(STORAGE_KEYS.USER, name);
       loginPanel.classList.remove("open");
       renderUserUI();
@@ -2493,13 +2385,10 @@
     });
 
     resumePlayBtn.addEventListener("click", () => {
-      if (pendingResumeData) {
-        playSpecificTrack(pendingResumeData, pendingResumeData.seconds || 0);
-      }
+      if (pendingResumeData) playSpecificTrack(pendingResumeData, pendingResumeData.seconds || 0);
     });
 
     refreshSpotlightBtn.addEventListener("click", showRandomSpotlight);
-
     surahSelect.addEventListener("change", () => loadTrack(true));
 
     prevBtn.addEventListener("click", () => {
@@ -2521,11 +2410,8 @@
       if (!meta) return;
       const favs = getFavorites();
       const idx = favs.findIndex(item => item.id === meta.id);
-      if (idx !== -1) {
-        favs.splice(idx, 1);
-      } else {
-        favs.unshift(meta);
-      }
+      if (idx !== -1) favs.splice(idx, 1);
+      else favs.unshift(meta);
       setFavorites(favs);
     });
 
@@ -2555,20 +2441,15 @@
     });
 
     shareSiteBtn.addEventListener("click", async () => {
+      addCurrentUserToHonorRoll();
       const shareText = "مكتبة التلاوات القرآنية الشاملة — ابتغاء وجه الله وفي ميزان الحسنات. شاركها للأجر 🌟";
       const shareUrl = window.location.href;
-
       if (navigator.share) {
         try {
-          await navigator.share({
-            title: "مكتبة التلاوات القرآنية الشاملة",
-            text: shareText,
-            url: shareUrl
-          });
+          await navigator.share({ title: "مكتبة التلاوات القرآنية الشاملة", text: shareText, url: shareUrl });
           return;
         } catch (err) {}
       }
-
       if (navigator.clipboard && navigator.clipboard.writeText) {
         try {
           await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
@@ -2578,7 +2459,6 @@
           return;
         } catch (err) {}
       }
-
       prompt("انسخ الرابط لمشاركته للأجر:", shareUrl);
     });
 
@@ -2613,20 +2493,13 @@
         const now = Date.now();
         if (lastTickTime) {
           const deltaSec = (now - lastTickTime) / 1000;
-          if (deltaSec > 0 && deltaSec <= 4) {
-            accumulatedListenSeconds += deltaSec;
-          }
+          if (deltaSec > 0 && deltaSec <= 4) accumulatedListenSeconds += deltaSec;
         }
         lastTickTime = now;
 
         const meta = getCurrentTrackMeta();
-        if (meta && accumulatedListenSeconds >= MIN_LISTEN_SECONDS) {
-          recordQualifiedListen(meta);
-        }
-
-        if (Math.floor(audioPlayer.currentTime) % 5 === 0) {
-          saveLastPlayed(audioPlayer.currentTime);
-        }
+        if (meta && accumulatedListenSeconds >= MIN_LISTEN_SECONDS) recordQualifiedListen(meta);
+        if (Math.floor(audioPlayer.currentTime) % 5 === 0) saveLastPlayed(audioPlayer.currentTime);
       }
     });
 
@@ -2634,17 +2507,13 @@
       cpPlayBtn.textContent = "▶";
       lastTickTime = null;
       saveLastPlayed(audioPlayer.currentTime);
-      if (!audioPlayer.ended) {
-        playerStatePill.textContent = "متوقف مؤقتاً";
-      }
+      if (!audioPlayer.ended) playerStatePill.textContent = "متوقف مؤقتاً";
     });
 
     audioPlayer.addEventListener("canplay", () => {
       cpDuration.textContent = formatTime(audioPlayer.duration);
       updateSeekVisual();
-      if (audioPlayer.paused) {
-        playerStatePill.textContent = "جاهز للتشغيل";
-      }
+      if (audioPlayer.paused) playerStatePill.textContent = "جاهز للتشغيل";
       statusText.textContent = "🔊 جاهز للتشغيل.";
     });
 
@@ -2674,16 +2543,13 @@
         statusText.textContent = "🔄 جاري التحويل تلقائياً إلى مصدر صوتي بديل...";
         audioPlayer.src = currentUrl;
         audioPlayer.playbackRate = Number(cpSpeedSelect.value) || 1;
-        audioPlayer.play().catch(() => {
-          playerStatePill.textContent = "جاهز للتشغيل";
-          statusText.textContent = "▶️ اضغط على زر التشغيل لبدء الاستماع.";
-        });
+        audioPlayer.play().catch(() => {});
         return;
       }
       cpPlayBtn.textContent = "▶";
       lastTickTime = null;
       playerStatePill.textContent = "تنبيه";
-      statusText.textContent = "⚠️ تعذر تشغيل هذه السورة من المصادر المتاحة حالياً، جرب سورة أو قارئاً آخر.";
+      statusText.textContent = "⚠️ تعذر تشغيل هذه السورة من المصادر المتاحة حالياً.";
     });
 
     applyBackgroundImage();
@@ -2694,5 +2560,54 @@
     renderTopListened("day");
     fetchAllReciters();
   </script>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var panel = $("cpPanel"), vb = $("cpVolBtn"), sb = $("cpSpeedBtn");
+  function openSec(sec, btn) {
+    var same = !panel.hidden && panel.getAttribute("data-open") === sec;
+    vb.classList.remove("open"); sb.classList.remove("open");
+    if (same) { panel.hidden = true; return; }
+    panel.setAttribute("data-open", sec); panel.hidden = false; btn.classList.add("open");
+  }
+  vb.addEventListener("click", function () { openSec("vol", vb); });
+  sb.addEventListener("click", function () { openSec("speed", sb); });
+  $("cpSummary").textContent = "";
+})();
+</script>
+<script>
+/* surah search: same logic as the reciter search (normalizeArabicForSearch, every word must match), placed above the surah list.
+   The surah <select> itself is not changed; picking a result sets it and fires its own "change" handler. */
+(function(){
+  var sel=document.getElementById("surahSelect"), inp=document.getElementById("surahSearchInput"),
+      clr=document.getElementById("surahSearchClear"), list=document.getElementById("surahSearchList");
+  if(!sel||!inp||!clr||!list) return;
+  function render(){
+    var val=inp.value.trim();
+    list.innerHTML="";
+    if(!val){ list.style.display="none"; return; }
+    var tokens=normalizeArabicForSearch(val).split(" ").filter(Boolean), n=0;
+    Array.prototype.forEach.call(sel.options,function(o){
+      var hay=normalizeArabicForSearch(o.textContent);
+      if(!tokens.every(function(t){return hay.includes(t);})) return;
+      n++;
+      var item=document.createElement("div");
+      item.className="custom-select-option"+(o.value===sel.value?" selected":"");
+      item.textContent=o.textContent;
+      item.addEventListener("click",function(){
+        sel.value=o.value;
+        sel.dispatchEvent(new Event("change"));
+        inp.value=""; render();
+      });
+      list.appendChild(item);
+    });
+    if(!n){ var e=document.createElement("div"); e.className="custom-select-option"; e.textContent="لا توجد نتائج مطابقة"; list.appendChild(e); }
+    list.style.display="block";
+  }
+  inp.addEventListener("input",render);
+  clr.addEventListener("click",function(){ inp.value=""; render(); });
+})();
+</script>
 </body>
 </html>
