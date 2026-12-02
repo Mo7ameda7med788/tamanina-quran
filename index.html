@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#071220" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="مكتبة التلاوات" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script>try{if(localStorage.getItem("tamanina-theme")==="beige")document.documentElement.setAttribute("data-theme","beige");}catch(e){}</script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="مكتبة التلاوات" />
@@ -1106,6 +1113,74 @@
     /* honor board: no medal marks next to names; names centered in their cards */
     .honor-medal { display: none !important; }
     .honor-card { justify-content: center; gap: 0; }
+
+    /* ===== THEME: beige/white override, active only when html[data-theme="beige"] (colors identical to the beige build) ===== */
+    html[data-theme="beige"] { --bg-main: #eef0f3; --bg-card: #ffffff; --bg-surface: #f4f3ea; --bg-hover: #ecebdc; --border: #dfe1e6; --accent: #5b6420; --accent-dark: #4a5218; --accent-soft: rgba(91,100,32,.10); --gold: #b8903a; --gold-bright: #8a6a1c; --gold-soft: rgba(201,162,75,.16); --emerald: #5b6420; --emerald-soft: rgba(91,100,32,.10); --text-main: #222222; --text-sub: #3b3f33; --text-muted: #6b7078; }
+    html[data-theme="beige"] body, html[data-theme="beige"] .animated-bg, html[data-theme="beige"] .animated-bg-overlay { background-color: #eef0f3 !important; background-image: none !important; }
+    html[data-theme="beige"] .container { background: #ffffff !important; border-color: #dfe1e6 !important; box-shadow: 0 8px 24px rgba(0,0,0,.08) !important; }
+    html[data-theme="beige"] .container::before { background: linear-gradient(90deg,#5b6420,#c9a24b) !important; }
+    html[data-theme="beige"] .header h1, html[data-theme="beige"] .top-listened-title, html[data-theme="beige"] .section-title, html[data-theme="beige"] .support-title, html[data-theme="beige"] .ajr-title, html[data-theme="beige"] .honor-title { color: #4a5218 !important; }
+    html[data-theme="beige"] .brand-tag { background: rgba(201,162,75,.16) !important; color: #7a5f1c !important; border-color: rgba(201,162,75,.5) !important; }
+    html[data-theme="beige"] .subtitle, html[data-theme="beige"] .journey-note, html[data-theme="beige"] .support-desc, html[data-theme="beige"] .support-text, html[data-theme="beige"] .footer, html[data-theme="beige"] label, html[data-theme="beige"] .empty-fav, html[data-theme="beige"] .top-track-sub, html[data-theme="beige"] .status, html[data-theme="beige"] .honor-subtitle { color: #3b3f33 !important; }
+    html[data-theme="beige"] .journey-note, html[data-theme="beige"] .account-bar, html[data-theme="beige"] .login-panel, html[data-theme="beige"] .resume-banner, html[data-theme="beige"] .install-guide, html[data-theme="beige"] .daily-spotlight, html[data-theme="beige"] .top-listened-card, html[data-theme="beige"] .controls, html[data-theme="beige"] .favorites-section, html[data-theme="beige"] .support-box, html[data-theme="beige"] .honor-board, html[data-theme="beige"] .status, html[data-theme="beige"] .info-badge { background: #f4f3ea !important; border-color: #e3dfc6 !important; color: #222 !important; box-shadow: none !important; }
+    html[data-theme="beige"] .player-box, html[data-theme="beige"] .fav-list > *, html[data-theme="beige"] .top-track-info { background: #ffffff !important; border-color: #e3dfc6 !important; color: #222 !important; box-shadow: none !important; }
+    html[data-theme="beige"] .daily-spotlight { background: #5b6420 !important; color: #fff !important; }
+    html[data-theme="beige"] .daily-spotlight .spotlight-text { color: #f0d98a !important; }
+    html[data-theme="beige"] .daily-spotlight .spotlight-note, html[data-theme="beige"] .daily-spotlight .spotlight-tag { color: #efe6c4 !important; }
+    html[data-theme="beige"] .install-btn, html[data-theme="beige"] .top-play-btn, html[data-theme="beige"] .resume-btn, html[data-theme="beige"] #saveLoginBtn, html[data-theme="beige"] #nextBtn, html[data-theme="beige"] .share-btn { background: #5b6420 !important; color: #fff !important; border-color: #5b6420 !important; }
+    html[data-theme="beige"] .mini-btn.secondary, html[data-theme="beige"] .actions button.secondary, html[data-theme="beige"] .filter-chip, html[data-theme="beige"] .period-tab, html[data-theme="beige"] .refresh-quote-btn { background: #fff !important; color: #4a5218 !important; border-color: #d9dccb !important; }
+    html[data-theme="beige"] .filter-chip.active, html[data-theme="beige"] .period-tab.active.active { background: #5b6420 !important; color: #fff !important; border-color: #5b6420 !important; }
+    html[data-theme="beige"] .daily-spotlight .refresh-quote-btn { background: #fff !important; }
+    html[data-theme="beige"] input[type=text], html[data-theme="beige"] select, html[data-theme="beige"] .custom-select-trigger, html[data-theme="beige"] .custom-select-search, html[data-theme="beige"] .cp-mini-select { background: #fff !important; color: #222 !important; border-color: #d9dccb !important; }
+    html[data-theme="beige"] .custom-select-dropdown { background: #fff !important; border-color: #d9dccb !important; box-shadow: 0 10px 30px rgba(0,0,0,.18) !important; }
+    html[data-theme="beige"] .custom-select-search-wrap { background: #f4f3ea !important; }
+    html[data-theme="beige"] .custom-select-option { color: #222 !important; }
+    html[data-theme="beige"] .custom-select-option:hover, html[data-theme="beige"] .custom-select-option.selected { background: #f1efdb !important; color: #4a5218 !important; }
+    html[data-theme="beige"] .now-playing { background: #1d5a43 !important; color: #f0d98a !important; border-color: #1d5a43 !important; }
+    html[data-theme="beige"] .info-badge, html[data-theme="beige"] .live-pill { color: #4a5218 !important; }
+    html[data-theme="beige"] .custom-player.cp-v2, html[data-theme="beige"] .cp-v2 { background: #5b6420 !important; border-color: #5b6420 !important; color: #fff !important; box-shadow: none !important; }
+    html[data-theme="beige"] .cp-v2 .cp-t, html[data-theme="beige"] .cp-v2 .cp-bigtime, html[data-theme="beige"] .cp-v2 .cp-summary { color: #fff !important; }
+    html[data-theme="beige"] .cp-v2 .cp-play-btn { background: #fff !important; color: #5b6420 !important; }
+    html[data-theme="beige"] .cp-v2 .cp-panel { background: rgba(255,255,255,.14) !important; border-color: rgba(255,255,255,.25) !important; }
+    html[data-theme="beige"] .cp-v2 .cp-ibtn, html[data-theme="beige"] .cp-v2 .cp-icon-btn { color: #fff !important; border-color: rgba(255,255,255,.35) !important; background: rgba(255,255,255,.10) !important; }
+    html[data-theme="beige"] .ajr-box { background: #5b6420 !important; border-color: #5b6420 !important; }
+    html[data-theme="beige"] .ajr-title, html[data-theme="beige"] .ajr-dua { color: #fff !important; }
+
+    /* ===== volume slider matches the playback progress bar (both themes) ===== */
+    .cp-vol-slider {
+      height: 5px;
+      border: none;
+      border-radius: 999px;
+      background-color: transparent;
+      background-image: linear-gradient(to right, var(--gold) 0%, var(--gold-bright) var(--vol-pct, 100%), rgba(255,255,255,.10) var(--vol-pct, 100%), rgba(255,255,255,.10) 100%);
+      background-repeat: no-repeat;
+      direction: ltr;
+    }
+    .cp-vol-slider::-webkit-slider-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffbeb, var(--gold-bright) 60%, #d97706);
+      border: 2px solid #081222;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.65);
+    }
+    /* actions row: five buttons (share added) */
+    .actions { grid-template-columns: repeat(5, 1fr); }
+    @media (max-width: 600px) {
+      .actions { grid-template-columns: 1fr 1fr; }
+      .actions #shareTrackBtn { grid-column: 1 / -1; }
+    }
+
+
+    /* Android fix: icon left of label, no overlap (flex items, not inline text) */
+    .actions button { display: flex; align-items: center; justify-content: center; gap: 7px; direction: ltr; white-space: nowrap; }
+    .actions button .btn-tx { direction: rtl; }
+    /* Android fix: gold volume fill painted on the real tracks, not only the input background */
+    .cp-vol-slider::-webkit-slider-runnable-track { height: 5px; border-radius: 999px; background: linear-gradient(to right, var(--gold) 0%, var(--gold-bright) var(--vol-pct, 100%), rgba(255,255,255,.10) var(--vol-pct, 100%), rgba(255,255,255,.10) 100%); }
+    .cp-vol-slider::-webkit-slider-thumb { margin-top: -4.5px; }
+    .cp-vol-slider::-moz-range-track { height: 5px; border-radius: 999px; background: rgba(255,255,255,.10); }
+    .cp-vol-slider::-moz-range-progress { height: 5px; border-radius: 999px; background: linear-gradient(to right, var(--gold), var(--gold-bright)); }
+    .cp-vol-slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--gold-bright); border: 2px solid #081222; box-shadow: 0 0 10px rgba(251, 191, 36, 0.65); }
   </style>
 </head>
 <body>
@@ -1131,6 +1206,7 @@
         <span id="userGreeting">زائر كريم</span>
       </div>
       <div class="account-actions">
+        <button type="button" id="themeToggleBtn" class="mini-btn secondary">☀️ الوضع الفاتح</button>
         <button type="button" id="installAppBtn" class="install-btn">📲 إضافة للشاشة الرئيسية</button>
         <button type="button" id="toggleLoginBtn" class="mini-btn secondary">🔐 تسجيل الدخول</button>
         <button type="button" id="logoutBtn" class="mini-btn secondary" style="display:none;">خروج</button>
@@ -1287,10 +1363,11 @@
       </div>
 
       <div class="actions">
-        <button id="prevBtn" type="button" class="secondary">⏮️ السابقة</button>
-        <button id="favBtn" type="button" class="secondary">🤍 حفظ مفضلة</button>
-        <button id="downloadBtn" type="button" class="secondary">⬇️ تحميل</button>
-        <button id="nextBtn" type="button">التالية ⏭️</button>
+        <button id="prevBtn" type="button" class="secondary"><span class="btn-ic">⏮️</span><span class="btn-tx">السابقة</span></button>
+        <button id="favBtn" type="button" class="secondary"><span class="btn-ic">🤍</span><span class="btn-tx">حفظ مفضلة</span></button>
+        <button id="downloadBtn" type="button" class="secondary"><span class="btn-ic">⬇️</span><span class="btn-tx">تحميل</span></button>
+        <button id="nextBtn" type="button"><span class="btn-ic">⏭️</span><span class="btn-tx">التالية</span></button>
+        <button id="shareTrackBtn" type="button" class="secondary"><span class="btn-ic">🔗</span><span class="btn-tx">مشاركة السورة</span></button>
       </div>
       <div class="status" id="statusText">يرجى الانتظار لحظات...</div>
     </div>
@@ -1357,7 +1434,9 @@
       "أحمد سالم",
       "عبد الرحمن",
       "طارق",
-      "فريد شوقي"
+      "إبراهيم محسن",
+      "عبد المنعم محسن",
+      "يوسف شحتة"
     ];
 
     const STORAGE_KEYS = {
@@ -1394,6 +1473,41 @@
     ];
 
     const extraCuratedReciters = [
+      {
+        name: "حمد سنان",
+        riwaya: "حفص عن عاصم",
+        server: "https://download.quranicaudio.com/quran/hamad_sinan/",
+        fallbackServers: [],
+        surahs: []
+      },
+      {
+        name: "عزيز عليلي",
+        riwaya: "حفص عن عاصم",
+        server: "https://download.quranicaudio.com/quran/aziz_alili/",
+        fallbackServers: [],
+        surahs: []
+      },
+      {
+        name: "عبد الرزاق بن عبطان الدليمي",
+        riwaya: "حفص عن عاصم - مجود",
+        server: "https://download.quranicaudio.com/quran/abdulrazaq_bin_abtan_al_dulaimi/",
+        fallbackServers: [],
+        surahs: []
+      },
+      {
+        name: "عبدالله علي جابر (ستوديو)",
+        riwaya: "حفص عن عاصم",
+        server: "https://download.quranicaudio.com/quran/abdullaah_alee_jaabir_studio/",
+        fallbackServers: [],
+        surahs: []
+      },
+      {
+        name: "الدكتور شوقي حامد (مرتل)",
+        riwaya: "حفص عن عاصم - مرتل",
+        server: "https://download.quranicaudio.com/quran/dr.shawqy_7amed/murattal/",
+        fallbackServers: [],
+        surahs: [1, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77]
+      },
       {
         name: "عمر ضياء الدين",
         riwaya: "حفص عن عاصم",
@@ -1706,40 +1820,32 @@
         const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#0a1524"/><circle cx="96" cy="96" r="62" fill="none" stroke="#38bdf8" stroke-width="6"/><text x="96" y="116" text-anchor="middle" font-size="68" fill="#fde047">📖</text></svg>`;
         const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
 
-        const appleLink = document.createElement("link");
-        appleLink.rel = "apple-touch-icon";
-        appleLink.href = iconUrl;
-        document.head.appendChild(appleLink);
-
-        const manifestData = {
-          name: "مكتبة التلاوات القرآنية الشاملة",
-          short_name: "مكتبة التلاوات",
-          start_url: "./",
-          scope: "./",
-          display: "standalone",
-          background_color: "#071220",
-          theme_color: "#071220",
-          icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any" }]
+        // أيقونة آيفون الاحتياطية: تستخدم فقط إذا لم يوجد ملف apple-touch-icon.png
+        const probe = new Image();
+        probe.onerror = () => {
+          const appleLink = document.createElement("link");
+          appleLink.rel = "apple-touch-icon";
+          appleLink.href = iconUrl;
+          document.head.appendChild(appleLink);
         };
+        probe.src = "apple-touch-icon.png";
 
-        const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
-        const manifestUrl = URL.createObjectURL(manifestBlob);
-        const manifestLink = document.createElement("link");
-        manifestLink.rel = "manifest";
-        manifestLink.href = manifestUrl;
-        document.head.appendChild(manifestLink);
-
-        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-          const swCode = `
-            self.addEventListener("install", (event) => self.skipWaiting());
-            self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
-            self.addEventListener("fetch", (event) => {
-              if (event.request.method !== "GET") return;
-              event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
+        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+          navigator.serviceWorker.register("sw.js").then((reg) => {
+            reg.update().catch(() => {});
+            document.addEventListener("visibilitychange", () => {
+              if (document.visibilityState === "visible") reg.update().catch(() => {});
             });
-          `;
-          const swBlob = new Blob([swCode], { type: "application/javascript" });
-          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+          }).catch(() => {});
+          // تحديث تلقائي: عند وجود نسخة قديمة مسيطرة ونسخة جديدة تأخذ السيطرة، أعد التحميل مرة واحدة
+          if (navigator.serviceWorker.controller) {
+            let reloading = false;
+            navigator.serviceWorker.addEventListener("controllerchange", () => {
+              if (reloading) return;
+              reloading = true;
+              location.reload();
+            });
+          }
         }
       } catch (e) {}
     }
@@ -1911,10 +2017,10 @@
       if (!meta) return;
       const exists = getFavorites().some(item => item.id === meta.id);
       if (exists) {
-        favBtn.textContent = "❤️ محفوظة";
+        favBtn.innerHTML = '<span class="btn-ic">❤️</span><span class="btn-tx">محفوظة</span>';
         favBtn.classList.add("fav-active");
       } else {
-        favBtn.textContent = "🤍 حفظ مفضلة";
+        favBtn.innerHTML = '<span class="btn-ic">🤍</span><span class="btn-tx">حفظ مفضلة</span>';
         favBtn.classList.remove("fav-active");
       }
     }
@@ -2266,6 +2372,7 @@
           allReciters = sortRecitersAlphabetically(list);
           statusText.textContent = `✅ تم تحميل ${allReciters.length} مصحف وقارئ مرتبين أبجدياً.`;
           applyFiltersAndSearch(true);
+          if (typeof applySharedLinkFromUrl === "function") applySharedLinkFromUrl();
           return;
         }
         throw new Error("Empty");
@@ -2273,6 +2380,7 @@
         allReciters = sortRecitersAlphabetically(fallbackReciters);
         statusText.textContent = "✅ تم تحميل قائمة القراء مرتبة أبجدياً.";
         applyFiltersAndSearch(true);
+          if (typeof applySharedLinkFromUrl === "function") applySharedLinkFromUrl();
       }
     }
 
@@ -2608,6 +2716,98 @@
   inp.addEventListener("input",render);
   clr.addEventListener("click",function(){ inp.value=""; render(); });
 })();
+</script>
+
+<script>
+(function () {
+  var THEME_KEY = "tamanina-theme";
+  var btn = document.getElementById("themeToggleBtn");
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(t) {
+    if (t === "beige") { document.documentElement.setAttribute("data-theme", "beige"); }
+    else { document.documentElement.removeAttribute("data-theme"); }
+    if (meta) meta.setAttribute("content", t === "beige" ? "#eef0f3" : "#071220");
+    if (btn) btn.textContent = t === "beige" ? "🌙 الوضع الغامق" : "☀️ الوضع الفاتح";
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+  applyTheme(saved === "beige" ? "beige" : "dark");
+  if (btn) btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "beige" ? "dark" : "beige";
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    applyTheme(next);
+  });
+})();
+
+function buildShareTrackUrl() {
+  try {
+    var r = typeof getSelectedReciter === "function" ? getSelectedReciter() : null;
+    var s = Number(document.getElementById("surahSelect").value) || 0;
+    if (!r || !s) return "";
+    return location.origin + location.pathname +
+      "?reciter=" + encodeURIComponent(r.name) +
+      "&riwaya=" + encodeURIComponent(r.riwaya) +
+      "&surah=" + s;
+  } catch (e) { return ""; }
+}
+
+function applySharedLinkFromUrl() {
+  try {
+    var p = new URLSearchParams(location.search);
+    var rn = p.get("reciter");
+    if (!rn) return;
+    var rw = p.get("riwaya") || "";
+    var sn = Number(p.get("surah")) || 0;
+    var norm = normalizeArabicForSearch;
+    var r = allReciters.find(function (x) { return norm(x.name) === norm(rn) && (!rw || norm(x.riwaya) === norm(rw)); })
+         || allReciters.find(function (x) { return norm(x.name) === norm(rn); });
+    if (!r) {
+      statusText.textContent = "⚠️ القارئ الموجود في الرابط غير متوفر حالياً.";
+      return;
+    }
+    activeReciter = r;
+    customReciterLabel.textContent = formatReciterLabel(r);
+    renderReciters(allReciters, false);
+    updateSurahDropdown(r.surahs);
+    if (sn >= 1 && sn <= 114) {
+      var ok = Array.prototype.some.call(surahSelect.options, function (o) { return Number(o.value) === sn; });
+      if (ok) surahSelect.value = String(sn);
+    }
+    loadTrack(true);
+  } catch (e) {}
+}
+
+(function () {
+  var v = document.getElementById("cpVolBar");
+  if (!v) return;
+  function syncVol() { v.style.setProperty("--vol-pct", (Number(v.value) * 100) + "%"); }
+  v.addEventListener("input", syncVol);
+  var mute = document.getElementById("cpMuteBtn");
+  if (mute) mute.addEventListener("click", function () { setTimeout(syncVol, 0); });
+  syncVol();
+})();
+
+document.getElementById("shareTrackBtn").addEventListener("click", async function () {
+  var shareTrackBtn = this;
+  var url = buildShareTrackUrl();
+  if (!url) return;
+  var r = getSelectedReciter();
+  var s = Number(document.getElementById("surahSelect").value) || 0;
+  var shareText = "🎧 سورة " + surahNames[s - 1] + " — " + r.name + " (" + r.riwaya + ") | استمع من مكتبة التلاوات القرآنية";
+  if (navigator.share) {
+    try { await navigator.share({ title: "مكتبة التلاوات القرآنية الشاملة", text: shareText, url: url }); return; } catch (err) {}
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(shareText + "\n" + url);
+      var oldText = shareTrackBtn.textContent;
+      shareTrackBtn.textContent = "تم نسخ الرابط ✓";
+      setTimeout(function () { shareTrackBtn.textContent = oldText; }, 2200);
+      return;
+    } catch (err) {}
+  }
+  prompt("انسخ الرابط لمشاركة السورة:", url);
+});
 </script>
 </body>
 </html>
