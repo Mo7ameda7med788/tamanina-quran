@@ -1190,6 +1190,20 @@
       animation: tapPulse 1.6s ease-in-out infinite;
     }
     @keyframes tapPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+    /* friends field */
+    #friendsCards, #friendsFavCards { margin-top: 8px; }
+    .fr-row { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-main); font-size: 14px; margin-bottom: 8px; cursor: pointer; line-height: 1.5; }
+    .fr-row.selected { border-color: var(--accent); }
+    .fr-sub { font-size: .8rem; color: var(--text-muted); margin-top: 2px; font-weight: normal; }
+    html[data-theme="beige"] .fr-row { background: #fff !important; color: #222 !important; border-color: #d9dccb !important; }
+    html[data-theme="beige"] .fr-row.selected { border-color: #5b6420 !important; }
+    html[data-theme="beige"] .fr-sub { color: #555; }
+    #friendsField, #friendsFavBox { display: none; }
+    .controls.mode-friends #friendsField { display: block; }
+    .controls.mode-friends > .ctl-reciter, .controls.mode-friends > .ctl-surah { display: none; }
+    .controls.mode-favs #friendsFavBox.has-items { display: block; }
+    html[data-theme="beige"] .fr-sub { color: #555; }
   </style>
 </head>
 <body>
@@ -1270,6 +1284,7 @@
 
     <div class="quick-filters" id="quickFilters">
       <button type="button" class="filter-chip active" data-filter="all">الكل</button>
+      <button type="button" class="filter-chip" data-filter="friends">🤝 أصدقاء المنصة</button>
       <button type="button" class="filter-chip" data-filter="favs">⭐ في المفضلة</button>
     </div>
 
@@ -1298,6 +1313,31 @@
             <div class="custom-select-list" id="customReciterList"></div>
           </div>
         </div>
+      </div>
+
+      <div id="friendsField">
+        <label for="friendsTrigger">
+          <span>🤝 أصدقاء المنصة</span>
+          <span class="count-pill" id="friendsCount">0</span>
+        </label>
+        <div class="custom-select-box" id="friendsBox">
+          <button type="button" class="custom-select-trigger" id="friendsTrigger">
+            <span id="friendsLabel">اختر الصديق...</span>
+            <span>▼</span>
+          </button>
+          <div class="custom-select-dropdown" id="friendsDropdown">
+            <div class="custom-select-search-wrap">
+              <input type="text" id="friendsSearch" class="custom-select-search" placeholder="اكتب اسم الصديق للفلترة (اختياري)..." autocomplete="off" />
+              <button type="button" id="friendsClear" class="custom-select-clear">مسح</button>
+            </div>
+            <div class="custom-select-list" id="friendsList"></div>
+          </div>
+        </div>
+        <div id="friendsCards"></div>
+      </div>
+      <div id="friendsFavBox">
+        <label><span>🤝 أصدقاء المنصة في المفضلة</span></label>
+        <div id="friendsFavCards"></div>
       </div>
 
       <div>
@@ -2832,7 +2872,7 @@ document.getElementById("shareTrackBtn").addEventListener("click", async functio
       return;
     } catch (err) {}
   }
-  prompt("انسخ الرابط لمشاركة السورة:", url);
+  prompt("انسخ الرابط لمشاركته للأجر:", url);
 });
 </script>
 
@@ -2914,6 +2954,188 @@ document.getElementById("shareTrackBtn").addEventListener("click", async functio
       gc("تشغيل: " + meta.reciterName + " - " + meta.surahName);
     } catch (e) {}
   });
+})();
+</script>
+<script>
+/* ===== أصدقاء المنصة =====
+   لإضافة تلاوة جديدة: ارفع الملف في مجلد friends على GitHub، ثم أضف سطر جديد في القائمة تحت (قبل ]):
+   { friend: "اسم الصديق", title: "سورة الفتح", sub: "قبس من سورة الفتح", file: "friends/اسم-الملف.ogg" },
+   sub اختياري (يظهر بين قوسين تحت العنوان). نفس اسم الصديق في أكثر من سطر يجمعهم تحت اسمه. */
+(function () {
+  var FRIENDS = [
+    { friend: "يوسف شحتة", title: "سورة الفتح", sub: "قبس من سورة الفتح", file: "friends/youssef-alfath.ogg" }
+  ];
+  var box = document.getElementById("friendsBox"), trig = document.getElementById("friendsTrigger"),
+      lab = document.getElementById("friendsLabel"), list = document.getElementById("friendsList"),
+      srch = document.getElementById("friendsSearch"), clr = document.getElementById("friendsClear"),
+      cards = document.getElementById("friendsCards"), cnt = document.getElementById("friendsCount"),
+      field = document.getElementById("friendsField");
+  var ap = document.getElementById("audioPlayer");
+  var ctl = document.querySelector(".controls");
+  if (ctl) { var kids = ctl.children; if (kids[0]) kids[0].classList.add("ctl-reciter"); var lastK = kids[kids.length - 1]; if (lastK && lastK !== field) lastK.classList.add("ctl-surah"); }
+  if (!box || !trig || !list || !ap) return;
+  var names = [];
+  FRIENDS.forEach(function (f) { if (names.indexOf(f.friend) === -1) names.push(f.friend); });
+  names.sort(function (a, b) { return a.localeCompare(b, "ar"); });
+  cnt.textContent = names.length;
+  if (!names.length) { field.style.display = "none"; return; }
+  function norm(t) {
+    return String(t || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase().trim();
+  }
+  var chosen = "", cur = null, playBtns = [];
+  function renderList() {
+    var q = norm(srch.value).split(/\s+/).filter(Boolean);
+    list.innerHTML = "";
+    var shown = names.filter(function (n) { var nn = norm(n); return q.every(function (w) { return nn.indexOf(w) !== -1; }); });
+    if (!shown.length) { var e = document.createElement("div"); e.className = "custom-select-option"; e.textContent = "لا توجد نتائج"; list.appendChild(e); return; }
+    shown.forEach(function (n) {
+      var o = document.createElement("div"); o.className = "custom-select-option" + (n === chosen ? " selected" : ""); o.textContent = n;
+      o.addEventListener("click", function () { chosen = n; lab.textContent = n; box.classList.remove("open"); renderList(); renderCards(); });
+      list.appendChild(o);
+    });
+  }
+  function abs(file) { return new URL(file, document.baseURI).href; }
+  var favPlayBtns = [];
+  function setIcons() { playBtns.concat(favPlayBtns).forEach(function (b) { b.classList.toggle("selected", !!(cur && b.__f === cur && ap.src === abs(cur.file))); }); }
+  function makeRow(f, withName) {
+    var r = document.createElement("div"); r.className = "fr-row"; r.__f = f;
+    var t = document.createElement("div"); t.textContent = withName ? f.title + " — " + f.friend : f.title; r.appendChild(t);
+    if (f.sub) { var s2 = document.createElement("div"); s2.className = "fr-sub"; s2.textContent = "(" + f.sub + ")"; r.appendChild(s2); }
+    r.addEventListener("click", function () { play(f); });
+    return r;
+  }
+  function renderCards() {
+    cards.innerHTML = ""; playBtns = [];
+    FRIENDS.filter(function (f) { return f.friend === chosen; }).forEach(function (f) {
+      var r = makeRow(f, false); cards.appendChild(r); playBtns.push(r);
+    });
+    cards.classList.toggle("has-rows", playBtns.length > 0);
+    setIcons();
+  }
+  function inFriend() { return !!cur && ap.src === abs(cur.file); }
+  function play(f) {
+    if (inFriend() && cur === f) { if (ap.paused) ap.play().catch(function () {}); else ap.pause(); return; }
+    cur = f;
+    try { if (typeof resetListenProgressForTrack === "function") resetListenProgressForTrack(); } catch (e) {}
+    ap.src = abs(f.file);
+    ap.playbackRate = Number((document.getElementById("cpSpeedSelect") || {}).value) || 1;
+    var np = document.getElementById("nowPlaying"); if (np) np.textContent = "🎧 " + f.title + " — " + f.friend;
+    var rw = document.getElementById("riwayaInfo"); if (rw) rw.textContent = "🤝 من أصدقاء المنصة" + (f.sub ? " (" + f.sub + ")" : "");
+    var sn = document.getElementById("surahNumberInfo"); if (sn) sn.textContent = "🤝 أصدقاء المنصة";
+    var pp = document.getElementById("playerStatePill"); if (pp) pp.textContent = "جاري التحميل";
+    ap.play().catch(function () {
+      if (pp) pp.textContent = "جاهز للتشغيل";
+      var st = document.getElementById("statusText"); if (st) st.textContent = "▶️ اضغط على زر التشغيل لبدء الاستماع.";
+    });
+    try { if (typeof updateFavButtonState === "function") updateFavButtonState(); } catch (e) {}
+    setIcons();
+  }
+  /* while a friend recitation is loaded, the player's track info (favorites, download, history) uses the friend's data */
+  var origMeta = window.getCurrentTrackMeta;
+  if (typeof origMeta === "function") {
+    window.getCurrentTrackMeta = function () {
+      if (inFriend()) {
+        return { id: "friend__" + cur.friend + "__" + cur.file, reciterName: cur.friend, riwaya: "أصدقاء المنصة", server: "", surahNum: 0, surahName: String(cur.title).replace(/^سورة\s+/, ""), url: abs(cur.file) };
+      }
+      return origMeta.apply(this, arguments);
+    };
+  }
+  /* friend recitation ended/failed: do not jump to the next surah of the selected reciter */
+  ap.addEventListener("ended", function (e) {
+    if (!inFriend()) return;
+    e.stopImmediatePropagation();
+    var b = document.getElementById("cpPlayBtn"); if (b) b.textContent = "▶";
+    if (ap.loop) { ap.currentTime = 0; ap.play().catch(function () {}); return; }
+    var pp = document.getElementById("playerStatePill"); if (pp) pp.textContent = "اكتملت التلاوة";
+    setIcons();
+  }, true);
+  ap.addEventListener("error", function (e) {
+    if (!inFriend()) return;
+    e.stopImmediatePropagation();
+    var b = document.getElementById("cpPlayBtn"); if (b) b.textContent = "▶";
+    var pp = document.getElementById("playerStatePill"); if (pp) pp.textContent = "تنبيه";
+    var st = document.getElementById("statusText"); if (st) st.textContent = "⚠️ تعذر تشغيل هذه التلاوة على هذا المتصفح.";
+    var failed = cur;
+    fetch(abs(failed.file), { method: "HEAD" }).then(function (r) {
+      if (!r.ok && inFriend() && st) st.textContent = "⚠️ ملف التلاوة غير موجود: " + failed.file + " — تأكد إنه مرفوع في فولدر friends بنفس الاسم.";
+    }).catch(function () {});
+    setIcons();
+  }, true);
+  /* share button while a friend recitation is loaded: share the site link with the friend's title */
+  var sb = document.getElementById("shareTrackBtn");
+  if (sb) sb.addEventListener("click", function (e) {
+    if (!inFriend()) return;
+    e.stopImmediatePropagation();
+    if (window.__gcEvent) { try { window.__gcEvent("مشاركة: " + cur.friend + " - " + String(cur.title).replace(/^سورة\s+/, "")); } catch (x) {} }
+    var url = location.origin + location.pathname;
+    var text = "🎧 " + cur.title + " — " + cur.friend + " | من أصدقاء المنصة، استمع من مكتبة التلاوات القرآنية";
+    if (navigator.share) { navigator.share({ title: "مكتبة التلاوات القرآنية الشاملة", text: text, url: url }).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text + "\n" + url).catch(function () {}); return; }
+    prompt("انسخ الرابط:", url);
+  }, true);
+  /* download while a friend recitation is loaded: keep the original file type (.ogg) in the name */
+  var db = document.getElementById("downloadBtn");
+  if (db) db.addEventListener("click", function (e) {
+    if (!inFriend()) return;
+    e.stopImmediatePropagation();
+    if (window.__gcEvent) { try { window.__gcEvent("تحميل: " + cur.friend + " - " + String(cur.title).replace(/^سورة\s+/, "")); } catch (x) {} }
+    var st = document.getElementById("statusText");
+    var ext = (cur.file.split(".").pop() || "ogg").split("?")[0];
+    var nice = (cur.title + "_-_" + cur.friend).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "_") + "." + ext;
+    if (st) st.textContent = "⬇️ جاري تجهيز تحميل الملف...";
+    fetch(abs(cur.file)).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (bl) {
+      var u = URL.createObjectURL(bl), l = document.createElement("a"); l.href = u; l.download = nice;
+      document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+      if (st) st.textContent = "✅ تم بدء تحميل: " + nice;
+    }).catch(function () { window.open(abs(cur.file), "_blank"); if (st) st.textContent = "↗️ تم فتح ملف التلاوة للتحميل المباشر."; });
+  }, true);
+  ["play", "pause", "ended", "loadstart"].forEach(function (n) { ap.addEventListener(n, setIcons); });
+  trig.addEventListener("click", function (e) { e.stopPropagation(); box.classList.toggle("open"); });
+  srch.addEventListener("input", renderList);
+  clr.addEventListener("click", function () { srch.value = ""; renderList(); });
+  document.addEventListener("click", function (e) { if (!box.contains(e.target)) box.classList.remove("open"); });
+  renderList(); renderCards();
+  /* chip row: الكل / أصدقاء المنصة / في المفضلة */
+  var favBoxF = document.getElementById("friendsFavBox"), favCardsF = document.getElementById("friendsFavCards");
+  function friendFavs() {
+    var out = [];
+    try { JSON.parse(localStorage.getItem("quran_library_favs_v1") || "[]").forEach(function (it) {
+      var f = FRIENDS.filter(function (x) { return it && it.id === "friend__" + x.friend + "__" + x.file; })[0];
+      if (f) out.push(f);
+    }); } catch (e) {}
+    return out;
+  }
+  function renderFavCards() {
+    if (!favCardsF) return;
+    favCardsF.innerHTML = ""; favPlayBtns = [];
+    var arr = friendFavs();
+    favBoxF.classList.toggle("has-items", arr.length > 0);
+    arr.forEach(function (f) { var r = makeRow(f, true); favCardsF.appendChild(r); favPlayBtns.push(r); });
+    favCardsF.classList.toggle("has-rows", arr.length > 0);
+    setIcons();
+  }
+  function setMode(m) {
+    if (!ctl) return;
+    ctl.classList.toggle("mode-friends", m === "friends");
+    ctl.classList.toggle("mode-favs", m === "favs");
+    if (m === "favs") renderFavCards();
+  }
+  var qf = document.getElementById("quickFilters");
+  if (qf) qf.addEventListener("click", function (e) { var bt = e.target.closest(".filter-chip"); if (bt) setMode(bt.dataset.filter); });
+  /* keep the favourites chip view in sync when a favourite is saved or removed */
+  var origRF = window.renderFavorites;
+  if (typeof origRF === "function") window.renderFavorites = function () { var r = origRF.apply(this, arguments); if (ctl && ctl.classList.contains("mode-favs")) renderFavCards(); return r; };
+  /* favourites list / resume banner: friend tracks play from their own file */
+  var origPST = window.playSpecificTrack;
+  if (typeof origPST === "function") {
+    window.playSpecificTrack = function (item, sec) {
+      var f = item && FRIENDS.filter(function (x) { return item.id === "friend__" + x.friend + "__" + x.file; })[0];
+      if (!f) return origPST.apply(this, arguments);
+      cur = null; play(f);
+      if (sec) ap.addEventListener("loadedmetadata", function () { try { ap.currentTime = sec; } catch (e) {} }, { once: true });
+    };
+  }
+  window.__friendsTest = { names: names };
 })();
 </script>
 <script data-goatcounter="https://tamanina.goatcounter.com/count"
