@@ -2963,7 +2963,7 @@ document.getElementById("shareTrackBtn").addEventListener("click", async functio
    sub اختياري (يظهر بين قوسين تحت العنوان). نفس اسم الصديق في أكثر من سطر يجمعهم تحت اسمه. */
 (function () {
   var FRIENDS = [
-    { friend: "يوسف شحتة", title: "سورة الفتح", sub: "قبس من سورة الفتح", file: "friends/youssef-alfath.ogg" }
+    { friend: "يوسف شحتة", title: "سورة الفتح", sub: "قبس من سورة الفتح", file: "youssef-alfath.opus" }
   ];
   var box = document.getElementById("friendsBox"), trig = document.getElementById("friendsTrigger"),
       lab = document.getElementById("friendsLabel"), list = document.getElementById("friendsList"),
@@ -2995,7 +2995,11 @@ document.getElementById("shareTrackBtn").addEventListener("click", async functio
     });
   }
   function abs(file) { return new URL(file, document.baseURI).href; }
-  var favPlayBtns = [];
+  var favPlayBtns = [], curMode = "all";
+  function updPlayerVis() {
+    var pb = document.querySelector(".player-box");
+    if (pb) pb.style.display = (curMode === "friends" && !inFriend()) ? "none" : "";
+  }
   function setIcons() { playBtns.concat(favPlayBtns).forEach(function (b) { b.classList.toggle("selected", !!(cur && b.__f === cur && ap.src === abs(cur.file))); }); }
   function makeRow(f, withName) {
     var r = document.createElement("div"); r.className = "fr-row"; r.__f = f;
@@ -3016,6 +3020,7 @@ document.getElementById("shareTrackBtn").addEventListener("click", async functio
   function play(f) {
     if (inFriend() && cur === f) { if (ap.paused) ap.play().catch(function () {}); else ap.pause(); return; }
     cur = f;
+    updPlayerVis();
     try { if (typeof resetListenProgressForTrack === "function") resetListenProgressForTrack(); } catch (e) {}
     ap.src = abs(f.file);
     ap.playbackRate = Number((document.getElementById("cpSpeedSelect") || {}).value) || 1;
@@ -3116,10 +3121,14 @@ document.getElementById("shareTrackBtn").addEventListener("click", async functio
   }
   function setMode(m) {
     if (!ctl) return;
+    curMode = m;
+    if (m === "friends" && !inFriend() && !ap.paused) { try { ap.pause(); } catch (e) {} }
+    updPlayerVis();
     ctl.classList.toggle("mode-friends", m === "friends");
     ctl.classList.toggle("mode-favs", m === "favs");
     if (m === "favs") renderFavCards();
   }
+  ap.addEventListener("loadstart", updPlayerVis);
   var qf = document.getElementById("quickFilters");
   if (qf) qf.addEventListener("click", function (e) { var bt = e.target.closest(".filter-chip"); if (bt) setMode(bt.dataset.filter); });
   /* keep the favourites chip view in sync when a favourite is saved or removed */
