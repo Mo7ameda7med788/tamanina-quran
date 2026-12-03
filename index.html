@@ -11,10 +11,10 @@
   <meta name="apple-mobile-web-app-title" content="مكتبة التلاوات" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <script>try{if(localStorage.getItem("tamanina-theme")==="beige")document.documentElement.setAttribute("data-theme","beige");}catch(e){}</script>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="مكتبة التلاوات" />
   <title>المكتبة الصوتية الشاملة للقرآن الكريم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://mp3quran.net" crossorigin>
   <link rel="dns-prefetch" href="https://mp3quran.net">
   <style>
@@ -1110,11 +1110,9 @@
     .cp-v2 .cp-panel[data-open="vol"] .cp-sec[data-sec="vol"], .cp-v2 .cp-panel[data-open="speed"] .cp-sec[data-sec="speed"] { display:flex; }
     .cp-v2 .cp-panel .cp-vol-wrap { max-width:none; width:100%; }
 
-    /* honor board: no medal marks next to names; names centered in their cards */
     .honor-medal { display: none !important; }
     .honor-card { justify-content: center; gap: 0; }
 
-    /* ===== THEME: beige/white override, active only when html[data-theme="beige"] (colors identical to the beige build) ===== */
     html[data-theme="beige"] { --bg-main: #eef0f3; --bg-card: #ffffff; --bg-surface: #f4f3ea; --bg-hover: #ecebdc; --border: #dfe1e6; --accent: #5b6420; --accent-dark: #4a5218; --accent-soft: rgba(91,100,32,.10); --gold: #b8903a; --gold-bright: #8a6a1c; --gold-soft: rgba(201,162,75,.16); --emerald: #5b6420; --emerald-soft: rgba(91,100,32,.10); --text-main: #222222; --text-sub: #3b3f33; --text-muted: #6b7078; }
     html[data-theme="beige"] body, html[data-theme="beige"] .animated-bg, html[data-theme="beige"] .animated-bg-overlay { background-color: #eef0f3 !important; background-image: none !important; }
     html[data-theme="beige"] .container { background: #ffffff !important; border-color: #dfe1e6 !important; box-shadow: 0 8px 24px rgba(0,0,0,.08) !important; }
@@ -1136,7 +1134,7 @@
     html[data-theme="beige"] .custom-select-search-wrap { background: #f4f3ea !important; }
     html[data-theme="beige"] .custom-select-option { color: #222 !important; }
     html[data-theme="beige"] .custom-select-option:hover, html[data-theme="beige"] .custom-select-option.selected { background: #f1efdb !important; color: #4a5218 !important; }
-    html[data-theme="beige"] .now-playing { background: #1d5a43 !important; color: #f0d98a !important; border-color: #1d5a43 !important; }
+    html[data-theme="beige"] .now-playing { background: #1d5a43 !important; color: #f0d98a !important; border-color: #1d5a43 !important; padding: 10px 14px; border-radius: 12px; }
     html[data-theme="beige"] .info-badge, html[data-theme="beige"] .live-pill { color: #4a5218 !important; }
     html[data-theme="beige"] .custom-player.cp-v2, html[data-theme="beige"] .cp-v2 { background: #5b6420 !important; border-color: #5b6420 !important; color: #fff !important; box-shadow: none !important; }
     html[data-theme="beige"] .cp-v2 .cp-t, html[data-theme="beige"] .cp-v2 .cp-bigtime, html[data-theme="beige"] .cp-v2 .cp-summary { color: #fff !important; }
@@ -1146,7 +1144,6 @@
     html[data-theme="beige"] .ajr-box { background: #5b6420 !important; border-color: #5b6420 !important; }
     html[data-theme="beige"] .ajr-title, html[data-theme="beige"] .ajr-dua { color: #fff !important; }
 
-    /* ===== volume slider matches the playback progress bar (both themes) ===== */
     .cp-vol-slider {
       height: 5px;
       border: none;
@@ -1164,23 +1161,35 @@
       border: 2px solid #081222;
       box-shadow: 0 0 10px rgba(251, 191, 36, 0.65);
     }
-    /* actions row: five buttons (share added) */
+
     .actions { grid-template-columns: repeat(5, 1fr); }
     @media (max-width: 600px) {
       .actions { grid-template-columns: 1fr 1fr; }
       .actions #shareTrackBtn { grid-column: 1 / -1; }
     }
 
-
-    /* Android fix: icon left of label, no overlap (flex items, not inline text) */
     .actions button { display: flex; align-items: center; justify-content: center; gap: 7px; direction: ltr; white-space: nowrap; }
     .actions button .btn-tx { direction: rtl; }
-    /* Android fix: gold volume fill painted on the real tracks, not only the input background */
+
     .cp-vol-slider::-webkit-slider-runnable-track { height: 5px; border-radius: 999px; background: linear-gradient(to right, var(--gold) 0%, var(--gold-bright) var(--vol-pct, 100%), rgba(255,255,255,.10) var(--vol-pct, 100%), rgba(255,255,255,.10) 100%); }
     .cp-vol-slider::-webkit-slider-thumb { margin-top: -4.5px; }
     .cp-vol-slider::-moz-range-track { height: 5px; border-radius: 999px; background: rgba(255,255,255,.10); }
     .cp-vol-slider::-moz-range-progress { height: 5px; border-radius: 999px; background: linear-gradient(to right, var(--gold), var(--gold-bright)); }
     .cp-vol-slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--gold-bright); border: 2px solid #081222; box-shadow: 0 0 10px rgba(251, 191, 36, 0.65); }
+
+    #tapToPlayBar {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #081222;
+      font-weight: bold;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(251, 191, 36, 0.35);
+      animation: tapPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes tapPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
   </style>
 </head>
 <body>
@@ -1305,6 +1314,7 @@
     </div>
 
     <div class="player-box">
+      <div id="tapToPlayBar" hidden>▶️ اضغط لتشغيل السورة</div>
       <div class="player-top-bar">
         <span class="live-pill"><span class="live-dot"></span> <span id="playerStatePill">مشغل التلاوة</span></span>
       </div>
@@ -1820,7 +1830,6 @@
         const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#0a1524"/><circle cx="96" cy="96" r="62" fill="none" stroke="#38bdf8" stroke-width="6"/><text x="96" y="116" text-anchor="middle" font-size="68" fill="#fde047">📖</text></svg>`;
         const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
 
-        // أيقونة آيفون الاحتياطية: تستخدم فقط إذا لم يوجد ملف apple-touch-icon.png
         const probe = new Image();
         probe.onerror = () => {
           const appleLink = document.createElement("link");
@@ -1837,7 +1846,6 @@
               if (document.visibilityState === "visible") reg.update().catch(() => {});
             });
           }).catch(() => {});
-          // تحديث تلقائي: عند وجود نسخة قديمة مسيطرة ونسخة جديدة تأخذ السيطرة، أعد التحميل مرة واحدة
           if (navigator.serviceWorker.controller) {
             let reloading = false;
             navigator.serviceWorker.addEventListener("controllerchange", () => {
@@ -2380,7 +2388,7 @@
         allReciters = sortRecitersAlphabetically(fallbackReciters);
         statusText.textContent = "✅ تم تحميل قائمة القراء مرتبة أبجدياً.";
         applyFiltersAndSearch(true);
-          if (typeof applySharedLinkFromUrl === "function") applySharedLinkFromUrl();
+        if (typeof applySharedLinkFromUrl === "function") applySharedLinkFromUrl();
       }
     }
 
@@ -2521,11 +2529,13 @@
       if (idx !== -1) favs.splice(idx, 1);
       else favs.unshift(meta);
       setFavorites(favs);
+      if (idx === -1 && window.__gcEvent) { try { window.__gcEvent("محفوظة: " + meta.reciterName + " - " + meta.surahName); } catch (e) {} }
     });
 
     downloadBtn.addEventListener("click", async () => {
       const meta = getCurrentTrackMeta();
       if (!meta || !meta.url) return;
+      if (window.__gcEvent) { try { window.__gcEvent("تحميل: " + meta.reciterName + " - " + meta.surahName); } catch (e) {} }
       const activeSrcUrl = audioPlayer.currentSrc || audioPlayer.src || meta.url;
       const niceName = `سورة_${sanitizeFileName(meta.surahName)}_-_${sanitizeFileName(meta.reciterName)}.mp3`;
       statusText.textContent = "⬇️ جاري تجهيز تحميل الملف...";
@@ -2685,11 +2695,10 @@
 })();
 </script>
 <script>
-/* surah search: same logic as the reciter search (normalizeArabicForSearch, every word must match), placed above the surah list.
-   The surah <select> itself is not changed; picking a result sets it and fires its own "change" handler. */
 (function(){
   var sel=document.getElementById("surahSelect"), inp=document.getElementById("surahSearchInput"),
-      clr=document.getElementById("surahSearchClear"), list=document.getElementById("surahSearchList");
+      clr=document.getElementById("surahSearchClear"), list=document.getElementById("surahSearchList"),
+      wrap=document.getElementById("surahSearchWrap");
   if(!sel||!inp||!clr||!list) return;
   function render(){
     var val=inp.value.trim();
@@ -2714,7 +2723,13 @@
     list.style.display="block";
   }
   inp.addEventListener("input",render);
+  inp.addEventListener("focus",function(){ if(inp.value.trim()) render(); });
   clr.addEventListener("click",function(){ inp.value=""; render(); });
+  document.addEventListener("click",function(e){
+    if(wrap && !wrap.contains(e.target) && !list.contains(e.target)){
+      list.style.display="none";
+    }
+  });
 })();
 </script>
 
@@ -2773,7 +2788,14 @@ function applySharedLinkFromUrl() {
       var ok = Array.prototype.some.call(surahSelect.options, function (o) { return Number(o.value) === sn; });
       if (ok) surahSelect.value = String(sn);
     }
-    loadTrack(true);
+    loadTrack(false);
+    setTimeout(function () {
+      try {
+        var pb = document.querySelector(".player-box");
+        if (pb) pb.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (e) {}
+      if (window.__tamaninaSharePlay) window.__tamaninaSharePlay();
+    }, 400);
   } catch (e) {}
 }
 
@@ -2793,6 +2815,7 @@ document.getElementById("shareTrackBtn").addEventListener("click", async functio
   if (!url) return;
   var r = getSelectedReciter();
   var s = Number(document.getElementById("surahSelect").value) || 0;
+  if (window.__gcEvent) { try { window.__gcEvent("مشاركة: " + r.name + " - " + surahNames[s - 1]); } catch (e) {} }
   var shareText = "🎧 سورة " + surahNames[s - 1] + " — " + r.name + " (" + r.riwaya + ") | استمع من مكتبة التلاوات القرآنية";
   if (navigator.share) {
     try { await navigator.share({ title: "مكتبة التلاوات القرآنية الشاملة", text: shareText, url: url }); return; } catch (err) {}
@@ -2800,14 +2823,100 @@ document.getElementById("shareTrackBtn").addEventListener("click", async functio
   if (navigator.clipboard && navigator.clipboard.writeText) {
     try {
       await navigator.clipboard.writeText(shareText + "\n" + url);
-      var oldText = shareTrackBtn.textContent;
-      shareTrackBtn.textContent = "تم نسخ الرابط ✓";
-      setTimeout(function () { shareTrackBtn.textContent = oldText; }, 2200);
+      var tx = shareTrackBtn.querySelector(".btn-tx");
+      if (tx) {
+        var oldText = tx.textContent;
+        tx.textContent = "تم نسخ الرابط ✓";
+        setTimeout(function () { tx.textContent = oldText; }, 2200);
+      }
       return;
     } catch (err) {}
   }
   prompt("انسخ الرابط لمشاركة السورة:", url);
 });
 </script>
+
+<script>
+(function () {
+  var bar = document.getElementById("tapToPlayBar");
+  function hideBar() { if (bar) bar.hidden = true; }
+  function armTapStart() {
+    var once = function () {
+      document.removeEventListener("pointerdown", once, true);
+      document.removeEventListener("touchstart", once, true);
+      var a = document.getElementById("audioPlayer");
+      if (a) { a.play().catch(function () {}); }
+      hideBar();
+    };
+    document.addEventListener("pointerdown", once, true);
+    document.addEventListener("touchstart", once, true);
+  }
+  window.__tamaninaSharePlay = function () {
+    var a = document.getElementById("audioPlayer");
+    if (!a) return;
+    var p;
+    try { p = a.play(); } catch (e) { p = null; }
+    if (p && typeof p.catch === "function") {
+      p.then(function () { hideBar(); }).catch(function () {
+        if (bar) bar.hidden = false;
+        armTapStart();
+      });
+    } else if (!p) {
+      if (bar) bar.hidden = false;
+      armTapStart();
+    }
+  };
+  var a0 = document.getElementById("audioPlayer");
+  if (a0) a0.addEventListener("play", hideBar);
+})();
+</script>
+<script>
+(function () {
+  var queue = [];
+  function gc(path) {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      try { window.goatcounter.count({ path: path, event: true }); return; } catch (e) {}
+    }
+    if (queue.length < 50) queue.push(path);
+  }
+  window.__gcEvent = gc;
+  var flush = setInterval(function () {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      while (queue.length) { try { window.goatcounter.count({ path: queue.shift(), event: true }); } catch (e) { break; } }
+    }
+  }, 1000);
+  setTimeout(function () { clearInterval(flush); }, 120000);
+
+  function hookSearch(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var t = null;
+    el.addEventListener("input", function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        var v = el.value.trim();
+        if (v.length >= 2) gc("بحث: " + v);
+      }, 2000);
+    });
+  }
+  hookSearch("surahSearchInput");
+  hookSearch("dropdownSearchInput");
+
+  var played = {};
+  var a = document.getElementById("audioPlayer");
+  if (a) a.addEventListener("play", function () {
+    try {
+      var meta = (typeof getCurrentTrackMeta === "function") ? getCurrentTrackMeta() : null;
+      if (!meta) return;
+      var key = meta.reciterName + "|" + meta.surahName;
+      if (played[key]) return;
+      played[key] = 1;
+      gc("تشغيل: " + meta.reciterName + " - " + meta.surahName);
+    } catch (e) {}
+  });
+})();
+</script>
+<script data-goatcounter="https://tamanina.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
