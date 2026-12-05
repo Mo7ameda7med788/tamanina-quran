@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>إدارة إشعارات طمأنينة</title>
+<style>
+  :root{--bg:#0c1412;--card:#121c19;--line:#1d3129;--text:#e8f1ec;--sub:#9db3aa;--accent:#2fa37a;--warn:#e0a33c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:18px;line-height:1.6}
+  .wrap{max-width:520px;margin:0 auto}
+  h1{font-size:19px;margin:0 0 4px}
+  .sub{color:var(--sub);font-size:12.5px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  label{display:block;font-size:12.5px;color:var(--sub);margin-bottom:6px}
+  input,textarea{width:100%;background:#0a1210;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:14px}
+  textarea{min-height:96px;resize:vertical}
+  button{width:100%;margin-top:12px;background:var(--accent);color:#04120d;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+  button[disabled]{opacity:.55;cursor:default}
+  .ghost{background:transparent;color:var(--sub);border:1px solid var(--line);font-weight:600;font-size:13px}
+  .msg{font-size:13px;margin-top:10px;min-height:18px}
+  .ok{color:var(--accent)}.bad{color:#e2685f}.warn{color:var(--warn)}
+  .count{font-size:12.5px;color:var(--sub);margin-top:10px}
+  .hide{display:none}
+  .who{font-size:12px;color:var(--sub);margin-top:8px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>إشعارات طمأنينة</h1>
+  <div class="sub">صفحة إدارة — بث إشعار يدوي لكل المشتركين.</div>
+
+  <div class="card" id="loginCard">
+    <label for="email">الإيميل</label>
+    <input id="email" type="email" value="ma6697842@gmail.com" autocomplete="email">
+    <button id="loginBtn">ابعتلي لينك الدخول</button>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+
+  <div class="card hide" id="sendCard">
+    <label for="title">العنوان</label>
+    <input id="title" type="text" value="طمأنينة" maxlength="80">
+    <label for="body" style="margin-top:12px">النص</label>
+    <textarea id="body" maxlength="220" placeholder="اكتب نص الإشعار هنا..."></textarea>
+    <button id="sendBtn">ابعت</button>
+    <div class="msg" id="sendMsg"></div>
+    <div class="count" id="countLine"></div>
+    <button class="ghost" id="outBtn">خروج</button>
+    <div class="who" id="who"></div>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL = "https://uyynnamfpppxqyluenoa.supabase.co";
+const ANON = "sb_publishable_VMQYYnZ4n4OOUHvDSWA40g_NXHlhHCV";
+const FN = SUPABASE_URL + "/functions/v1/push-broadcast";
+const OWNER = "ma6697842@gmail.com";
+
+const sb = createClient(SUPABASE_URL, ANON);
+const $ = (id) => document.getElementById(id);
+const loginCard = $("loginCard"), sendCard = $("sendCard");
+
+function say(el, text, cls) {
+  el.className = "msg " + (cls || "");
+  el.textContent = text || "";
+}
+
+async function refresh() {
+  const { data } = await sb.auth.getSession();
+  const session = data?.session;
+  const email = (session?.user?.email || "").toLowerCase();
+  const allowed = !!session && email === OWNER;
+  loginCard.classList.toggle("hide", allowed);
+  sendCard.classList.toggle("hide", !allowed);
+  if (!allowed) return;
+  $("who").textContent = "مسجل باسم " + email;
+  try {
+    const { data: n, error } = await sb.rpc("push_subs_count");
+    if (!error) $("countLine").textContent = "هيوصل لـ " + Number(n || 0) + " مشترك";
+  } catch (e) {}
+}
+
+$("loginBtn").addEventListener("click", async () => {
+  const email = $("email").value.trim();
+  if (!email) return say($("loginMsg"), "اكتب الإيميل الأول", "bad");
+  $("loginBtn").disabled = true;
+  const { error } = await sb.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: location.origin + location.pathname },
+  });
+  $("loginBtn").disabled = false;
+  if (error) say($("loginMsg"), "مش اتبعت: " + error.message, "bad");
+  else say($("loginMsg"), "اتبعت لينك على الإيميل. افتحه من نفس المتصفح.", "ok");
+});
+
+$("outBtn").addEventListener("click", async () => {
+  await sb.auth.signOut();
+  $("body").value = "";
+  refresh();
+});
+
+$("sendBtn").addEventListener("click", async () => {
+  const title = $("title").value.trim();
+  const body = $("body").value.trim();
+  if (!body) return say($("sendMsg"), "اكتب نص الإشعار الأول", "bad");
+  const { data } = await sb.auth.getSession();
+  const token = data?.session?.access_token;
+  if (!token) return say($("sendMsg"), "الجلسة انتهت، سجّل دخول تاني", "bad");
+
+  $("sendBtn").disabled = true;
+  say($("sendMsg"), "جاري الإرسال...", "");
+  try {
+    const r = await fetch(FN, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+      body: JSON.stringify({ title: title || "طمأنينة", body, url: "./" }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 429) {
+      say($("sendMsg"), "استنى " + (j.retry_in_minutes || 60) + " دقيقة قبل بث تاني (بث واحد كل ساعة).", "warn");
+    } else if (!r.ok || !j.ok) {
+      say($("sendMsg"), "فشل: " + (j.error || ("HTTP " + r.status)), "bad");
+    } else {
+      say($("sendMsg"), "اتبعت لـ " + j.sent + " — فشل " + j.failed + " — اتشال " + j.removed + " اشتراك ميت.", "ok");
+      $("body").value = "";
+    }
+  } catch (e) {
+    say($("sendMsg"), "مشكلة في الاتصال: " + e.message, "bad");
+  }
+  $("sendBtn").disabled = false;
+});
+
+sb.auth.onAuthStateChange(() => refresh());
+refresh();
+</script>
+</body>
+</html>
