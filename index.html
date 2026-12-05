@@ -1576,12 +1576,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 .cp-row{display:flex !important;justify-content:flex-start !important;margin:6px 0 2px !important}
 .cp-mini{width:auto !important;max-width:max-content !important;flex:0 0 auto !important;display:inline-flex !important;align-self:flex-start !important}
 /* v34: reciters tab shows the list open, scrolling, clear of the player dock */
-#customReciterBox{position:static !important}
-#customReciterBox .custom-select-dropdown{display:block !important;position:static !important;width:auto !important;margin-top:8px !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;max-height:none !important;z-index:auto !important}
-#customReciterList{display:block !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:6px !important;scrollbar-width:thin}
-#customReciterList .custom-select-option{padding:10px 12px}
 
-#customReciterTrigger span:last-child{display:none !important}
 
 /* v35: readable entry point for search and tafsir in the mushaf bar */
 #qsBtn{width:auto !important;display:inline-flex !important;align-items:center;gap:5px;padding:0 10px !important;border:1px solid var(--border) !important;border-radius:999px !important;height:32px !important}
@@ -1602,18 +1597,6 @@ body[data-pg="rec"] #reciterSurahControls{grid-template-columns:1fr!important;ga
 body[data-pg="rec"] #reciterSurahControls>div{min-width:0}
 body[data-pg="rec"] #reciterSurahControls>div[class]{min-width:0}
 body[data-pg="rec"] #reciterSurahControls label{justify-content:flex-start!important;gap:8px;margin:2px 2px 8px!important}
-body[data-pg="rec"] .custom-select-search-wrap{background:transparent!important;border-bottom:0!important;padding:0 0 8px!important;gap:8px}
-body[data-pg="rec"] #dropdownClearBtn,body[data-pg="rec"] #surahSearchClear{background:transparent!important;border:0!important;color:var(--text-muted)!important;font-size:11.5px!important;font-weight:700;padding:0 4px!important;width:auto!important;min-width:0!important;flex:none}
-body[data-pg="rec"] .custom-select-search{height:40px!important;padding:0 12px!important;border-radius:11px!important;background:var(--bg-card)!important}
-#customReciterList{padding:0!important;scrollbar-width:thin}
-#customReciterList .custom-select-option{min-height:46px;display:flex;align-items:center;border-bottom:1px solid var(--border);border-radius:0!important;padding:11px 14px!important}
-#customReciterList .custom-select-option:last-child{border-bottom:0}
-#customReciterList .custom-select-option.selected{background:var(--accent-soft)!important;font-weight:800}
-.rec-group{position:sticky;top:0;z-index:1;background:var(--bg-card);display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;color:var(--text-sub);padding:11px 14px 7px;letter-spacing:.3px;border-bottom:1px solid var(--border)}
-.rec-group::after{content:"";flex:1;height:1px;background:var(--border)}
-#customReciterList::-webkit-scrollbar{width:6px;height:6px}
-#customReciterList::-webkit-scrollbar-thumb{background:rgba(97,118,95,.22);border-radius:999px}
-#customReciterList::-webkit-scrollbar-track{background:transparent}
 
 /* v41: no sideways scrolling anywhere */
 html,body{overflow-x:clip;max-width:100%}
@@ -1637,6 +1620,17 @@ html[data-theme="beige"] .bottom-nav-btn.active{background:rgba(97,118,95,.13)!i
 .bottom-nav-ic{transition:transform .22s ease}
 .bottom-nav-btn.active .bottom-nav-ic{transform:translateY(-1px)}
 .lay1 .player-box{bottom:84px!important}
+
+/* v44: nav frame gone, soft frosted glow under the active tab that glides */
+.bottom-nav{border:0!important;border-top:0!important}
+.bottom-nav .nav-blur{position:absolute;top:6px;height:38px;width:56px;border-radius:19px;pointer-events:none;z-index:0;
+ background:rgba(52,211,153,.20);box-shadow:0 0 16px 6px rgba(52,211,153,.12);filter:blur(7px);opacity:.95;
+ transition:transform .28s cubic-bezier(.4,0,.2,1),width .28s cubic-bezier(.4,0,.2,1)}
+html[data-theme="beige"] .bottom-nav .nav-blur{background:rgba(97,118,95,.20);box-shadow:0 0 16px 6px rgba(97,118,95,.10)}
+.bottom-nav-btn{background:transparent!important;position:relative;z-index:1}
+.bottom-nav-btn.active{background:transparent!important}
+html[data-theme="beige"] .bottom-nav{border:0!important}
+html:not([data-theme="beige"]) .bottom-nav{border:0!important}
 .qs{position:absolute;left:0;right:0;top:0;bottom:0;background:var(--bg-main);display:flex;flex-direction:column;z-index:5}
 .qs[hidden]{display:none}
 .qs-top{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--border);flex:none}
@@ -1703,12 +1697,22 @@ html:not([data-theme="beige"]) .tl-chip{background:rgba(255,255,255,.045);border
 html:not([data-theme="beige"]) .period-tab.active{background:rgba(52,211,153,.14);color:#7ee2b8}
 html:not([data-theme="beige"]) .tl-badge{background:rgba(52,211,153,.11);color:#7ee2b8}
 @media(max-width:340px){.top-listened-body{flex-wrap:wrap}.top-play-btn{align-self:flex-start;margin-inline-start:38px}}
+/* the floating bar must stay pinned to the viewport (a relative/static rule here once broke it) */
+.bottom-nav{position:fixed!important;left:10px!important;right:10px!important;bottom:10px!important;top:auto!important;z-index:120!important}
+body.pl-on .player-box{position:fixed!important}
 /* keep the five tabs on one row at any width */
 .bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-flow:column!important;grid-auto-rows:1fr!important;align-items:stretch!important}
 .bottom-nav .bottom-nav-btn{min-width:0!important;max-width:none!important;overflow-wrap:anywhere;justify-self:stretch}
 .bottom-nav .bottom-nav-btn>span:last-child{display:block;font-size:10px;line-height:1.25}
+/* v47: reciter/surah selects behave like the old site - closed until tapped */
+.custom-select-box .custom-select-dropdown{display:none!important}
+.custom-select-box.open .custom-select-dropdown{display:block!important}
+.custom-select-box .custom-select-trigger{cursor:pointer}
+/* v45: the most-listened row is tappable */
+.top-listened-body.tl-playable{cursor:pointer}
+.top-listened-body.tl-playable:active .tl-title{opacity:.85}
+.top-listened-body.tl-playable:focus-visible{outline:2px solid var(--emerald);outline-offset:4px;border-radius:10px}
 /* v44b: frosted glow under the active tab, no box */
-.bottom-nav{position:relative}
 .bottom-nav .nav-blur{position:absolute;top:5px;left:0;height:32px;width:64px;border-radius:12px;background:rgba(52,211,153,.20);filter:blur(9px);opacity:.95;pointer-events:none;z-index:0;will-change:transform;transition:transform .27s cubic-bezier(.22,.61,.36,1),width .27s ease}
 html[data-theme="beige"] .bottom-nav .nav-blur{background:rgba(97,118,95,.26)}
 .bottom-nav .bottom-nav-btn,.bottom-nav .bottom-nav-btn:hover,.bottom-nav .bottom-nav-btn.active,.bottom-nav .bottom-nav-btn.on{background:transparent!important;box-shadow:none!important}
@@ -3269,6 +3273,7 @@ window.setMuteIcon = function (muted) {
     logoutBtn.addEventListener("click", () => {
       localStorage.removeItem(STORAGE_KEYS.USER);
       renderUserUI();
+      try { if (typeof window.__tamSignOut === "function") window.__tamSignOut({ quiet: true }); } catch (e) {}
     });
 
     resumePlayBtn.addEventListener("click", () => {
@@ -4985,39 +4990,7 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
 })();
 
 </script>
-<script>
-/* ===== v34: reciter list visible and scrolling inside the reciters tab ===== */
-(function(){
-var box=document.getElementById('customReciterBox');
-var list=document.getElementById('customReciterList');
-var trig=document.getElementById('customReciterTrigger');
-if(!box||!list)return;
-function openBox(){if(!box.classList.contains('open'))box.classList.add('open')}
-openBox();
-if(trig&&!list.children.length){try{trig.click()}catch(e){}}
-openBox();
-if(window.MutationObserver){
- new MutationObserver(function(){openBox()}).observe(box,{attributes:true,attributeFilter:['class']});
-}
-function fit(){
- var dock=document.getElementById('mainPlayerBox');
- var dockOn=!!dock&&getComputedStyle(dock).display!=='none';
- var r=list.getBoundingClientRect();
- var top=r.top+window.scrollY;
- var limit=(dockOn?dock.getBoundingClientRect().top:(window.innerHeight-92))-top-16;
- list.style.maxHeight=Math.max(150,Math.round(limit))+'px';
-}
-window.addEventListener('resize',fit);
-window.addEventListener('orientationchange',fit);
-var dockEl=document.getElementById('mainPlayerBox');
-if(dockEl&&window.MutationObserver){
- new MutationObserver(fit).observe(dockEl,{attributes:true,attributeFilter:['style','class']});
-}
-setInterval(fit,1200);
-setTimeout(fit,300);setTimeout(fit,1500);
-})();
 
-</script>
 <script>
 /* ===== v22: Supabase backend: real listen counts, honor board, cloud account + favorites ===== */
 (function () {
@@ -5157,11 +5130,21 @@ setTimeout(fit,300);setTimeout(fit,1500);
     var t = document.querySelector("#periodTabs .period-tab.active");
     return (t && t.dataset.period) || "day";
   }
+  function showEmptyTop(period) {
+    var ti = $("topTrackTitle"), me = $("topTrackMeta"), bt = $("topPlayBtn"), rec = $("topReciter"), bod = $("topListenedBody");
+    if (!ti || !me) return;
+    ti.textContent = "لا توجد تلاوة مسجلة بعد في (" + (LABEL[period] || LABEL.day) + ")";
+    if (rec) { rec.textContent = ""; rec.hidden = true; }
+    me.textContent = "تُحسب تلقائياً بعد مدة استماع أو اكتمال السورة";
+    if (bod) bod.classList.add("is-empty");
+    if (bt) bt.style.display = "none";
+  }
   function showTop(period) {
     period = period || activeP();
     if (!VIEW[period]) return;
     fetchTop(period).then(safe(function (a) {
-      if (!a || !a.length || activeP() !== period) return;
+      if (activeP() !== period) return;
+      if (!a || !a.length) { showEmptyTop(period); return; }
       var b = a[0], m = metaFor(b.reciter, b.riwaya, b.surah);
       var ti = $("topTrackTitle"), me = $("topTrackMeta"), bt = $("topPlayBtn");
       if (!ti || !me) return;
@@ -5344,11 +5327,13 @@ setTimeout(fit,300);setTimeout(fit,1500);
         encodeURIComponent(location.origin + location.pathname.replace(/index\.html$/, ""));
     }));
     $("tcPass").addEventListener("keydown", safe(function (e) { if (e.key === "Enter") { e.preventDefault(); auth("in"); } }));
-    $("tcLogout").addEventListener("click", safe(function () {
+    window.__tamSignOut = safe(function (opts) {
       var s = loadS();
       if (s) fetch(URL_ + "/auth/v1/logout", { method: "POST", headers: H(s.access) }).catch(function () {});
-      saveS(null); srvKeys = null; refreshUI(); msg("تم الخروج من الحساب");
-    }));
+      saveS(null); srvKeys = null; refreshUI();
+      if (!opts || opts.quiet !== true) msg("تم الخروج من الحساب");
+    });
+    $("tcLogout").addEventListener("click", safe(function () { window.__tamSignOut(); }));
   }
   refreshUI();
   if (oauthOk) {
@@ -5403,6 +5388,54 @@ setTimeout(fit,300);setTimeout(fit,1500);
  window.addEventListener("resize", function(){ place(false); });
 })();
 
+</script>
+
+<script>
+/* v45: the most-listened row itself plays that recitation */
+(function(){
+ try{
+  var body=document.getElementById('topListenedBody'), btn=document.getElementById('topPlayBtn');
+  if(!body||!btn) return;
+  function playable(){ return btn.style.display && btn.style.display!=='none'; }
+  function fire(e){
+    if(!playable()) return;
+    if(e&&e.target&&e.target.closest&&e.target.closest('#topPlayBtn')) return;
+    btn.click();
+  }
+  function sync(){
+    var on=playable();
+    body.setAttribute('role', on?'button':'group');
+    body.classList.toggle('tl-playable', on);
+    if(on){ body.setAttribute('tabindex','0'); } else { body.removeAttribute('tabindex'); body.removeAttribute('aria-label'); }
+  }
+  body.addEventListener('click', fire);
+  body.addEventListener('keydown', function(e){
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fire(e); }
+  });
+  if(window.MutationObserver){ new MutationObserver(sync).observe(btn,{attributes:true,attributeFilter:['style']}); }
+  sync();
+ }catch(e){}
+})();
+</script>
+
+<script>
+/* v46: a listen counts the moment playback starts (once per track per session) */
+(function(){
+  function ready(){
+    var au=document.getElementById('audioPlayer');
+    if(!au || typeof window.recordQualifiedListen!=='function') return false;
+    if(au.__countHook) return true;
+    au.__countHook=1;
+    au.addEventListener('play', function(){
+      try{
+        var m=(typeof getCurrentTrackMeta==='function')?getCurrentTrackMeta():null;
+        if(m && m.id) window.recordQualifiedListen(m);
+      }catch(e){}
+    });
+    return true;
+  }
+  if(!ready()){ var n=0,t=setInterval(function(){ if(ready()||++n>40) clearInterval(t); },250); }
+})();
 </script>
 </body>
 </html>
