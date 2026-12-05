@@ -115,11 +115,20 @@
       border-radius: 12px;
       display: grid;
       place-items: center;
+      position: relative;
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(52, 211, 153, 0.35);
       color: var(--emerald);
       font-size: 20px;
       flex: none;
+    }
+    .brand-emblem > svg {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 26px;
+      height: 26px;
+      display: block;
     }
 
     h1.app-title {
@@ -1879,7 +1888,7 @@ html[data-theme="beige"] .push-prompt{background:linear-gradient(180deg,rgba(16,
     </div>
     <div class="top-app-header">
       <div class="brand-block">
-        <div class="brand-emblem"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10.5c-2.5-1.8-5.8-2.4-9.6-2v14.2c3.8-.4 7.1.2 9.6 2 2.5-1.8 5.8-2.4 9.6-2V8.5c-3.8-.4-7.1.2-9.6 2z"/><path d="M16 10.5v14.2"/></svg></div>
+        <div class="brand-emblem"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16.00 1.20 L16.82 3.27 L19.04 3.41 L17.33 4.83 L17.88 6.99 L16.00 5.80 L14.12 6.99 L14.67 4.83 L12.96 3.41 L15.18 3.27 Z"/><path d="M16 12.6c-2.5-1.8-5.8-2.4-9.6-2v13.2c3.8-.4 7.1.2 9.6 2 2.5-1.8 5.8-2.4 9.6-2V10.6c-3.8-.4-7.1.2-9.6 2z"/><path d="M16 12.6v13.2"/></svg></div>
         <div>
           <h1 class="app-title">طمأنينة</h1>
           <div class="brand-subtitle">مكتبة التلاوات القرآنية الشاملة</div>
@@ -2855,7 +2864,7 @@ window.setMuteIcon = function (muted) {
     function renderUserUI() {
       const user = getCurrentUser();
       if (user) {
-        userGreeting.textContent = `مرحباً، ${user}`;
+        userGreeting.textContent = `مرحباً، ${String(user).trim().split(/\s+/)[0]}`;
         logoutBtn.style.display = "inline-block";
       } else {
         userGreeting.textContent = "زائر كريم";
@@ -4869,7 +4878,7 @@ function apply(){
  var u=lsGet()||ckGet();
  if(u){if(!lsGet())lsSet(u);if(!ckGet())ckSet(u)}
  var g=document.getElementById('userGreeting'),o=document.getElementById('logoutBtn'),p=document.getElementById('loginPanel');
- if(u){if(g)g.textContent='مرحباً، '+u;if(o)o.style.display='inline-block';if(p)p.classList.remove('open')}
+ if(u){if(g)g.textContent='مرحباً، '+String(u).trim().split(/\s+/)[0];if(o)o.style.display='inline-block';if(p)p.classList.remove('open')}
  else{if(g)g.textContent='زائر كريم';if(o)o.style.display='none'}
  return u;
 }
