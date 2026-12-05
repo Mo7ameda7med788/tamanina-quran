@@ -6533,10 +6533,12 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
 
   function row(sub) {
     var w = wirdState(), k = kahfState();
+    var j = (sub && typeof sub.toJSON === "function") ? sub.toJSON() : (sub || {});
+    var kk = (j && j.keys) || {};
     return {
-      endpoint: sub.endpoint,
-      p256dh: (sub.keys && sub.keys.p256dh) || "",
-      auth: (sub.keys && sub.keys.auth) || "",
+      endpoint: j.endpoint || "",
+      p256dh: kk.p256dh || "",
+      auth: kk.auth || "",
       tz: tzName(),
       wird_on: !!(w && w.rm && w.rm.on),
       wird_time: (w && w.rm && w.rm.t) || "21:00",
