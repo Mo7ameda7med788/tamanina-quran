@@ -1857,6 +1857,13 @@ svg.ic,.ic svg{stroke-width:1.7}
 .pl-fold-b{padding-bottom:2px}
 .pl-fold-b .tm-rem:first-child{margin-top:0;border-top:0;padding-top:6px}
 
+.push-prompt{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 13px;border-radius:14px;background:linear-gradient(180deg,rgba(16,185,129,.16),rgba(16,185,129,.06));border:1px solid rgba(52,211,153,.32)}
+.push-prompt[hidden]{display:none}
+.push-prompt .pp-txt{flex:1 1 auto;width:auto;min-width:0;font-size:11.5px;line-height:1.55;color:var(--text-muted)}
+.push-prompt .pp-txt b{display:block;font-size:12.5px;color:var(--text-main);margin-bottom:1px}
+.push-prompt .pp-btn{flex:0 0 auto;width:auto;border:0;border-radius:10px;padding:8px 13px;font-size:12px;font-weight:800;font-family:inherit;background:var(--emerald);color:#04231a;cursor:pointer}
+.push-prompt .pp-x{flex:0 0 auto;width:auto;border:0;background:transparent;color:var(--text-muted);font-size:20px;line-height:1;padding:0 4px;cursor:pointer;font-family:inherit}
+html[data-theme="beige"] .push-prompt{background:linear-gradient(180deg,rgba(16,185,129,.12),rgba(16,185,129,.05))}
 </style>
 </head>
 <body data-pg="home" data-dt="d">
@@ -1865,6 +1872,11 @@ svg.ic,.ic svg{stroke-width:1.7}
   </div>
 
   <div class="container">
+    <div class="push-prompt" id="pushPrompt" data-p="home" hidden>
+      <div class="pp-txt"><b>فعّل الإشعارات</b>يوصلك وردك اليومي وتذكير سورة الكهف وتنبيه الصلاة وأي تحديث جديد من المطوّر</div>
+      <button type="button" class="pp-btn" id="pushPromptBtn">تفعيل</button>
+      <button type="button" class="pp-x" id="pushPromptX" aria-label="إخفاء">×</button>
+    </div>
     <div class="top-app-header">
       <div class="brand-block">
         <div class="brand-emblem"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10.5c-2.5-1.8-5.8-2.4-9.6-2v14.2c3.8-.4 7.1.2 9.6 2 2.5-1.8 5.8-2.4 9.6-2V8.5c-3.8-.4-7.1.2-9.6 2z"/><path d="M16 10.5v14.2"/></svg></div>
@@ -6535,9 +6547,9 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     };
   }
   function saveRow(sub) {
-    return fetch(URL_ + "/rest/v1/push_subs?on_conflict=endpoint", {
+    return fetch(URL_ + "/rest/v1/push_subs", {
       method: "POST",
-      headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+      headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify([row(sub)])
     }).then(function (r) { if (!r.ok) throw new Error("save " + r.status); return true; });
   }
@@ -6633,6 +6645,33 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     var p = new URLSearchParams(location.search), pg = Number(p.get("page")) || 0;
     if (pg > 0) setTimeout(safe(function () { if (window.__musafGo) window.__musafGo(pg); }), 600);
   } catch (e) {}
+
+  /* بانر تفعيل الإشعارات — يظهر لغير المشتركين فقط، ومرة كل ٧ أيام لو أخفوه */
+  (function () {
+    var pp = $("pushPrompt"), ppb = $("pushPromptBtn"), ppx = $("pushPromptX");
+    var PP_LS = "tam_push_prompt_v1";
+    if (!pp) return;
+    function canAsk() {
+      if (!supported()) return false;
+      if (isIOS() && !standalone()) return false;
+      if (Notification.permission === "denied") return false;
+      if (localStorage.getItem(LS_ON) === "1") return false;
+      var t = Number(localStorage.getItem(PP_LS) || 0);
+      if (t && Date.now() - t < 7 * 864e5) return false;
+      return true;
+    }
+    function maybeShow() { if (canAsk()) pp.hidden = false; }
+    if (ppb) ppb.addEventListener("click", function () { pp.hidden = true; enable(); setTimeout(function () { if (Notification.permission !== "granted") pp.hidden = false; }, 2000); });
+    if (ppx) ppx.addEventListener("click", function () { pp.hidden = true; try { localStorage.setItem(PP_LS, String(Date.now())); } catch (e) {} });
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+        navigator.serviceWorker.getRegistration().then(function (reg) {
+          if (!reg) return maybeShow();
+          return reg.pushManager.getSubscription().then(function (sub) { if (!sub) maybeShow(); });
+        }).catch(maybeShow);
+      } else { maybeShow(); }
+    } catch (e) { maybeShow(); }
+  })();
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", safe(build)); else build();
   window.__tmPush = { enable: enable, disable: disable, sync: syncNow, supported: supported, row: function () { return navigator.serviceWorker.getRegistration().then(function (r) { return r ? r.pushManager.getSubscription() : null; }); } };
