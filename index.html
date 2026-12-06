@@ -1881,7 +1881,7 @@ html[data-theme="beige"] .push-prompt{background:linear-gradient(180deg,rgba(16,
 .app-banner .ab-kicker{display:inline-block;font-size:10px;font-weight:800;color:#04231a;background:var(--emerald);border-radius:7px;padding:2px 7px;margin-bottom:5px}
 .app-banner .ab-txt b{display:block;font-size:13.5px;color:var(--text-main);margin-bottom:2px}
 .app-banner .ab-sub{display:block;font-size:11.5px;color:var(--text-muted)}
-.app-banner .ab-x{flex:0 0 auto;align-self:flex-start;border:0;background:transparent;color:var(--text-muted);font-size:19px;line-height:1;padding:0 2px;cursor:pointer;font-family:inherit}
+.app-banner .ab-x{flex:0 0 auto;align-self:flex-start;width:auto;border:0;background:transparent;color:var(--text-muted);font-size:19px;line-height:1;padding:0 2px;cursor:pointer;font-family:inherit}
 html[data-theme="beige"] .app-banner{background:linear-gradient(135deg,rgba(97,118,95,.15),rgba(97,118,95,.05));border-color:rgba(97,118,95,.30)}
 
 </style>
@@ -6891,6 +6891,11 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     } catch (e) { maybeShow(); }
   })();
 
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", safe(build)); else build();
+  window.__tmPush = { enable: enable, disable: disable, sync: syncNow, supported: supported, row: function () { return navigator.serviceWorker.getRegistration().then(function (r) { return r ? r.pushManager.getSubscription() : null; }); } };
+ } catch (e) { console.warn("tamPush init", e); }
+})();
+
   /* بانر إطلاق تطبيق أندرويد — يظهر مرة واحدة ويحفظ الإغلاق */
   (function () {
     var ab = document.getElementById("appBanner");
@@ -6902,10 +6907,6 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     if (ax) ax.addEventListener("click", function () { ab.hidden = true; try { localStorage.setItem(AB_LS, "1"); } catch (e) {} });
   })();
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", safe(build)); else build();
-  window.__tmPush = { enable: enable, disable: disable, sync: syncNow, supported: supported, row: function () { return navigator.serviceWorker.getRegistration().then(function (r) { return r ? r.pushManager.getSubscription() : null; }); } };
- } catch (e) { console.warn("tamPush init", e); }
-})();
 </script>
 
 <!-- ===== كارت سورة الكهف — يوم الجمعة ===== -->
