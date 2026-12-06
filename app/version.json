@@ -1,8 +1,8 @@
 {
-  "versionCode": 16,
-  "versionName": "4.3",
+  "versionCode": 17,
+  "versionName": "4.4",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk",
-  "size": 4863371,
-  "sha256": "d31bf350a06ace84780e49ee4a702a918c195604aede536397911496a4696c9d",
-  "notes": "نسخة 4.3: إصلاح تشغيل التلاوة وإخفاء تفاصيل الخطأ التقنية."
+  "size": 4871634,
+  "sha256": "577027e3346e19d88dacbb52b2a750ab1f5a011d9ee7d1ce02fa744689b7eb1d",
+  "notes": "نسخة 4.4: مشغّل مصغّر، أزرار الإشعار، إيقاف التلاوة عند دخول صوت آخر، لوحة إحصائيات، وقت الاستماع على الموقع، شريط التقدم من الشمال."
 }
