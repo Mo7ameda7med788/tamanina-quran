@@ -1940,6 +1940,16 @@ html.tamSplashOn,html.tamSplashOn body{overflow:hidden}
 html.tamSplashOn body > *:not(#tamSplash){visibility:hidden!important}
 @media (prefers-reduced-motion:reduce){#tamSplash{transition:none}}
 </style>
+<style id="dkSelectStyle">
+#dhikr .dk-selrow{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+#dhikr .dk-sel-lbl{font-size:13px;color:var(--text-muted);white-space:nowrap;flex:none}
+#dhikr .dk-selbox{position:relative;flex:1 1 auto;min-width:0;max-width:430px}
+#dhikr .dk-sel{width:100%;-webkit-appearance:none;appearance:none;font-family:inherit;font-size:14.5px;font-weight:700;color:var(--text-main);background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:11px 14px 11px 38px;text-align:right;cursor:pointer;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;box-sizing:border-box}
+#dhikr .dk-sel:focus-visible{outline:2px solid var(--emerald);outline-offset:2px}
+#dhikr .dk-chev{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--emerald);pointer-events:none}
+html[data-theme="beige"] #dhikr .dk-sel{background:#f4efdf;border-color:#cdc6ab;color:#223122}
+html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
+</style>
 </head>
 <body data-pg="home" data-dt="d">
 <div id="tamSplash" role="img" aria-label="طمأنينة - مكتبة التلاوات القرآنية الشاملة">
@@ -2266,7 +2276,7 @@ html.tamSplashOn body > *:not(#tamSplash){visibility:hidden!important}
 <div class="dk-cards" id="dkCards"></div>
 <div class="dk-view" id="dkView" style="display:none"><div class="dk-vh"><button type="button" class="dk-back" id="dkBack">رجوع</button><b id="dkTitle"></b></div><div id="dkList"></div></div></div>
 <div id="dkT"><div class="tdb-title"><b>التسابيح</b><span>(عدّاد لكل تسبيحة)</span></div>
-<div class="tdb-card" style="text-align:center"><div class="tdb-text" id="dkTxt"></div><div class="tdb-note" id="dkNote"></div></div><div class="tsb"><button type="button" class="tsb-tap" id="tsbTap" aria-label="تسبيح"><span id="tsbN">0</span><span id="tsbGN">/ 33</span></button><div class="tsb-row"><button type="button" class="tsb-goal" id="tsbGoal" aria-label="تغيير الهدف"><span class="tsb-lbl">الهدف</span><b id="tsbG"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" class="tsb-reset" id="tsbReset">تصفير</button></div><div class="tsb-gp" id="tsbGP" hidden><button type="button" data-g="33">33</button><button type="button" data-g="100">100</button><input type="number" id="tsbGI" min="1" max="100000" inputmode="numeric" placeholder="رقم آخر"><button type="button" class="ok" id="tsbGOk">تأكيد</button></div><div class="tsb-done" id="tsbDone"></div></div><div class="dk-lst">اختر التسبيحة</div><div class="dk-chips" id="dkChips"></div></div></section>
+<div class="tdb-card" style="text-align:center"><div class="tdb-text" id="dkTxt"></div><div class="tdb-note" id="dkNote"></div></div><div class="tsb"><button type="button" class="tsb-tap" id="tsbTap" aria-label="تسبيح"><span id="tsbN">0</span><span id="tsbGN">/ 33</span></button><div class="tsb-row"><button type="button" class="tsb-goal" id="tsbGoal" aria-label="تغيير الهدف"><span class="tsb-lbl">الهدف</span><b id="tsbG"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" class="tsb-reset" id="tsbReset">تصفير</button></div><div class="tsb-gp" id="tsbGP" hidden><button type="button" data-g="33">33</button><button type="button" data-g="100">100</button><input type="number" id="tsbGI" min="1" max="100000" inputmode="numeric" placeholder="رقم آخر"><button type="button" class="ok" id="tsbGOk">تأكيد</button></div><div class="tsb-done" id="tsbDone"></div></div><div class="dk-selrow"><label class="dk-sel-lbl" for="dkSel">اختر التسبيحة</label><div class="dk-selbox"><select id="dkSel" class="dk-sel" aria-label="اختر التسبيحة"></select><svg class="dk-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></div></div></div></section>
 <section data-p="home" id="tadabbur"><div class="tdb-title"><b>تدبر</b><span>(المصحف للقراءة والتأمل)</span></div><button type="button" class="mus-open" id="musOpen"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8c-2.6-1.8-6-2.4-10-2v17c4-.4 7.4.2 10 2 2.6-1.8 6-2.4 10-2V6c-4-.4-7.4.2-10 2z"/><path d="M16 8v17"/></svg><span><b>المصحف</b><small>اقرأ من المصحف المدني، اختر السورة وقلّب الصفحات بنفسك</small></span></button></section><div id="musaf" role="dialog" aria-label="المصحف"><div class="mu-bar"><button type="button" class="mu-x" aria-label="إغلاق">✕</button><select aria-label="السورة"></select><input type="number" min="1" max="604" inputmode="numeric" aria-label="رقم الصفحة"></div><div class="mu-stage"><img alt="صفحة من المصحف" decoding="async"><div class="mu-err">تعذّر تحميل صفحة المصحف. تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.</div></div><div class="mu-foot"><button type="button" class="mu-prev">→ السابقة</button><span class="mu-pg"></span><button type="button" class="mu-next">التالية ←</button></div></div>
 
     <!-- لوحة الشرف -->
@@ -4436,15 +4446,15 @@ document.getElementById('dkBack').addEventListener('click',function(){view.style
 var KEY='tam_tasbih_v2',st={c:{},i:0};try{var r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.c)st=r}catch(e){}
 if(!(st.i>=0&&st.i<TS.length))st.i=0;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-var chips=document.getElementById('dkChips'),N=document.getElementById('tsbN'),dn=document.getElementById('tsbDone'),G=document.getElementById('tsbG');
+var SEL=document.getElementById('dkSel'),N=document.getElementById('tsbN'),dn=document.getElementById('tsbDone'),G=document.getElementById('tsbG');
 if(!st.g)st.g={};
 function goal(i){var g=st.g[i];return (g>0)?g:TS[i].g}
 function gtxt(g){return g===1?'مرة واحدة':(g>=3&&g<=10?g+' مرات':g+' مرة')}
-TS.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.className='dk-chip';var t=document.createElement('span');t.className='dk-ct';t.textContent=x.t;var g=document.createElement('span');g.className='dk-cg';b.appendChild(t);b.appendChild(g);b.addEventListener('click',function(){st.i=i;save();draw();var T=document.getElementById('dkT');if(T&&T.scrollIntoView)T.scrollIntoView({behavior:'smooth',block:'start'});});chips.appendChild(b);});
+TS.forEach(function(x,i){var o=document.createElement('option');o.value=String(i);o.textContent=x.t;SEL.appendChild(o);});SEL.addEventListener('change',function(){var v=parseInt(SEL.value,10);if(v>=0&&v<TS.length){st.i=v;flash='';save();draw();}});var flash='';
 function draw(){var x=TS[st.i],n=st.c[st.i]||0;document.getElementById('dkTxt').textContent=x.t;document.getElementById('dkNote').textContent=x.n;N.textContent=n;G.textContent=goal(st.i);var gn=document.getElementById('tsbGN');if(gn)gn.textContent='/ '+goal(st.i);
- Array.prototype.forEach.call(chips.children,function(b,i){b.classList.toggle('on',i===st.i)});Array.prototype.forEach.call(chips.children,function(b,i){b.lastChild.textContent=gtxt(goal(i))});dn.textContent=n>=goal(st.i)?'اكتمل العدد، تقبّل الله منك':'';}
+ SEL.value=String(st.i);dn.textContent=flash||'';flash='';}
 function vib(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
-document.getElementById('tsbTap').addEventListener('click',function(){var x=TS[st.i];var g=goal(st.i);st.c[st.i]=(st.c[st.i]||0)+1;var hit=st.c[st.i]>=g;vib(hit?[40,40,40]:10);if(hit&&g===33&&st.i<3){st.c[st.i]=0;st.i=(st.i+1)%3;}save();draw();});
+document.getElementById('tsbTap').addEventListener('click',function(){var x=TS[st.i];var g=goal(st.i);st.c[st.i]=(st.c[st.i]||0)+1;var hit=st.c[st.i]>=g;vib(hit?[40,40,40]:10);if(hit){st.c[st.i]=0;st.i=(st.i+1)%TS.length;flash='اكتمل العدد، انتقل إلى: '+TS[st.i].t;}save();draw();});
 (function(){var gp=document.getElementById('tsbGP'),gi=document.getElementById('tsbGI');
 document.getElementById('tsbGoal').addEventListener('click',function(){gp.hidden=!gp.hidden;if(!gp.hidden){gi.value='';}});
 function setG(v){v=Math.floor(+v);if(!(v>=1&&v<=100000))return false;st.g[st.i]=v;save();draw();gp.hidden=true;return true}
