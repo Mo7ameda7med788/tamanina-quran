@@ -1,8 +1,8 @@
 {
-  "versionCode": 15,
-  "versionName": "4.2",
+  "versionCode": 16,
+  "versionName": "4.3",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk",
   "size": 4863371,
-  "sha256": "02098aca043e3c2a7cbbe24e5741dba4d0936ffdd8e42b2b1b6ff1a9b6f0dbd6",
-  "notes": "نسخة 4.2: إصلاح تشغيل التلاوة (كان بيفشل مع كل القراء)، وإصلاح التفسير."
+  "sha256": "d31bf350a06ace84780e49ee4a702a918c195604aede536397911496a4696c9d",
+  "notes": "نسخة 4.3: إصلاح تشغيل التلاوة وإخفاء تفاصيل الخطأ التقنية."
 }
