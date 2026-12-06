@@ -2347,6 +2347,27 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
           <ol class="st-list" id="stSurahs"><li class="st-empty">جاري التحميل…</li></ol>
         </div>
       </div>
+
+      <div class="st-card" id="stAdmin" hidden>
+        <div class="st-card-t" style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l7 3v5.2c0 4.3-2.9 7.6-7 9.4-4.1-1.8-7-5.1-7-9.4V6.2z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg>
+          أرقام المطوّر
+        </div>
+        <div class="st-kpi">
+          <span class="st-kpi-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"/><path d="M10.6 18.6h2.8"/></svg>الأجهزة اللي فتحت التطبيق</span>
+          <b class="st-kpi-v" id="stDevices">…</b>
+        </div>
+        <div class="st-sep"></div>
+        <div class="st-kpi">
+          <span class="st-kpi-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4v10.2"/><path d="M8.2 7.2L12 3.4l3.8 3.8"/><path d="M5 13.6v4.6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4.6"/></svg>ضغطات إشعار التطبيق</span>
+          <b class="st-kpi-v" id="stClicks">…</b>
+        </div>
+        <div class="st-sep"></div>
+        <div class="st-kpi">
+          <span class="st-kpi-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 4.2 1.4 5.5 2 6H4c.6-.5 2-1.8 2-6z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg>اللي فعّلوا الإشعارات</span>
+          <b class="st-kpi-v" id="stPushSubs">…</b>
+        </div>
+      </div>
     </section>
 
   </div>
@@ -6796,13 +6817,23 @@ html[data-theme="beige"] .top-app-header .brand-emblem{background:#13201b;border
 /* ===== v26: real web push notifications (daily wird + Friday Al-Kahf) ===== */
 (function () {
  try {
-  var VAPID_PUB = "BPtq3s1T5t8wdK2L3f3zs-dTxjO4YLoJ9hpPN9E13CVn3wyzpR0FHCjlm9KD6Hlew3mlRpzh0y45dfcXPhjP7Bs";
+  var VAPID_PUB = "BG2I83z51j18RU5WXER4s4mIds2Z2YhL0lgvVMfofIlv9dKau1LbNE7F6SCCAwnKoOPCCVDUkffEJdc73km6YrY";
   var URL_ = "https://uyynnamfpppxqyluenoa.supabase.co";
   var KEY = "sb_publishable_VMQYYnZ4n4OOUHvDSWA40g_NXHlhHCV";
   var LS_ON = "tam_push_on_v1", LS_CHK = "tam_push_checked_v1";
   function $(id) { return document.getElementById(id); }
   function safe(f) { return function () { try { return f.apply(this, arguments); } catch (e) { console.warn("tamPush", e); } }; }
 
+  function keyMatches(sub) {
+    try {
+      var k = sub && sub.options && sub.options.applicationServerKey;
+      if (!k) return true;
+      var a = new Uint8Array(k), b = b64u(VAPID_PUB);
+      if (a.length !== b.length) return false;
+      for (var i = 0; i < a.length; i++) { if (a[i] !== b[i]) return false; }
+      return true;
+    } catch (e) { return true; }
+  }
   function b64u(s) {
     var p = (s + "=".repeat((4 - s.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/");
     var raw = atob(p), out = new Uint8Array(raw.length);
@@ -7016,7 +7047,10 @@ html[data-theme="beige"] .top-app-header .brand-emblem{background:#13201b;border
       if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
         navigator.serviceWorker.getRegistration().then(function (reg) {
           if (!reg) return maybeShow();
-          return reg.pushManager.getSubscription().then(function (sub) { if (!sub) maybeShow(); });
+          return reg.pushManager.getSubscription().then(function (sub) {
+            if (sub && !keyMatches(sub)) { sub.unsubscribe().then(function () { return enable(); }).catch(function () {}); return; }
+            if (!sub) maybeShow();
+          });
         }).catch(maybeShow);
       } else { maybeShow(); }
     } catch (e) { maybeShow(); }
@@ -7035,7 +7069,17 @@ html[data-theme="beige"] .top-app-header .brand-emblem{background:#13201b;border
     try { if (localStorage.getItem(AB_LS) === "1") return; } catch (e) {}
     ab.hidden = false;
     var APK = "https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk";
-    function go() { try { window.location.href = APK; } catch (e) {} }
+    function logClick() {
+      try {
+        fetch("https://uyynnamfpppxqyluenoa.supabase.co/rest/v1/app_install_clicks", {
+          method: "POST",
+          headers: { apikey: "sb_publishable_VMQYYnZ4n4OOUHvDSWA40g_NXHlhHCV", "Content-Type": "application/json", Prefer: "return=minimal" },
+          body: JSON.stringify([{ source: "app_banner" }]),
+          keepalive: true
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    function go() { logClick(); try { window.location.href = APK; } catch (e) {} }
     ab.addEventListener("click", go);
     ab.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     var ax = document.getElementById("appBannerX");
@@ -7387,6 +7431,77 @@ label .ic,.filter-chip .ic{margin-inline-end:12px!important}
   window.addEventListener("resize", function () { if (box.classList.contains("on")) place(); });
   window.addEventListener("orientationchange", function () { setTimeout(function () { if (box.classList.contains("on")) place(); }, 300); });
   setTimeout(show, 1650);
+})();
+</script>
+
+<script>
+/* ===== أرقام المطوّر: تظهر لمحمد بس (site_admins في Supabase) ===== */
+(function () {
+  "use strict";
+  var KEY = "sb_publishable_VMQYYnZ4n4OOUHvDSWA40g_NXHlhHCV";
+  var BASE = "https://uyynnamfpppxqyluenoa.supabase.co/rest/v1";
+  var card = document.getElementById("stAdmin");
+  if (!card) return;
+  var elDev = document.getElementById("stDevices");
+  var elClk = document.getElementById("stClicks");
+  var elSub = document.getElementById("stPushSubs");
+  var isAdmin = false, checked = false, busy = false;
+
+  function sess() { try { return JSON.parse(localStorage.getItem("tam_sb_session") || "null"); } catch (e) { return null; } }
+  function get(path, extra) {
+    var h = { apikey: KEY };
+    if (extra) for (var k in extra) h[k] = extra[k];
+    return fetch(BASE + path, { headers: h }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function num(n) { return (typeof n === "number" && isFinite(n)) ? n.toLocaleString("en") : "—"; }
+
+  function whoAmI() {
+    var s = sess();
+    if (!s || !s.email) return Promise.resolve(false);
+    return get("/site_admins?select=email&email=eq." + encodeURIComponent(s.email)).then(function (rows) {
+      return !!(rows && rows.length);
+    });
+  }
+
+  function numbers() {
+    if (!isAdmin || busy) return;
+    busy = true;
+    var cnt = { Prefer: "count=exact", Range: "0-0" };
+    Promise.all([
+      get("/app_install_stats?select=devices"),
+      get("/app_install_clicks_total?select=clicks"),
+      get("/push_subs_total?select=subs").then(function (r) {
+        return (r && r[0] && typeof r[0].subs === "number") ? r[0].subs : null;
+      })
+    ]).then(function (r) {
+      var dev = r[0], clk = r[1], sub = r[2];
+      elDev.textContent = (dev && dev[0] && typeof dev[0].devices === "number") ? num(dev[0].devices) : "0";
+      elClk.textContent = (clk && clk[0] && typeof clk[0].clicks === "number") ? num(clk[0].clicks) : "0";
+      elSub.textContent = (typeof sub === "number") ? num(sub) : "—";
+      busy = false;
+    }, function () { busy = false; });
+  }
+
+  function refresh() {
+    var p = checked ? Promise.resolve(isAdmin) : whoAmI().then(function (v) { isAdmin = v; checked = true; return v; });
+    p.then(function (ok) {
+      card.hidden = !ok;
+      if (ok) numbers();
+    });
+  }
+
+  refresh();
+  /* كل ما الصفحة تتفتح على الإحصائيات، حدّث الأرقام (وكمان لو دخل/خرج من الحساب) */
+  try {
+    new MutationObserver(function () {
+      if (document.body.getAttribute("data-pg") !== "stats") return;
+      if (card.hidden) { checked = false; refresh(); } else { numbers(); }
+    }).observe(document.body, { attributes: true, attributeFilter: ["data-pg"] });
+  } catch (e) {}
+  setInterval(function () {
+    if (document.body.getAttribute("data-pg") === "stats" && !document.hidden && !card.hidden) numbers();
+  }, 15000);
+  window.addEventListener("storage", function (e) { if (e.key === "tam_sb_session") { checked = false; refresh(); } });
 })();
 </script>
 </body>

@@ -43,7 +43,7 @@ self.addEventListener('notificationclick', function (e) {
 self.addEventListener('pushsubscriptionchange', function (e) {
   var URL_ = 'https://uyynnamfpppxqyluenoa.supabase.co';
   var KEY = 'sb_publishable_VMQYYnZ4n4OOUHvDSWA40g_NXHlhHCV';
-  var VAPID = 'BPtq3s1T5t8wdK2L3f3zs-dTxjO4YLoJ9hpPN9E13CVn3wyzpR0FHCjlm9KD6Hlew3mlRpzh0y45dfcXPhjP7Bs';
+  var VAPID = 'BG2I83z51j18RU5WXER4s4mIds2Z2YhL0lgvVMfofIlv9dKau1LbNE7F6SCCAwnKoOPCCVDUkffEJdc73km6YrY';
   var oldEnd = (e.oldSubscription && e.oldSubscription.endpoint) || '';
   function b64u(s) {
     var p = (s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/');
