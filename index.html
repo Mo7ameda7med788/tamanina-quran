@@ -5484,7 +5484,8 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     ov.id = "tamPhoneGate";
     ov.style.cssText = "position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;padding:18px";
     ov.innerHTML =
-      '<div style="width:100%;max-width:360px;background:var(--bg-card,#121c19);color:var(--text,#e8f1ec);border:1px solid rgba(128,128,128,.3);border-radius:18px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)">' +
+      '<div style="position:relative;width:100%;max-width:360px;background:var(--bg-card,#121c19);color:var(--text,#e8f1ec);border:1px solid rgba(128,128,128,.3);border-radius:18px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)">' +
+      '<button type="button" id="tamGateX" aria-label="إغلاق" title="إغلاق" style="position:absolute;top:8px;left:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(128,128,128,.18);color:inherit;font-family:inherit;font-size:15px;line-height:1;cursor:pointer">✕</button>' +
       '<div style="font-size:16px;font-weight:700;margin-bottom:6px">فاضل خطوة واحدة</div>' +
       '<div style="font-size:13px;color:var(--text-sub,#9db3aa);line-height:1.8;margin-bottom:12px">اكتب رقم موبايلك عشان نكمّل حسابك. من غير أي كود تحقق.</div>' +
       '<input type="tel" id="tamGatePhone" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" style="width:100%;padding:11px 13px;border-radius:12px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font-family:inherit;font-size:15px" />' +
@@ -5496,8 +5497,28 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     if (b) b.addEventListener("click", safe(function () { saveGatePhone(); }));
     var i = document.getElementById("tamGatePhone");
     if (i) i.addEventListener("keydown", safe(function (e) { if (e.key === "Enter") { e.preventDefault(); saveGatePhone(); } }));
+    var x = document.getElementById("tamGateX");
+    if (x) x.addEventListener("click", safe(function () { closeGate(); }));
   }
-  function openGate() { buildGate(); var g = document.getElementById("tamPhoneGate"); if (g) g.style.display = "flex"; }
+  /* the gate can be closed with the X; while the person has no phone it comes back at most twice a day,
+     and never again once a number is saved (that also holds on the account itself, in user_metadata.phone) */
+  var GATE_LS = "tam_gate_v1", GATE_DONE_LS = "tam_gate_done_v1";
+  function gateDay() { try { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); } catch (e) { return ""; } }
+  function gateShown() {
+    try { var v = JSON.parse(localStorage.getItem(GATE_LS) || "null"); if (v && v.d === gateDay() && typeof v.n === "number") return v.n; } catch (e) {}
+    return 0;
+  }
+  function gateBump() { try { localStorage.setItem(GATE_LS, JSON.stringify({ d: gateDay(), n: gateShown() + 1 })); } catch (e) {} }
+  function gateDone() { try { return localStorage.getItem(GATE_DONE_LS) === "1"; } catch (e) { return false; } }
+  function openGate() {
+    if (gateDone() || gateShown() >= 2) return false;
+    buildGate();
+    var g = document.getElementById("tamPhoneGate");
+    if (!g) return false;
+    g.style.display = "flex";
+    gateBump();
+    return true;
+  }
   function closeGate() { var g = document.getElementById("tamPhoneGate"); if (g) g.style.display = "none"; }
   function gateMsg(t) { var m = document.getElementById("tamGateMsg"); if (m) m.textContent = t || ""; }
   function gateBtn(t, off) { var b = document.getElementById("tamGateSave"); if (!b) return; b.textContent = t; b.disabled = !!off; }
@@ -5523,6 +5544,7 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
         .then(function () {
           if (el) el.value = "";
           gateBtn("حفظ ومتابعة");
+          try { localStorage.setItem(GATE_DONE_LS, "1"); } catch (e) {}
           closeGate();
           msg("تم حفظ الرقم ✅");
         });
@@ -5543,8 +5565,7 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
           api("/functions/v1/set-phone", { method: "POST", headers: H(t), body: JSON.stringify({ phone: e164(d.phone) }) }).catch(function () {});
           return;
         }
-        openGate();
-        msg("فاضل بس رقم موبايلك");
+        if (openGate()) msg("فاضل بس رقم موبايلك");
       });
     }).catch(function () {});
   }
