@@ -1945,7 +1945,7 @@ html[data-theme="beige"] .st-card{border-color:#e3dfc6;background:#f4f3ea}
 @media (max-width:420px){.st-kpi-v{font-size:23px}.st-name{font-size:13px}}
 </style>
 <style id="splashStyle">
-#tamSplash{position:fixed;inset:0;z-index:2147483647;background:#0b1210;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .55s ease;-webkit-tap-highlight-color:transparent}
+#tamSplash{position:fixed;inset:0;z-index:2147483647;background:#0b1210;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .3s ease;-webkit-tap-highlight-color:transparent}
 #tamSplash.tamSplashOut{opacity:0;pointer-events:none}
 #tamSplash img{display:block;width:auto;height:auto;max-width:100vw;max-height:100vh;-webkit-user-drag:none;user-select:none;pointer-events:none}
 html.tamSplashOn,html.tamSplashOn body{overflow:hidden}
@@ -7328,10 +7328,10 @@ label .ic,.filter-chip .ic{margin-inline-end:12px!important}
     if(done) return; done=true;
     sp.classList.add('tamSplashOut');
     document.documentElement.classList.remove('tamSplashOn');
-    setTimeout(function(){ if(sp&&sp.parentNode) sp.parentNode.removeChild(sp); }, 700);
+    setTimeout(function(){ if(sp&&sp.parentNode) sp.parentNode.removeChild(sp); }, 380);
   }
   var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(hide, rm?900:1900);
+  setTimeout(hide, rm?300:650);
   ['pointerdown','keydown'].forEach(function(ev){
     window.addEventListener(ev, hide, {once:true, passive:true});
   });
