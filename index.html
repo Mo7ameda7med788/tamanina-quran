@@ -6572,7 +6572,7 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
   var VAPID_PUB = "BPtq3s1T5t8wdK2L3f3zs-dTxjO4YLoJ9hpPN9E13CVn3wyzpR0FHCjlm9KD6Hlew3mlRpzh0y45dfcXPhjP7Bs";
   var URL_ = "https://uyynnamfpppxqyluenoa.supabase.co";
   var KEY = "sb_publishable_VMQYYnZ4n4OOUHvDSWA40g_NXHlhHCV";
-  var LS_ON = "tam_push_on_v1";
+  var LS_ON = "tam_push_on_v1", LS_CHK = "tam_push_checked_v1";
   function $(id) { return document.getElementById(id); }
   function safe(f) { return function () { try { return f.apply(this, arguments); } catch (e) { console.warn("tamPush", e); } }; }
 
@@ -6703,6 +6703,46 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     window.addEventListener("focus", safe(heal));
   }
 
+  /* the server flags an endpoint as dead when the push service answers 404/410.
+     if ours is flagged, drop it and make a new subscription that keeps the same settings */
+  function alive(ep) {
+    return fetch(URL_ + "/rest/v1/rpc/push_endpoint_alive", {
+      method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_endpoint: ep })
+    }).then(function (r) { return r.ok ? r.json() : true; }).catch(function () { return true; });
+  }
+  function forget(ep) {
+    return fetch(URL_ + "/rest/v1/rpc/push_endpoint_forget", {
+      method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_endpoint: ep })
+    }).catch(function () {});
+  }
+  function renew(oldEp, ns) {
+    var r = row(ns);
+    return fetch(URL_ + "/rest/v1/rpc/push_subs_renew", {
+      method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_old: oldEp, p_new: r.endpoint, p_p256dh: r.p256dh, p_auth: r.auth, p_tz: r.tz })
+    }).then(function (x) { return x.ok ? x.json() : false; }).catch(function () { return false; });
+  }
+  function checkDead(sub, reg) {
+    var last = 0;
+    try { last = Number(localStorage.getItem(LS_CHK) || 0) || 0; } catch (e) {}
+    if (Date.now() - last < 3600 * 1000) return;
+    try { localStorage.setItem(LS_CHK, String(Date.now())); } catch (e) {}
+    var oldEp = sub.endpoint;
+    return alive(oldEp).then(function (ok) {
+      if (ok) return;
+      return sub.unsubscribe().catch(function () {}).then(function () {
+        return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUB) });
+      }).then(function (ns) {
+        return renew(oldEp, ns).then(function (done) {
+          if (done) return forget(oldEp);
+          return saveRow(ns).catch(function () {});
+        });
+      }).catch(function () {});
+    }).catch(function () {});
+  }
+
   /* self-heal: if the subscription died or the browser rotated it, make a new one and save it again */
   function heal() {
     try {
@@ -6712,7 +6752,7 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
       navigator.serviceWorker.getRegistration().then(function (reg) {
         if (!reg) return;
         reg.pushManager.getSubscription().then(function (sub) {
-          if (sub) { saveRow(sub).catch(function () {}); return; }
+          if (sub) { saveRow(sub).catch(function () {}); return checkDead(sub, reg); }
           return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUB) })
             .then(function (s) { return saveRow(s); })
             .then(function () { setBtn("إيقاف الإشعارات"); msg("الإشعارات شغالة ✅"); })
