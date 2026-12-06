@@ -6474,7 +6474,7 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     d.id = "tmTotal";
     d.className = "tm-total";
     d.setAttribute("data-p", "home");
-    d.innerHTML = '<span class="tm-total-k">⏱ إجمالي وقت الاستماع لكل المستخدمين</span><b id="tmTotalVal">…</b>';
+    d.innerHTML = '<div class="tm-trow"><span class="tm-total-k"><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h2.5a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M20 14h-2.5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1H19a1 1 0 0 0 1-1z"/></svg>إجمالي مرات الاستماع لكل المستخدمين</span><b id="tmPlaysVal">…</b></div><div class="tm-trow"><span class="tm-total-k"><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 1.8"/></svg>إجمالي وقت الاستماع لكل المستخدمين</span><b id="tmTotalVal">…</b></div>';
     card.appendChild(d);
     paint();
   }
@@ -6483,10 +6483,16 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (rows) { if (rows && rows[0] && typeof rows[0].secs === "number") { total = rows[0].secs; paint(); } })
       .catch(function () {});
+    fetch(URL_ + "/rest/v1/listens_total?select=total_plays", { headers: { apikey: KEY } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) { var el = $("tmPlaysVal"); if (el && rows && rows[0] && typeof rows[0].total_plays === "number") el.textContent = rows[0].total_plays.toLocaleString("en"); })
+      .catch(function () {});
   }
   var st = document.createElement("style");
   st.textContent =
-    ".tm-total{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;" +
+    ".tm-total{display:flex;flex-direction:column;align-items:stretch;gap:8px;" +
+    ".tm-trow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}" +
+    ".tm-total-k{display:inline-flex;align-items:center;gap:12px}.tm-ico{width:16px;height:16px;flex:none;color:var(--emerald)}" +
     "margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted)}" +
     ".tm-total b{color:var(--emerald);font-size:12.5px;font-weight:800}";
   document.head.appendChild(st);
@@ -7010,5 +7016,13 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
   setTimeout(build, 6000);
 })();
 </script>
+<style id="spacing12">
+/* icon-to-text spacing: at least 12px */
+:is(.install-btn,.pt-bot,.top-listened-title,.tl-chip,.tm-title,.honor-title,.ajr-title,.support-title,.telegram-btn,.tdb-tag,.section-title,.empty-fav,.journey-note strong,.dev-credit)>:is(svg,.ic,.ui-ico){margin-inline-end:12px!important}
+.install-btn,.pt-bot,.top-listened-title,.tl-chip,.tdb-tag{gap:12px!important}
+.tm-title .ui-ico,.tm-btn .ui-ico,.tm-opt .ui-ico{margin-inline-end:12px!important}
+.dp-head .ic,.empty-fav .ic{margin-inline:12px!important}
+label .ic,.filter-chip .ic{margin-inline-end:12px!important}
+</style>
 </body>
 </html>
