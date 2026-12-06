@@ -5450,11 +5450,8 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     box.id = "tamCloud";
     box.style.cssText = "margin-top:14px;padding-top:12px;border-top:1px solid rgba(128,128,128,.25)";
     box.innerHTML =
-      '<label style="display:block;margin-bottom:8px">أو سجّل بحساب لحفظ مفضلتك على السحابة وفتحها من أي جهاز</label>' +
+      '<label style="display:block;margin-bottom:8px">سجّل بحساب جوجل لحفظ مفضلتك على السحابة وفتحها من أي جهاز</label>' +
       '<div id="tcForm">' +
-      '<div class="login-row"><input type="email" id="tcEmail" placeholder="الإيميل" dir="ltr" autocomplete="email" /></div>' +
-      '<div class="login-row" style="margin-top:6px"><input type="password" id="tcPass" placeholder="كلمة السر (6 أحرف على الأقل)" dir="ltr" autocomplete="current-password" /></div>' +
-      '<div class="login-row" style="margin-top:6px"><button type="button" id="tcIn">دخول</button><button type="button" id="tcUp">حساب جديد</button></div>' +
       '<div class="login-row" style="margin-top:6px"><button type="button" id="tcGoogle">الدخول بحساب جوجل</button></div>' +
       '</div>' +
       '<div id="tcOut" style="display:none"><span id="tcWho" dir="ltr"></span> ' +
@@ -5468,10 +5465,12 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     if ($("tcForm")) $("tcForm").style.display = s ? "none" : "";
     if ($("tcOut")) $("tcOut").style.display = s ? "" : "none";
     if ($("tcWho") && s) $("tcWho").textContent = s.email || "";
+    if (!s) closeGate();
     try { window.dispatchEvent(new Event("tam-auth")); } catch (e) {}
   }
   function errText(e) {
     var c = e && e.body && (e.body.error_code || e.body.code);
+    if (c === "needs_confirm") return "تم إنشاء الحساب ✅ افتح إيميلك واضغط لينك التأكيد وبعدها ادخل";
     if (c === "invalid_credentials") return "الإيميل أو كلمة السر غلط";
     if (c === "user_already_exists") return "الإيميل ده مسجل قبل كده، اضغط دخول";
     if (c === "weak_password") return "كلمة السر ضعيفة، استخدم 6 أحرف على الأقل";
@@ -5479,35 +5478,83 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     if (c === "over_request_rate_limit" || (e && e.status === 429)) return "محاولات كتير، جرّب بعد شوية";
     return "حصل خطأ، تأكد من النت وجرّب تاني";
   }
-  function auth(kind) {
-    var email = ($("tcEmail").value || "").trim(), pass = $("tcPass").value || "";
-    if (!email || !pass) { msg("اكتب الإيميل وكلمة السر", true); return; }
-    msg("جاري التنفيذ...");
-    var p = kind === "up"
-      ? api("/auth/v1/signup", { method: "POST", headers: H(), body: JSON.stringify({ email: email, password: pass }) })
-          .then(function (j) { if (!j || !j.access_token) throw { status: 0, body: { error_code: "needs_confirm" } }; return j; })
-      : api("/auth/v1/token?grant_type=password", { method: "POST", headers: H(), body: JSON.stringify({ email: email, password: pass }) });
-    p.then(function (j) {
-      saveS(mkSession(j));
-      if (kind === "up") countSignup(j);
-      $("tcPass").value = "";
-      refreshUI();
-      msg("تم تسجيل الدخول ✅ مفضلتك بتتحفظ على حسابك");
-      if (!curUser() && $("usernameInput") && $("saveLoginBtn")) {
-        $("usernameInput").value = email.split("@")[0].slice(0, 35); $("saveLoginBtn").click();
-      }
-      return syncFavs();
-    }).catch(function (e) { msg(errText(e), true); });
+  function buildGate() {
+    if (document.getElementById("tamPhoneGate")) return;
+    var ov = document.createElement("div");
+    ov.id = "tamPhoneGate";
+    ov.style.cssText = "position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;padding:18px";
+    ov.innerHTML =
+      '<div style="width:100%;max-width:360px;background:var(--bg-card,#121c19);color:var(--text,#e8f1ec);border:1px solid rgba(128,128,128,.3);border-radius:18px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)">' +
+      '<div style="font-size:16px;font-weight:700;margin-bottom:6px">فاضل خطوة واحدة</div>' +
+      '<div style="font-size:13px;color:var(--text-sub,#9db3aa);line-height:1.8;margin-bottom:12px">اكتب رقم موبايلك عشان نكمّل حسابك. من غير أي كود تحقق.</div>' +
+      '<input type="tel" id="tamGatePhone" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" style="width:100%;padding:11px 13px;border-radius:12px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font-family:inherit;font-size:15px" />' +
+      '<div id="tamGateMsg" style="min-height:18px;font-size:12.5px;color:#e57373;margin-top:8px"></div>' +
+      '<button type="button" id="tamGateSave" style="width:100%;padding:12px;border-radius:12px;border:0;background:#2fa37a;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer">حفظ ومتابعة</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    var b = document.getElementById("tamGateSave");
+    if (b) b.addEventListener("click", safe(function () { saveGatePhone(); }));
+    var i = document.getElementById("tamGatePhone");
+    if (i) i.addEventListener("keydown", safe(function (e) { if (e.key === "Enter") { e.preventDefault(); saveGatePhone(); } }));
   }
-  if ($("tcIn")) {
-    $("tcIn").addEventListener("click", safe(function () { auth("in"); }));
-    $("tcUp").addEventListener("click", safe(function () { auth("up"); }));
+  function openGate() { buildGate(); var g = document.getElementById("tamPhoneGate"); if (g) g.style.display = "flex"; }
+  function closeGate() { var g = document.getElementById("tamPhoneGate"); if (g) g.style.display = "none"; }
+  function gateMsg(t) { var m = document.getElementById("tamGateMsg"); if (m) m.textContent = t || ""; }
+  function gateBtn(t, off) { var b = document.getElementById("tamGateSave"); if (!b) return; b.textContent = t; b.disabled = !!off; }
+  function e164(digits) {
+    var d = String(digits || "").replace(/[^0-9]/g, "");
+    if (d.indexOf("00") === 0) return "+" + d.slice(2);
+    if (d.indexOf("0") === 0) return "+20" + d.slice(1);
+    if (d.length === 10 && d.charAt(0) === "1") return "+20" + d;
+    return d;
+  }
+  function saveGatePhone() {
+    var el = document.getElementById("tamGatePhone");
+    var digits = ((el && el.value) || "").replace(/[^0-9]/g, "");
+    if (digits.length < 8 || digits.length > 15) { gateMsg("اكتب رقم صح"); return; }
+    gateMsg(""); gateBtn("جاري الحفظ...", true);
+    token().then(function (t) {
+      if (!t) { gateBtn("حفظ ومتابعة"); gateMsg("سجّل دخول الأول"); return; }
+      return api("/auth/v1/user", { method: "PUT", headers: H(t), body: JSON.stringify({ data: { phone: digits } }) })
+        .then(function () {
+          return api("/functions/v1/set-phone", { method: "POST", headers: H(t), body: JSON.stringify({ phone: e164(digits) }) })
+            .catch(function () { return null; });
+        })
+        .then(function () {
+          if (el) el.value = "";
+          gateBtn("حفظ ومتابعة");
+          closeGate();
+          msg("تم حفظ الرقم ✅");
+        });
+    }).catch(function () {
+      gateBtn("حفظ ومتابعة");
+      gateMsg("مش عارف أحفظ الرقم دلوقتي، جرّب تاني");
+    });
+  }
+  function checkPhone() {
+    if (!loadS()) return;
+    token().then(function (t) {
+      if (!t) return;
+      return api("/auth/v1/user", { method: "GET", headers: H(t) }).then(function (u) {
+        var d = (u && u.user_metadata) || {};
+        var has = !!(d.phone && String(d.phone).trim());
+        if (has) {
+          closeGate();
+          api("/functions/v1/set-phone", { method: "POST", headers: H(t), body: JSON.stringify({ phone: e164(d.phone) }) }).catch(function () {});
+          return;
+        }
+        openGate();
+        msg("فاضل بس رقم موبايلك");
+      });
+    }).catch(function () {});
+  }
+  if ($("tcGoogle")) {
     $("tcGoogle").addEventListener("click", safe(function () {
       msg("جاري التحويل لجوجل...");
       location.href = URL_ + "/auth/v1/authorize?provider=google&redirect_to=" +
         encodeURIComponent(location.origin + location.pathname.replace(/index\.html$/, ""));
     }));
-    $("tcPass").addEventListener("keydown", safe(function (e) { if (e.key === "Enter") { e.preventDefault(); auth("in"); } }));
+
     window.__tamSignOut = safe(function (opts) {
       var s = loadS();
       if (s) fetch(URL_ + "/auth/v1/logout", { method: "POST", headers: H(s.access) }).catch(function () {});
@@ -5526,7 +5573,9 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     if (sx && !curUser() && $("usernameInput") && $("saveLoginBtn")) {
       $("usernameInput").value = (sx.email || "").split("@")[0].slice(0, 35); if ($("usernameInput").value) $("saveLoginBtn").click();
     }
+    checkPhone();
   } else if (oauthErr) msg("تعذر الدخول بحساب جوجل، جرّب تاني", true);
+  else if (loadS()) checkPhone();
 
   /* ---- start (waits for the reciters list when the page exposes it) ---- */
   function boot(tries) {
@@ -6648,7 +6697,29 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
       }).then(function (sub) { if (sub) disable(); else enable(); }).catch(function () { enable(); });
     }));
     paint();
+    setTimeout(safe(heal), 1200);
     setTimeout(safe(syncNow), 2500);
+    document.addEventListener("visibilitychange", safe(function () { if (!document.hidden) heal(); }));
+    window.addEventListener("focus", safe(heal));
+  }
+
+  /* self-heal: if the subscription died or the browser rotated it, make a new one and save it again */
+  function heal() {
+    try {
+      if (!supported()) return;
+      if (Notification.permission !== "granted") return;
+      if (!localStorage.getItem(LS_ON)) return;
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (!reg) return;
+        reg.pushManager.getSubscription().then(function (sub) {
+          if (sub) { saveRow(sub).catch(function () {}); return; }
+          return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUB) })
+            .then(function (s) { return saveRow(s); })
+            .then(function () { setBtn("إيقاف الإشعارات"); msg("الإشعارات شغالة ✅"); })
+            .catch(function () {});
+        });
+      }).catch(function () {});
+    } catch (e) {}
   }
 
   /* ?page=N opens the reader at that page (used by the wird notification) */
