@@ -1,6 +1,6 @@
 {
-  "versionCode": 12,
-  "versionName": "3.9",
+  "versionCode": 13,
+  "versionName": "4.0",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk",
-  "notes": "نسخة 3.9: مؤقّت نوم، مصحف داخل التطبيق، حساب Google، تحسينات في الشكل والأداء."
+  "notes": "نسخة 4.0: شكل جديد بالكامل، شيت اختيار السورة، شريط تقدم يشتغل صح، إشعار تحديث ثابت، آية اليوم مع التفسير، رابط الموقع في الإعدادات."
 }
