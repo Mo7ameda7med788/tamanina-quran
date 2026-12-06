@@ -2344,8 +2344,8 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
       </div>
       <button type="button" class="st-retry" id="stRetry" hidden>جرب تاني</button>
 
-      <div class="st-card st-acc open" id="accTotals">
-        <button type="button" class="st-acc-head" aria-expanded="true" aria-controls="accTotalsBody">
+      <div class="st-card st-acc" id="accTotals">
+        <button type="button" class="st-acc-head" aria-expanded="false" aria-controls="accTotalsBody">
           <span class="st-card-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h2.5a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M20 14h-2.5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1H19a1 1 0 0 0 1-1z"/></svg>إجمالي الاستماع</span>
           <svg class="st-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
         </button>
@@ -7290,10 +7290,6 @@ label .ic,.filter-chip .ic{margin-inline-end:12px!important}
     if (elRetry) elRetry.addEventListener("click", function () { load(); });
     var bnav = document.getElementById("bottomNav");
     if (bnav) bnav.addEventListener("click", clearHash);
-    if ((location.hash || "").toLowerCase() === "#stats") {
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(showStatsUI, 80); });
-      else setTimeout(showStatsUI, 80);
-    }
     var accs = page.querySelectorAll(".st-acc");
     for (var ai = 0; ai < accs.length; ai++) {
       (function (acc) {
