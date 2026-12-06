@@ -1917,8 +1917,17 @@ body[data-pg="stats"] .bottom-nav .nav-blur{opacity:0 !important}
 .st-row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid var(--border)}
 .st-row:first-child{border-top:0;padding-top:6px}
 .st-rank{flex:none;width:18px;text-align:center;font-size:12px;font-weight:800;color:var(--text-muted);font-variant-numeric:tabular-nums}
-.st-name{display:inline-flex;align-items:center;gap:12px;flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--text-main);overflow-wrap:anywhere;line-height:1.5}
+.st-name{display:inline-flex;align-items:center;gap:8px;flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--text-main);overflow-wrap:anywhere;line-height:1.5}
 .st-crown{width:15px;height:15px;flex:none;color:var(--gold)}
+.st-name-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-medal{flex:none;width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.30)}
+.st-medal svg{width:11px;height:11px;display:block}
+.st-medal::after{content:"";position:absolute;inset:1.5px;border-radius:50%;border:1px solid rgba(255,255,255,.5)}
+.st-medal.gold{background:linear-gradient(160deg,#fbecc0 0%,#e6c274 55%,#c1963c 100%);color:#4a3410}
+.st-medal.silver{background:linear-gradient(160deg,#f4f7f9 0%,#ccd6dd 55%,#a3b1ba 100%);color:#33414a}
+.st-medal.bronze{background:linear-gradient(160deg,#f2c69d 0%,#d0955d 55%,#a86f38 100%);color:#3f2410}
+html[data-theme="beige"] .st-medal.gold{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(90,70,20,.28)}
+
 .st-plays{flex:none;font-size:12.5px;font-weight:800;color:var(--emerald);font-variant-numeric:tabular-nums}
 .st-empty{padding:14px 2px;margin:0;font-size:12.5px;font-weight:600;color:var(--text-muted);text-align:center;line-height:1.9}
 .st-acc{padding:0}
@@ -7203,12 +7212,13 @@ label .ic,.filter-chip .ic{margin-inline-end:12px!important}
         setEmpty(el, "لسه مفيش استماع مسجل. أول ما حد يسمع من الموقع الأرقام هتظهر هنا.");
         return;
       }
-      var crown = '<svg class="st-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 17.6h16.8"/><path d="M5.2 17.6 3.7 7.9l4.8 3L12 4.8l3.5 6.1 4.8-3-1.5 9.7z"/></svg>';
+      var medalStar = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4l2.53 5.13 5.66.82-4.1 4 1 5.65L12 16.33l-5.09 2.67 1-5.65-4.1-4 5.66-.82z"/></svg>';
+      function medal(i) { if (i > 2) return ""; var c = ["gold", "silver", "bronze"][i]; return '<span class="st-medal ' + c + '" role="img" aria-label="المركز ' + (i + 1) + '" title="المركز ' + (i + 1) + '">' + medalStar + '</span>'; }
       var h = "";
       rows.slice(0, LIMIT).forEach(function (r, i) {
         h += '<li class="st-row">' +
              '<span class="st-rank">' + (i + 1) + '</span>' +
-             '<span class="st-name">' + (i === 0 ? crown : "") + '<span>' + nameOf(r) + '</span></span>' +
+             '<span class="st-name"><span class="st-name-t">' + nameOf(r) + '</span>' + medal(i) + '</span>' +
              '<b class="st-plays">' + num(r.plays) + '</b>' +
              '</li>';
       });
