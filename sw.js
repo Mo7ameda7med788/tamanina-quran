@@ -88,3 +88,7 @@ self.addEventListener('pushsubscriptionchange', function (e) {
     });
   }).catch(function () {}));
 });
+
+/* PWA: pass-through fetch handler (Chrome needs a fetch listener for installability).
+   Does not cache or alter any request. */
+self.addEventListener("fetch", function () {});
