@@ -1922,6 +1922,8 @@ body[data-pg="stats"] .bottom-nav .nav-blur{opacity:0 !important}
 .st-name-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .st-medal{flex:none;width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.30)}
 .st-medal svg{width:11px;height:11px;display:block}
+.st-cup{flex:none;width:20px;height:20px;display:inline-grid;place-items:center}
+.st-cup svg{width:19px;height:19px;display:block}
 .st-medal::after{content:"";position:absolute;inset:1.5px;border-radius:50%;border:1px solid rgba(255,255,255,.5)}
 .st-medal.gold{background:linear-gradient(160deg,#fbecc0 0%,#e6c274 55%,#c1963c 100%);color:#4a3410}
 .st-medal.silver{background:linear-gradient(160deg,#f4f7f9 0%,#ccd6dd 55%,#a3b1ba 100%);color:#33414a}
@@ -6794,9 +6796,10 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
 html[data-theme="beige"] .top-app-header{background:#f4f3ea;border-color:#e3dfc6}
 /* v28: brand logo moved to the hero's top-left corner, small and neat, opposite the tools row */
 .top-app-header{position:relative}
-.top-app-header .brand-emblem{position:absolute;left:14px;top:17px;width:32px;height:32px;border-radius:10px;background:#13201b;border:1px solid rgba(246,223,168,.15);color:#f6dfa8;display:grid;place-items:center;margin:0;padding:0;flex:none;z-index:3}
+.top-app-header .brand-emblem{position:absolute;right:14px;top:17px;width:32px;height:32px;border-radius:10px;background:#13201b;border:1px solid rgba(246,223,168,.15);color:#f6dfa8;display:grid;place-items:center;margin:0;padding:0;flex:none;z-index:3}
 .top-app-header .brand-emblem>svg{width:19px;height:19px;margin:0;display:block}
 .top-app-header .brand-block{padding-top:6px}
+.top-app-header .header-tools{padding-right:46px}
 html[data-theme="beige"] .top-app-header .brand-emblem{background:#13201b;border-color:rgba(246,223,168,.3)}
 </style>
 <script>
@@ -7213,28 +7216,14 @@ label .ic,.filter-chip .ic{margin-inline-end:12px!important}
       return "سورة " + n;
     }
     function setEmpty(el, txt) { el.innerHTML = '<li class="st-empty">' + txt + "</li>"; }
-    var PINNED_RECITERS = ["ياسر الدوسري", "محمد صديق المنشاوي", "خالد الجليل"];
-    function pinReciters(rows) {
-      if (!rows || !rows.length) return rows;
-      var out = [], used = {};
-      PINNED_RECITERS.forEach(function (nm) {
-        var found = null;
-        for (var i = 0; i < rows.length; i++) {
-          if (used[i]) continue;
-          if ((rows[i].reciter || "").trim() === nm) { found = rows[i]; used[i] = 1; break; }
-        }
-        out.push(found || { reciter: nm, plays: 0 });
-      });
-      for (var j = 0; j < rows.length; j++) { if (!used[j]) out.push(rows[j]); }
-      return out;
-    }
     function renderList(el, rows, nameOf) {
       if (!rows || !rows.length) {
         setEmpty(el, "لسه مفيش استماع مسجل. أول ما حد يسمع من الموقع الأرقام هتظهر هنا.");
         return;
       }
       var medalStar = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4l2.53 5.13 5.66.82-4.1 4 1 5.65L12 16.33l-5.09 2.67 1-5.65-4.1-4 5.66-.82z"/></svg>';
-      function medal(i) { if (i > 2) return ""; var c = ["gold", "silver", "bronze"][i]; return '<span class="st-medal ' + c + '" role="img" aria-label="المركز ' + (i + 1) + '" title="المركز ' + (i + 1) + '">' + medalStar + '</span>'; }
+      var cupSvg = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="stCupG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbecc0"/><stop offset=".5" stop-color="#e6c274"/><stop offset="1" stop-color="#c1963c"/></linearGradient></defs><path d="M7 3.2h10v5.1a5 5 0 0 1-10 0V3.2z" fill="url(#stCupG)"/><path d="M7 4.6H5.4a1.7 1.7 0 0 0-1.7 1.7c0 2 1.6 3.6 3.6 3.6M17 4.6h1.6a1.7 1.7 0 0 1 1.7 1.7c0 2-1.6 3.6-3.6 3.6" stroke="url(#stCupG)" stroke-width="1.5" stroke-linecap="round"/><path d="M12 13.3v3.1M8.6 18.4h6.8" stroke="url(#stCupG)" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      function medal(i) { if (i > 2) return ""; if (i === 0) return '<span class="st-cup" role="img" aria-label="المركز الأول" title="المركز الأول">' + cupSvg + '</span>'; var c = ["gold", "silver", "bronze"][i]; return '<span class="st-medal ' + c + '" role="img" aria-label="المركز ' + (i + 1) + '" title="المركز ' + (i + 1) + '">' + medalStar + '</span>'; }
       var h = "";
       rows.slice(0, LIMIT).forEach(function (r, i) {
         h += '<li class="st-row">' +
@@ -7270,7 +7259,7 @@ label .ic,.filter-chip .ic{margin-inline-end:12px!important}
         if (!tot && !secs && !recs && !surs) { fail(); return; }
         elPlays.textContent = (tot && tot[0] && typeof tot[0].total_plays === "number") ? num(tot[0].total_plays) : "0";
         elSecs.textContent = (secs && secs[0] && typeof secs[0].secs === "number") ? fmtTime(secs[0].secs) : "0 دقيقة";
-        renderList(elRecs, pinReciters(recs), function (x) { return esc(x.reciter || ""); });
+        renderList(elRecs, recs, function (x) { return esc(x.reciter || ""); });
         renderList(elSurs, surs, function (x) { return esc(surahName(parseInt(x.surah, 10) || 0)); });
       }).then(function () { busy = false; }, function () { busy = false; fail(); });
     }
