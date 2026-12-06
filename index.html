@@ -2447,7 +2447,7 @@ window.setMuteIcon = function (muted) {
     const BACKGROUND_IMAGE_DATA_URL = "";
 
     const MP3QURAN_API = "https://mp3quran.net/api/v3/reciters?language=ar";
-    const MIN_LISTEN_SECONDS = 4 * 60;
+    const MIN_LISTEN_SECONDS = 30;
     const FIRESTORE_REST_BASE = "";
 
     const HONOR_ROLL_MEMBERS = [
@@ -7262,8 +7262,21 @@ label .ic,.filter-chip .ic{margin-inline-end:12px!important}
         renderList(elSurs, surs, function (x) { return esc(surahName(parseInt(x.surah, 10) || 0)); });
       }).then(function () { busy = false; }, function () { busy = false; fail(); });
     }
+    var autoTimer = null;
+    function startAuto() {
+      stopAuto();
+      autoTimer = setInterval(function () {
+        try {
+          if (document.hidden) return;
+          if (document.body.getAttribute("data-pg") !== "stats") return;
+          load();
+        } catch (e) {}
+      }, 15000);
+    }
+    function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
     function showStatsUI() {
       document.body.setAttribute("data-pg", "stats");
+      startAuto();
       var nb = document.querySelectorAll(".bottom-nav-btn");
       for (var i = 0; i < nb.length; i++) nb[i].classList.remove("active");
       window.scrollTo(0, 0);
@@ -7280,7 +7293,7 @@ label .ic,.filter-chip .ic{margin-inline-end:12px!important}
       try { if (location.hash !== "#stats") history.replaceState(null, "", "#stats"); } catch (e) {}
       showStatsUI();
     }
-    function closePage() { showHomeUI(); clearHash(); }
+    function closePage() { stopAuto(); showHomeUI(); clearHash(); }
     var btn = document.getElementById("statsBtn");
     if (btn) btn.addEventListener("click", function () {
       if (document.body.getAttribute("data-pg") === "stats") closePage(); else openPage();
