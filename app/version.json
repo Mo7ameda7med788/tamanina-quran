@@ -1,8 +1,1 @@
-{
-  "versionCode": 17,
-  "versionName": "4.4",
-  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk",
-  "size": 4871634,
-  "sha256": "577027e3346e19d88dacbb52b2a750ab1f5a011d9ee7d1ce02fa744689b7eb1d",
-  "notes": "نسخة 4.4: مشغّل مصغّر، أزرار الإشعار، إيقاف التلاوة عند دخول صوت آخر، لوحة إحصائيات، وقت الاستماع على الموقع، شريط التقدم من الشمال."
-}
+{"versionCode":18,"versionName":"4.5","apkUrl":"https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk","size":4871634,"sha256":"63f925ce9ed74af5d52f0e9e1909f7484a7ee704165251aa97ae12f22f513e77","notes":"أزرار هيدر دواير، مسافات 12dp بين الأيقونة والنص في كل الشاشات، الأذان نسخة واحدة فقط وزر إيقاف يقطع الصوت، إحصائيات بأكتر القراء وأكتر السور مع كأس للأول، زرار إحصائيات في هيدر الرئيسية، مشاركة برابط الموقع"}
