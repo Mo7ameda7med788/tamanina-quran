@@ -4447,14 +4447,28 @@ function aBanner(nmz){
  if(!banner){banner=document.createElement('div');banner.id='adhBanner';
   banner.innerHTML='<div class="bx"><b id="adhBn"></b><p>حان وقت الصلاة — تقبل الله</p><button type="button" id="adhBx">حسنًا</button></div>';
   document.body.appendChild(banner);
-  banner.addEventListener('click',function(e){if(e.target.id==='adhBx'||e.target===banner){banner.classList.remove('on');if(AC&&AC.state==='running')try{AC.suspend()}catch(x){}}})}
+  banner.addEventListener('click',function(e){if(e.target.id==='adhBx'||e.target===banner){banner.classList.remove('on');aStopAdhan();if(AC&&AC.state==='running')try{AC.suspend()}catch(x){}}})}
  document.getElementById('adhBn').textContent='حان وقت صلاة '+nmz;
  banner.classList.add('on');
 }
+/* الأذان بصوت: المتصفح ما بيديش إشعار الويب صوت مخصص، فالصوت بيتشغّل من الصفحة نفسها.
+   لو ملف adhan.mp3 موجود في جذر الموقع بيتشغّل، ولو مش موجود بيرجع للنغمة القصيرة. */
+var ADH_FILE='adhan.mp3',adhEl=null;
+function aAdhan(){
+ try{
+  if(!adhEl){adhEl=new Audio(ADH_FILE);adhEl.preload='auto';adhEl.volume=0.95}
+  try{adhEl.currentTime=0}catch(e){}
+  var p=adhEl.play();
+  if(p&&p['catch'])p['catch'](function(){aChime()});
+  return true;
+ }catch(e){return false}
+}
+function aStopAdhan(){try{if(adhEl){adhEl.pause();adhEl.currentTime=0}}catch(e){}}
 function aFire(nmz){
  try{if(window.Notification&&Notification.permission==='granted'){new Notification('حان وقت صلاة '+nmz,{body:'طمأنينة — مواقيت الصلاة',tag:'tam-adhan'})}}catch(e){}
  try{if(navigator.vibrate)navigator.vibrate([400,180,400])}catch(e){}
- aChime();aBanner(nmz);
+ if(!aAdhan())aChime();
+ aBanner(nmz);
 }
 function aNextLine(){
  var el=$('adhNext');if(!el)return;
@@ -4466,7 +4480,7 @@ function aInit(){
  var w=document.createElement('div');w.className='pt-adh';
  w.innerHTML='<label class="sw"><input type="checkbox" id="adhOn" aria-label="تنبيه الأذان"><i></i></label>'+
  '<div class="tx"><b>تنبيه الأذان</b><small id="adhNext"></small>'+
- '<small>يعمل والصفحة مفتوحة: صوت قصير وإشعار. المتصفح لا يسمح بتنبيه من موقع ثابت بعد إغلاق الصفحة.</small></div>'+
+ '</div>'+
  '<button type="button" class="tst" id="adhTest">تجربة</button>';
  note.parentNode.insertBefore(w,note);
  var cb=$('adhOn');cb.checked=aOn;
@@ -5784,7 +5798,7 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
       '<div class="tm-row"><button type="button" class="tm-btn" id="tmKhGo">كمّل من حيث وقفت</button></div>' +
       '<div class="tm-rem"><label class="sw"><input type="checkbox" id="tmRemOn" aria-label="تذكير الورد اليومي"><i></i></label>' +
       '<b>تذكير الورد اليومي</b><input type="time" id="tmRemT" value="21:00" aria-label="وقت التذكير">' +
-      '<span class="tm-note">يشتغل والصفحة مفتوحة: إشعار ورسالة داخل الموقع. المتصفح لا يسمح بتنبيه من موقع ثابت بعد إغلاق الصفحة.</span></div>';
+      '</div>';
     anchor.parentNode.insertBefore(c, anchor);
     $("tmKhGo").addEventListener("click", safe(function () { var s = W(); if (s && window.__musafGo) window.__musafGo(s.p); }));
     $("tmRemOn").addEventListener("change", safe(function () { setRem({ on: this.checked }); if (this.checked) { gc("تذكير الورد: تفعيل"); try { if (window.Notification && Notification.permission === "default") Notification.requestPermission(); } catch (e) {} toast("تم تفعيل التذكير الساعة " + remT()); } }));
