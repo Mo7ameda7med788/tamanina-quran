@@ -6792,6 +6792,12 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
 .top-app-header .brand-tag{font-size:10.5px;margin-top:6px;text-align:center;white-space:normal;overflow:visible;text-overflow:clip;opacity:.72}
 .top-app-header .header-sub-actions{order:2;width:100%;margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.07)}
 html[data-theme="beige"] .top-app-header{background:#f4f3ea;border-color:#e3dfc6}
+/* v28: brand logo moved to the hero's top-left corner, small and neat, opposite the tools row */
+.top-app-header{position:relative}
+.top-app-header .brand-emblem{position:absolute;left:14px;top:17px;width:32px;height:32px;border-radius:10px;background:#13201b;border:1px solid rgba(246,223,168,.15);color:#f6dfa8;display:grid;place-items:center;margin:0;padding:0;flex:none;z-index:3}
+.top-app-header .brand-emblem>svg{width:19px;height:19px;margin:0;display:block}
+.top-app-header .brand-block{padding-top:6px}
+html[data-theme="beige"] .top-app-header .brand-emblem{background:#13201b;border-color:rgba(246,223,168,.3)}
 </style>
 <script>
 /* ===== brand block first on the home page ===== */
@@ -7207,6 +7213,21 @@ label .ic,.filter-chip .ic{margin-inline-end:12px!important}
       return "سورة " + n;
     }
     function setEmpty(el, txt) { el.innerHTML = '<li class="st-empty">' + txt + "</li>"; }
+    var PINNED_RECITERS = ["ياسر الدوسري", "محمد صديق المنشاوي", "خالد الجليل"];
+    function pinReciters(rows) {
+      if (!rows || !rows.length) return rows;
+      var out = [], used = {};
+      PINNED_RECITERS.forEach(function (nm) {
+        var found = null;
+        for (var i = 0; i < rows.length; i++) {
+          if (used[i]) continue;
+          if ((rows[i].reciter || "").trim() === nm) { found = rows[i]; used[i] = 1; break; }
+        }
+        out.push(found || { reciter: nm, plays: 0 });
+      });
+      for (var j = 0; j < rows.length; j++) { if (!used[j]) out.push(rows[j]); }
+      return out;
+    }
     function renderList(el, rows, nameOf) {
       if (!rows || !rows.length) {
         setEmpty(el, "لسه مفيش استماع مسجل. أول ما حد يسمع من الموقع الأرقام هتظهر هنا.");
@@ -7249,7 +7270,7 @@ label .ic,.filter-chip .ic{margin-inline-end:12px!important}
         if (!tot && !secs && !recs && !surs) { fail(); return; }
         elPlays.textContent = (tot && tot[0] && typeof tot[0].total_plays === "number") ? num(tot[0].total_plays) : "0";
         elSecs.textContent = (secs && secs[0] && typeof secs[0].secs === "number") ? fmtTime(secs[0].secs) : "0 دقيقة";
-        renderList(elRecs, recs, function (x) { return esc(x.reciter || ""); });
+        renderList(elRecs, pinReciters(recs), function (x) { return esc(x.reciter || ""); });
         renderList(elSurs, surs, function (x) { return esc(surahName(parseInt(x.surah, 10) || 0)); });
       }).then(function () { busy = false; }, function () { busy = false; fail(); });
     }
