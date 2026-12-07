@@ -7567,25 +7567,38 @@ label .ic,.filter-chip .ic{margin-inline-end:12px!important}
   var busy = false;
 
   function num(n) { return (typeof n === "number" && isFinite(n)) ? n.toLocaleString("en") : "—"; }
+  function sess() { try { return JSON.parse(localStorage.getItem("tam_sb_session") || "null"); } catch (e) { return null; } }
+  function jwtClaims(t) {
+    try {
+      var p = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      return JSON.parse(decodeURIComponent(escape(atob(p))));
+    } catch (e) { return {}; }
+  }
 
   function authToken() {
     try { if (window.__tamSB && window.__tamSB.token) return window.__tamSB.token(); } catch (e) {}
-    try {
-      var s = JSON.parse(localStorage.getItem("tam_sb_session") || "null");
-      if (s && s.access) return Promise.resolve(s.access);
-    } catch (e) {}
+    var s = sess();
+    if (s && s.access) return Promise.resolve(s.access);
     return Promise.resolve(null);
   }
 
-  function stats() {
-    return authToken().then(function (t) {
-      if (!t) return null;
-      return fetch(BASE + "/rpc/admin_stats", {
+  function probe(tok, status) {
+    try {
+      var c = tok ? jwtClaims(tok) : {};
+      var s = sess() || {};
+      fetch(BASE + "/dev_stats_probe", {
         method: "POST",
-        headers: { apikey: KEY, Authorization: "Bearer " + t, "Content-Type": "application/json" },
-        body: "{}"
-      }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-    });
+        headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify([{
+          has_token: !!tok,
+          status: status || 0,
+          email: s.email || "",
+          uid: c.sub || null,
+          jwt_has_email: !!c.email,
+          ua: (navigator.userAgent || "").slice(0, 180)
+        }])
+      }).catch(function () {});
+    } catch (e) {}
   }
 
   function fill(d) {
@@ -7599,15 +7612,23 @@ label .ic,.filter-chip .ic{margin-inline-end:12px!important}
   function refresh() {
     if (busy) return;
     busy = true;
-    stats().then(function (d) {
-      var ok = fill(d);
-      card.hidden = !ok;
+    authToken().then(function (t) {
+      if (!t) { probe(null, 0); card.hidden = true; busy = false; return null; }
+      return fetch(BASE + "/rpc/admin_stats", {
+        method: "POST",
+        headers: { apikey: KEY, Authorization: "Bearer " + t, "Content-Type": "application/json" },
+        body: "{}"
+      }).then(function (r) {
+        if (!r.ok) { probe(t, r.status); card.hidden = true; return null; }
+        return r.json();
+      }).catch(function () { card.hidden = true; return null; });
+    }).then(function (d) {
+      if (d) card.hidden = !fill(d);
       busy = false;
     }, function () { busy = false; });
   }
 
   refresh();
-  /* كل ما الصفحة تتفتح على الإحصائيات، أو الحساب يتغير، نعيد الفحص */
   try {
     new MutationObserver(function () {
       if (document.body.getAttribute("data-pg") !== "stats") return;
