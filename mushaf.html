@@ -49,13 +49,9 @@ html[data-theme="beige"] .w.end{color:#8a6a1c}
 html[data-theme="beige"] .w.sel{background:rgba(176,141,58,.22)}
 
 .pf{display:flex;justify-content:center;align-items:center;padding:6px 2px 0}
-.pf-cart{position:relative;display:flex;align-items:center;justify-content:center;padding:2px 20px;
-   font-family:"Amiri Quran","Amiri",serif;font-size:14px;font-weight:700;color:#c9a24a;
-   border:1px solid rgba(201,162,74,.7);border-radius:10px}
-.pf-cart::before,.pf-cart::after{content:"";position:absolute;top:50%;width:5px;height:5px;border:1px solid rgba(201,162,74,.7);transform:translateY(-50%) rotate(45deg)}
-.pf-cart::before{right:-4px}.pf-cart::after{left:-4px}
-html[data-theme="beige"] .pf-cart{color:#8a6a1c;border-color:rgba(176,141,58,.7)}
-html[data-theme="beige"] .pf-cart::before,html[data-theme="beige"] .pf-cart::after{border-color:rgba(176,141,58,.7)}
+.pf-cart{position:relative;display:flex;align-items:center;justify-content:center;padding:3px 0;
+   font-family:"Amiri Quran","Amiri",serif;font-size:14px;font-weight:400;color:#8f8a78;border:none;border-radius:0;background:none}
+html[data-theme="beige"] .pf-cart{color:#9b8f70}
 
 /* شريط التنقل */
 .bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));
