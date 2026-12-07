@@ -1861,6 +1861,7 @@ html[data-theme="beige"] .push-prompt{background:linear-gradient(180deg,rgba(16,
 /* ===== بانر إطلاق تطبيق أندرويد ===== */
 .app-banner{display:flex;align-items:center;gap:11px;margin:0 0 12px;padding:12px 13px;border-radius:16px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(135deg,rgba(124,192,162,.20),rgba(124,192,162,.06));border:1px solid rgba(124,192,162,.40)}
 .app-banner[hidden]{display:none}
+.app-banner .ab-cta{display:inline-block;margin:7px 0 4px;padding:9px 14px;border-radius:12px;background:var(--emerald);color:#04231a;font-size:12.5px;font-weight:800;text-decoration:none}
 .app-banner .ab-ico{flex:0 0 auto;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(124,192,162,.18);color:var(--emerald)}
 .app-banner .ab-txt{flex:1 1 auto;min-width:0;line-height:1.5}
 .app-banner .ab-kicker{display:inline-block;font-size:10px;font-weight:800;color:#04231a;background:var(--emerald);border-radius:7px;padding:2px 7px;margin-bottom:5px}
@@ -2003,7 +2004,19 @@ html[data-theme="beige"] #musaf{background:#f3ece0}
       <button type="button" class="pp-btn" id="pushPromptBtn">تفعيل</button>
       <button type="button" class="pp-x" id="pushPromptX" aria-label="إخفاء">×</button>
     </div>
-<div class="app-banner" id="appBanner" data-p="home" hidden role="link" tabindex="0" aria-label="تحميل تطبيق طمأنينة للأندرويد">
+<div class="app-banner" id="apkFixBanner" data-p="home" role="note">
+      <span class="ab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 18.5h15"/></svg></span>
+      <div class="ab-txt">
+        <span class="ab-kicker">تحديث مهم</span>
+        <b>لو التطبيق عندك بيقفل أول ما تفتحه</b>
+        <a class="ab-cta" href="https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk">نزّل النسخة الجديدة من هنا</a>
+        <span class="ab-sub">وخلي الموبايل يسمح بالتثبيت</span>
+        <span class="ab-sub">النسخة اللي نزلت النهاردة الصبح كان فيها مشكلة واتصلحت</span>
+        <span class="ab-sub">آسف على الإزعاج</span>
+      </div>
+      <button type="button" class="ab-x" id="apkFixBannerX" aria-label="إخفاء">×</button>
+    </div>
+    <div class="app-banner" id="appBanner" data-p="home" hidden role="link" tabindex="0" aria-label="تحميل تطبيق طمأنينة للأندرويد">
       <span class="ab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="7.5" width="13" height="11" rx="2.6"/><path d="M8.5 4.2 7 2.6"/><path d="M15.5 4.2 17 2.6"/><circle cx="9.4" cy="11.6" r=".9" fill="currentColor" stroke="none"/><circle cx="14.6" cy="11.6" r=".9" fill="currentColor" stroke="none"/><path d="M9.8 15.2h4.4"/></svg></span>
       <div class="ab-txt">
         <span class="ab-kicker">متاح الآن</span>
@@ -7683,6 +7696,23 @@ window.__musafGo=function(p){var mu=document.getElementById("musaf");if(!mu)retu
         .then(function (nsub) { save(nsub, old); return null; });
     });
   }).catch(function () {});
+})();
+</script>
+<script>
+(function () {
+  try {
+    var KEY = "tam_apkfix_v1";
+    var el = document.getElementById("apkFixBanner");
+    if (!el) return;
+    if (localStorage.getItem(KEY) === "1") { el.hidden = true; return; }
+    var x = document.getElementById("apkFixBannerX");
+    if (x) x.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      el.hidden = true;
+      try { localStorage.setItem(KEY, "1"); } catch (err) {}
+    });
+  } catch (e) {}
 })();
 </script>
 </body>
