@@ -5704,19 +5704,15 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     return d;
   }
   function gateMarkDone() { try { localStorage.setItem(GATE_DONE_LS + ":" + gateKey(), "1"); } catch (e) {} }
-  function verifyPhone(t, tries) {
+  function verifyPhone(t) {
     return api("/auth/v1/user", { method: "GET", headers: H(t) }).then(function (u) {
-      var ph = (u && u.phone) ? String(u.phone).trim() : "";
-      if (ph) return ph;
-      if (tries > 0) {
-        var d = (u && u.user_metadata && u.user_metadata.phone) ? String(u.user_metadata.phone) : "";
-        if (!d) return "";
-        return api("/functions/v1/set-phone", { method: "POST", headers: H(t), body: JSON.stringify({ phone: e164(d) }) })
-          .catch(function () { return null; })
-          .then(function () { return verifyPhone(t, tries - 1); });
-      }
-      return "";
+      return (u && u.phone) ? String(u.phone).trim() : "";
     });
+  }
+  function localDigits(d) {
+    var x = String(d || "").replace(/[^0-9]/g, "");
+    if (x.indexOf("20") === 0 && x.length === 12) x = "0" + x.slice(2);
+    return x;
   }
   function saveGatePhone() {
     var el = document.getElementById("tamGatePhone");
@@ -5725,27 +5721,33 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     gateMsg(""); gateBtn("جاري الحفظ...", true);
     token().then(function (t) {
       if (!t) { gateBtn("حفظ ومتابعة"); gateMsg("سجّل دخول الأول"); return; }
-      return api("/auth/v1/user", { method: "PUT", headers: H(t), body: JSON.stringify({ data: { phone: digits } }) })
-        .catch(function () { return null; })
-        .then(function () {
-          return api("/functions/v1/set-phone", { method: "POST", headers: H(t), body: JSON.stringify({ phone: e164(digits) }) })
-            .then(function (r) { return { ok: true, r: r }; }, function (e) { return { ok: false, e: e }; });
-        })
-        .then(function (res) {
-          return verifyPhone(t, 1).then(function (saved) {
-            gateBtn("حفظ ومتابعة");
-            if (!saved) {
-              var err = (res && res.e && res.e.body && (res.e.body.error || res.e.body.message)) || "";
-              if (/duplicat|already|unique|exist/i.test(String(err))) gateMsg("الرقم ده متسجل على حساب تاني، جرّب رقم مختلف");
-              else gateMsg("مش عارف أحفظ الرقم دلوقتي، جرّب تاني");
-              return;
-            }
-            if (el) el.value = "";
-            gateMarkDone();
-            closeGate();
-            msg("تم حفظ الرقم ✅");
+      var lastErr = "";
+      function push() {
+        return api("/auth/v1/user", { method: "PUT", headers: H(t), body: JSON.stringify({ data: { phone: digits } }) })
+          .catch(function () { return null; })
+          .then(function () {
+            return api("/functions/v1/set-phone", { method: "POST", headers: H(t), body: JSON.stringify({ phone: e164(digits) }) })
+              .then(function (r) { return r; }, function (e) {
+                lastErr = (e && e.body && (e.body.error || e.body.message)) || "";
+                return null;
+              });
           });
-        });
+      }
+      return push().then(function () { return verifyPhone(t); }).then(function (saved) {
+        if (saved) return saved;
+        return push().then(function () { return verifyPhone(t); });
+      }).then(function (saved) {
+        gateBtn("حفظ ومتابعة");
+        if (!saved) {
+          if (/duplicat|already|unique|exist/i.test(String(lastErr))) gateMsg("الرقم ده متسجل على حساب تاني، جرّب رقم مختلف");
+          else gateMsg("مش عارف أحفظ الرقم دلوقتي، جرّب تاني");
+          return;
+        }
+        if (el) el.value = "";
+        gateMarkDone();
+        closeGate();
+        msg("تم حفظ الرقم ✅");
+      });
     }).catch(function () {
       gateBtn("حفظ ومتابعة");
       gateMsg("مش عارف أحفظ الرقم دلوقتي، جرّب تاني");
@@ -5756,9 +5758,15 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     if (!loadS()) return;
     token().then(function (t) {
       if (!t) return;
-      return verifyPhone(t, 1).then(function (ph) {
+      return api("/auth/v1/user", { method: "GET", headers: H(t) }).then(function (u) {
+        var ph = (u && u.phone) ? String(u.phone).trim() : "";
         if (ph) { gateMarkDone(); closeGate(); return; }
-        if (openGate()) gateMsg("فاضل بس رقم موبايلك");
+        if (!openGate()) return;
+        var d = (u && u.user_metadata && u.user_metadata.phone) ? String(u.user_metadata.phone) : "";
+        var x = localDigits(d);
+        var el = document.getElementById("tamGatePhone");
+        if (el && x && !el.value) el.value = x;
+        gateMsg("فاضل بس رقم موبايلك");
       });
     }).catch(function () {});
   }
