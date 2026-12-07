@@ -7,6 +7,8 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="shortcut icon" type="image/png" href="icon-192.png" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="طمأنينة" />
@@ -3450,6 +3452,33 @@ window.setMuteIcon = function (muted) {
       }
     }
 
+    function dedupeReciters(list) {
+      const seen = new Map();
+      const out = [];
+      list.forEach(item => {
+        const key = `${normalizeArabicForSort(item.name)}__${normalizeArabicForSort(item.riwaya)}`;
+        const kept = seen.get(key);
+        if (!kept) {
+          seen.set(key, item);
+          out.push(item);
+          return;
+        }
+        const extraServers = [item.server, ...(item.fallbackServers || [])]
+          .filter(u => u && u !== kept.server);
+        kept.fallbackServers = Array.from(new Set([
+          ...(kept.fallbackServers || []),
+          ...extraServers
+        ].filter(u => u && u !== kept.server)));
+        const a = kept.surahs || [];
+        const b = item.surahs || [];
+        if (a.length === 0 || b.length === 0) kept.surahs = [];
+        else kept.surahs = Array.from(new Set([...a, ...b])).sort((x, y) => x - y);
+      });
+      list.length = 0;
+      out.forEach(r => list.push(r));
+      return list;
+    }
+
     async function fetchAllReciters() {
       try {
         const res = await fetch(MP3QURAN_API);
@@ -3502,6 +3531,7 @@ window.setMuteIcon = function (muted) {
             }
           });
 
+          dedupeReciters(list);
           allReciters = sortRecitersAlphabetically(list);
           statusText.textContent = `✅ تم تحميل ${allReciters.length} مصحف وقارئ مرتبين أبجدياً.`;
           applyFiltersAndSearch(true);
@@ -4807,20 +4837,32 @@ function surahName(n){
  if(!SU){SU=[];var o=mu.querySelectorAll('.mu-bar select option');for(var i=0;i<o.length;i++)SU.push(o[i].textContent.replace(/^\d+\.\s*/,'').trim())}
  return SU[n-1]||('سورة '+n);
 }
-var panel=null,inp=null,list=null,tid=null;
+var TAFSIR_BASES=['https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/ar-tafsir-muyassar/','https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/ar-tafsir-muyassar/'];
+window.__tafsirFetch=function(s,a){
+ var i=0;
+ function next(){
+  if(i>=TAFSIR_BASES.length)return Promise.reject(new Error('tafsir-unavailable'));
+  var u=TAFSIR_BASES[i++]+s+'/'+a+'.json';
+  return fetch(u).then(function(r){if(!r.ok)throw new Error('http');return r.json()}).catch(next);
+ }
+ return next();
+};
+var panel=null,inp=null,list=null,tid=null,sbtn=null,pMode=false,pPage=0,pCache={};
 function build(){
  if(panel)return;
  panel=document.createElement('div');panel.className='qs';panel.id='qsPanel';panel.hidden=true;
- panel.innerHTML='<div class="qs-top"><input type="search" id="qsInput" placeholder="ابحث عن كلمة في القرآن..." autocomplete="off"><button type="button" class="qs-x" id="qsClose" aria-label="إغلاق البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="qs-list" id="qsList"></div>';
+ panel.innerHTML='<div class="qs-top"><button type="button" class="qs-x" id="qsSearchBtn" aria-label="بحث في القرآن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button><input type="search" id="qsInput" placeholder="ابحث عن كلمة في القرآن..." autocomplete="off"><button type="button" class="qs-x" id="qsClose" aria-label="إغلاق البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="qs-list" id="qsList"></div>';
  stage.parentNode.insertBefore(panel,stage.nextSibling);
  inp=document.getElementById('qsInput');list=document.getElementById('qsList');
- document.getElementById('qsClose').addEventListener('click',function(){panel.hidden=true;stage.style.visibility=''});
+ sbtn=document.getElementById('qsSearchBtn');
+ document.getElementById('qsClose').addEventListener('click',function(){panel.hidden=true;stage.style.visibility='';pMode=false});
  inp.addEventListener('input',function(){if(tid)clearTimeout(tid);tid=setTimeout(run,220)});
+ sbtn.addEventListener('click',function(){openQs();});
  list.addEventListener('click',function(e){
   var t=e.target;
   var r=t.closest?t.closest('.qs-r'):null;
   if(r){showAyah(+r.getAttribute('data-s'),+r.getAttribute('data-a'));return}
-  if(t.id==='qsBack'){inp.value=lastQ;run();return}
+  if(t.id==='qsBack'){if(pMode&&pPage){renderPage(pPage);return}inp.value=lastQ;run();return}
   if(t.id==='qsOpen'){jump(+t.getAttribute('data-s'));return}
  });
 }
@@ -4836,7 +4878,7 @@ function showAyah(s,a){
  var ay=null;
  for(var i=0;i<AY.length;i++){if(AY[i][0]===s&&AY[i][1]===a){ay=AY[i];break}}
  if(!ay)return;
- list.innerHTML='<div class="qs-d"><button type="button" class="qs-back" id="qsBack">رجوع للنتائج ←</button>'+
+ list.innerHTML='<div class="qs-d"><button type="button" class="qs-back" id="qsBack">'+(pMode?'رجوع لآيات الصفحة ←':'رجوع للنتائج ←')+'</button>'+
   '<div class="qs-dref">سورة '+surahName(s)+' · آية '+a+'</div>'+
   '<div class="qs-day">'+ay[2]+'</div>'+
   '<div class="qs-dact"><button type="button" id="qsOpen" data-s="'+s+'">افتح في المصحف</button></div>'+
@@ -4845,9 +4887,7 @@ function showAyah(s,a){
  var box=document.getElementById('qsTaf');
  var key=s+':'+a;
  if(TCACHE[key]){box.textContent=TCACHE[key];return}
- fetch('https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/ar-tafsir-muyassar/'+s+'/'+a+'.json')
-  .then(function(r){if(!r.ok)throw 0;return r.json()})
-  .then(function(j){
+ window.__tafsirFetch(s,a).then(function(j){
    var t=(j&&(j.text||j.tafsir))||'';
    t=String(t).replace(/\n{2,}/g,'\n').trim();
    if(!t)throw 0;
@@ -4873,14 +4913,59 @@ function run(){
 }
 function openQs(){
  build();
+ pMode=false;
  panel.hidden=false;stage.style.visibility='hidden';
+ if(sbtn)sbtn.style.display='none';
+ if(inp)inp.style.display='';
  list.innerHTML='<div class="qs-hint">اكتب كلمة للبحث في القرآن. تُطابق الحركات والتشكيل تلقائيًا.</div>';
  inp.value='';setTimeout(function(){inp.focus()},60);
 }
+function curPageNo(){
+ var el=mu.querySelector('.mu-pg');
+ var m=el?/(\d+)/.exec(el.textContent||''):null;
+ return m?Math.max(1,Math.min(604,+m[1])):1;
+}
+function pageAyahs(p){
+ if(pCache[p])return Promise.resolve(pCache[p]);
+ return fetch('https://api.alquran.cloud/v1/page/'+p+'/quran-uthmani')
+  .then(function(r){if(!r.ok)throw 0;return r.json()})
+  .then(function(j){
+   var ay=(j&&j.data&&j.data.ayahs)||[];
+   if(!ay.length)throw 0;
+   var out=ay.map(function(a){return {s:a.surah.number,a:a.numberInSurah,t:a.text}});
+   pCache[p]=out;return out;
+  });
+}
+function renderPage(p){
+ pMode=true;pPage=p;
+ list.innerHTML='<div class="qs-hint">جارٍ تحميل آيات الصفحة...</div>';
+ pageAyahs(p).then(function(rows){
+  if(!pMode||pPage!==p)return;
+  var su=[];
+  rows.forEach(function(r){if(su.indexOf(r.s)<0)su.push(r.s)});
+  var cnt=rows.length===1?'آية واحدة':(rows.length===2?'آيتان':(rows.length<=10?rows.length+' آيات':rows.length+' آية'));
+  var h='<div class="qs-cnt">صفحة '+p+' · '+su.map(function(n){return surahName(n)}).join(' · ')+' · '+cnt+'</div>';
+  rows.forEach(function(r){
+   h+='<button type="button" class="qs-r" data-s="'+r.s+'" data-a="'+r.a+'"><span class="qs-ref"><span>سورة '+surahName(r.s)+' · آية '+r.a+'</span><span class="qs-more">التفسير<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></span><span class="qs-ay">'+r.t+'</span></button>';
+  });
+  list.innerHTML=h;
+ }).catch(function(){
+  if(!pMode||pPage!==p)return;
+  list.innerHTML='<div class="qs-hint">تعذر تحميل آيات الصفحة. تأكد من الاتصال ثم أعد المحاولة.</div>';
+ });
+}
+function openPageTafsir(){
+ build();
+ pMode=true;
+ panel.hidden=false;stage.style.visibility='hidden';
+ if(sbtn)sbtn.style.display='';
+ if(inp)inp.style.display='none';
+ renderPage(curPageNo());
+}
 if(bar&&!document.getElementById('qsBtn')){
- var b=document.createElement('button');b.type='button';b.id='qsBtn';b.className='mu-share';b.setAttribute('aria-label','بحث في القرآن');
- b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span class="qs-lbl">تفسير</span>';
- b.addEventListener('click',openQs);
+ var b=document.createElement('button');b.type='button';b.id='qsBtn';b.className='mu-share';b.setAttribute('aria-label','تفسير آيات الصفحة');
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7.5h8M8 11h6"/></svg><span class="qs-lbl">تفسير</span>';
+ b.addEventListener('click',openPageTafsir);
  bar.insertBefore(b,bar.firstChild);
 }
 window.__qs=function(q){openQs();inp.value=q;run();return list.children.length};
@@ -6304,9 +6389,7 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
   function tafsir(s, a, cb) {
     var k = s + ":" + a;
     if (TAFC[k]) return cb(TAFC[k]);
-    fetch("https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/ar-tafsir-muyassar/" + s + "/" + a + ".json")
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (j) { var t = String((j && (j.text || j.tafsir)) || "").replace(/\n{2,}/g, "\n").trim(); if (!t) throw 0; TAFC[k] = t; cb(t); })
+    window.__tafsirFetch(s,a).then(function (j) { var t = String((j && (j.text || j.tafsir)) || "").replace(/\n{2,}/g, "\n").trim(); if (!t) throw 0; TAFC[k] = t; cb(t); })
       .catch(function () { cb(""); });
   }
 
