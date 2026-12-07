@@ -7179,12 +7179,22 @@ html[data-theme="beige"] .top-app-header .brand-emblem{background:#13201b;border
     try { if (localStorage.getItem(AB_LS) === "1") return; } catch (e) {}
     ab.hidden = false;
     var APK = "https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk";
+    function clkSid() {
+      try {
+        var k = "tam_clk_sid", v = sessionStorage.getItem(k);
+        if (!v) {
+          v = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+          sessionStorage.setItem(k, v);
+        }
+        return v;
+      } catch (e) { return ""; }
+    }
     function logClick() {
       try {
         fetch("https://uyynnamfpppxqyluenoa.supabase.co/rest/v1/app_install_clicks", {
           method: "POST",
           headers: { apikey: "sb_publishable_VMQYYnZ4n4OOUHvDSWA40g_NXHlhHCV", "Content-Type": "application/json", Prefer: "return=minimal" },
-          body: JSON.stringify([{ source: "app_banner" }]),
+          body: JSON.stringify([{ source: "app_banner", sid: clkSid() }]),
           keepalive: true
         }).catch(function () {});
       } catch (e) {}
@@ -7544,7 +7554,7 @@ label .ic,.filter-chip .ic{margin-inline-end:12px!important}
 
 
 <script>
-/* ===== أرقام المطوّر: تظهر لمحمد بس (site_admins في Supabase) ===== */
+/* ===== أرقام المطوّر: تظهر لمحمد بس (admin_stats في Supabase) ===== */
 (function () {
   "use strict";
   var KEY = "sb_publishable_VMQYYnZ4n4OOUHvDSWA40g_NXHlhHCV";
@@ -7554,63 +7564,60 @@ label .ic,.filter-chip .ic{margin-inline-end:12px!important}
   var elDev = document.getElementById("stDevices");
   var elClk = document.getElementById("stClicks");
   var elSub = document.getElementById("stPushSubs");
-  var isAdmin = false, checked = false, busy = false;
+  var busy = false;
 
-  function sess() { try { return JSON.parse(localStorage.getItem("tam_sb_session") || "null"); } catch (e) { return null; } }
-  function get(path, extra) {
-    var h = { apikey: KEY };
-    if (extra) for (var k in extra) h[k] = extra[k];
-    return fetch(BASE + path, { headers: h }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-  }
   function num(n) { return (typeof n === "number" && isFinite(n)) ? n.toLocaleString("en") : "—"; }
 
-  function whoAmI() {
-    var s = sess();
-    if (!s || !s.email) return Promise.resolve(false);
-    return get("/site_admins?select=email&email=eq." + encodeURIComponent(s.email)).then(function (rows) {
-      return !!(rows && rows.length);
+  function authToken() {
+    try { if (window.__tamSB && window.__tamSB.token) return window.__tamSB.token(); } catch (e) {}
+    try {
+      var s = JSON.parse(localStorage.getItem("tam_sb_session") || "null");
+      if (s && s.access) return Promise.resolve(s.access);
+    } catch (e) {}
+    return Promise.resolve(null);
+  }
+
+  function stats() {
+    return authToken().then(function (t) {
+      if (!t) return null;
+      return fetch(BASE + "/rpc/admin_stats", {
+        method: "POST",
+        headers: { apikey: KEY, Authorization: "Bearer " + t, "Content-Type": "application/json" },
+        body: "{}"
+      }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     });
   }
 
-  function numbers() {
-    if (!isAdmin || busy) return;
+  function fill(d) {
+    if (!d || typeof d.devices !== "number") return false;
+    elDev.textContent = num(d.devices);
+    elClk.textContent = num(d.clicks);
+    elSub.textContent = num(d.subs);
+    return true;
+  }
+
+  function refresh() {
+    if (busy) return;
     busy = true;
-    var cnt = { Prefer: "count=exact", Range: "0-0" };
-    Promise.all([
-      get("/app_install_stats?select=devices"),
-      get("/app_install_clicks_total?select=clicks"),
-      get("/push_subs_total?select=subs").then(function (r) {
-        return (r && r[0] && typeof r[0].subs === "number") ? r[0].subs : null;
-      })
-    ]).then(function (r) {
-      var dev = r[0], clk = r[1], sub = r[2];
-      elDev.textContent = (dev && dev[0] && typeof dev[0].devices === "number") ? num(dev[0].devices) : "0";
-      elClk.textContent = (clk && clk[0] && typeof clk[0].clicks === "number") ? num(clk[0].clicks) : "0";
-      elSub.textContent = (typeof sub === "number") ? num(sub) : "—";
+    stats().then(function (d) {
+      var ok = fill(d);
+      card.hidden = !ok;
       busy = false;
     }, function () { busy = false; });
   }
 
-  function refresh() {
-    var p = checked ? Promise.resolve(isAdmin) : whoAmI().then(function (v) { isAdmin = v; checked = true; return v; });
-    p.then(function (ok) {
-      card.hidden = !ok;
-      if (ok) numbers();
-    });
-  }
-
   refresh();
-  /* كل ما الصفحة تتفتح على الإحصائيات، حدّث الأرقام (وكمان لو دخل/خرج من الحساب) */
+  /* كل ما الصفحة تتفتح على الإحصائيات، أو الحساب يتغير، نعيد الفحص */
   try {
     new MutationObserver(function () {
       if (document.body.getAttribute("data-pg") !== "stats") return;
-      if (card.hidden) { checked = false; refresh(); } else { numbers(); }
+      refresh();
     }).observe(document.body, { attributes: true, attributeFilter: ["data-pg"] });
   } catch (e) {}
   setInterval(function () {
-    if (document.body.getAttribute("data-pg") === "stats" && !document.hidden && !card.hidden) numbers();
+    if (document.body.getAttribute("data-pg") === "stats" && !document.hidden && !card.hidden) refresh();
   }, 15000);
-  window.addEventListener("storage", function (e) { if (e.key === "tam_sb_session") { checked = false; refresh(); } });
+  window.addEventListener("storage", function (e) { if (e.key === "tam_sb_session") refresh(); });
 })();
 </script>
 <script>
