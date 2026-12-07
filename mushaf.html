@@ -263,8 +263,8 @@ function go(p,noPush){
 }
 
 /* ---- تنقل ---- */
-document.getElementById('sNext').addEventListener('click',function(e){e.stopPropagation();go(cur+1);});
-document.getElementById('sPrev').addEventListener('click',function(e){e.stopPropagation();go(cur-1);});
+document.getElementById('sNext').addEventListener('click',function(e){e.stopPropagation();go(cur-1);});
+document.getElementById('sPrev').addEventListener('click',function(e){e.stopPropagation();go(cur+1);});
 document.getElementById('bPrev').addEventListener('click',function(){ go(cur-1); });
 document.getElementById('bNext').addEventListener('click',function(){ go(cur+1); });
 document.getElementById('bPage').addEventListener('click',function(){ openOv('ovGo'); var i=document.getElementById('goInput'); i.value=cur; setTimeout(function(){i.focus()},60); });
@@ -320,11 +320,23 @@ document.getElementById('bTheme').addEventListener('click',function(){
 });
 
 /* ---- الآية ---- */
-function openOv(id){ document.getElementById(id).classList.add('on'); }
-function closeAll(){
+var LAYERS=[];
+function openOv(id){
+  var el=document.getElementById(id); if(!el) return;
+  el.classList.add('on'); LAYERS.push(id);
+  try{ history.pushState({mushafLayer:LAYERS.length},''); }catch(e){}
+}
+function hideAllLayers(){
   [].forEach.call(document.querySelectorAll('.ov'),function(o){ o.classList.remove('on'); });
   [].forEach.call(document.querySelectorAll('.w.sel'),function(e){ e.classList.remove('sel'); });
+  curVerse=null; LAYERS.length=0;
 }
+function closeAll(){
+  if(!LAYERS.length){ hideAllLayers(); return; }
+  var n=LAYERS.length; hideAllLayers();
+  try{ history.go(-n); }catch(e){}
+}
+window.addEventListener('popstate',function(){ if(LAYERS.length) hideAllLayers(); });
 [].forEach.call(document.querySelectorAll('.ov'),function(o){
   o.addEventListener('click',function(e){ if(e.target===o) closeAll(); });
 });
