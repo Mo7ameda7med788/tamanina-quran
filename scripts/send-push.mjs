@@ -18,10 +18,17 @@ const url = arg('url', './');
 const tag = arg('tag', 'tam');
 const dry = !!arg('dry', false);
 
-const PUB = process.env.VAPID_PUBLIC;
-const PRIV = process.env.VAPID_PRIVATE;
-if (!PUB || !PRIV) {
-  console.error('محتاج VAPID_PUBLIC و VAPID_PRIVATE في البيئة (GitHub secrets).');
+// المفتاح العام محفوظ هنا ومطابق للموجود في index.html و sw.js
+const PUB = process.env.VAPID_PUBLIC || 'BBL10ZLjBb8b789b_LJzbEQBvoRHN1p0QuDG7kgpeqNJQab6PdxF37NjASND2ChThGQ7tsEt5YZm3tEpwRGaZug';
+// المفتاح الخاص: من متغير بيئة، أو من ملف الخزنة المحلي (شوف README-push.md)
+const VAULT_FILE = process.env.VAPID_PRIVATE_FILE || '/home/sandbox/.vault/vapid-private-tamanina/password';
+function readPriv() {
+  if (process.env.VAPID_PRIVATE) return String(process.env.VAPID_PRIVATE).trim();
+  try { return require('fs').readFileSync(VAULT_FILE, 'utf8').trim(); } catch (e) { return ''; }
+}
+const PRIV = readPriv();
+if (!PRIV) {
+  console.error('مفيش مفتاح خاص. حطّه في الخزنة باسم «VAPID private - tamanina» أو في VAPID_PRIVATE.');
   process.exit(1);
 }
 webpush.setVapidDetails('mailto:ma6697842@gmail.com', PUB, PRIV);
