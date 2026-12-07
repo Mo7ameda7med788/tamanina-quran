@@ -5703,6 +5703,21 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     if (d.length === 10 && d.charAt(0) === "1") return "+20" + d;
     return d;
   }
+  function gateMarkDone() { try { localStorage.setItem(GATE_DONE_LS + ":" + gateKey(), "1"); } catch (e) {} }
+  function verifyPhone(t, tries) {
+    return api("/auth/v1/user", { method: "GET", headers: H(t) }).then(function (u) {
+      var ph = (u && u.phone) ? String(u.phone).trim() : "";
+      if (ph) return ph;
+      if (tries > 0) {
+        var d = (u && u.user_metadata && u.user_metadata.phone) ? String(u.user_metadata.phone) : "";
+        if (!d) return "";
+        return api("/functions/v1/set-phone", { method: "POST", headers: H(t), body: JSON.stringify({ phone: e164(d) }) })
+          .catch(function () { return null; })
+          .then(function () { return verifyPhone(t, tries - 1); });
+      }
+      return "";
+    });
+  }
   function saveGatePhone() {
     var el = document.getElementById("tamGatePhone");
     var digits = ((el && el.value) || "").replace(/[^0-9]/g, "");
@@ -5711,35 +5726,39 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     token().then(function (t) {
       if (!t) { gateBtn("حفظ ومتابعة"); gateMsg("سجّل دخول الأول"); return; }
       return api("/auth/v1/user", { method: "PUT", headers: H(t), body: JSON.stringify({ data: { phone: digits } }) })
+        .catch(function () { return null; })
         .then(function () {
           return api("/functions/v1/set-phone", { method: "POST", headers: H(t), body: JSON.stringify({ phone: e164(digits) }) })
-            .catch(function () { return null; });
+            .then(function (r) { return { ok: true, r: r }; }, function (e) { return { ok: false, e: e }; });
         })
-        .then(function () {
-          if (el) el.value = "";
-          gateBtn("حفظ ومتابعة");
-          try { localStorage.setItem(GATE_DONE_LS + ":" + gateKey(), "1"); } catch (e) {}
-          closeGate();
-          msg("تم حفظ الرقم ✅");
+        .then(function (res) {
+          return verifyPhone(t, 1).then(function (saved) {
+            gateBtn("حفظ ومتابعة");
+            if (!saved) {
+              var err = (res && res.e && res.e.body && (res.e.body.error || res.e.body.message)) || "";
+              if (/duplicat|already|unique|exist/i.test(String(err))) gateMsg("الرقم ده متسجل على حساب تاني، جرّب رقم مختلف");
+              else gateMsg("مش عارف أحفظ الرقم دلوقتي، جرّب تاني");
+              return;
+            }
+            if (el) el.value = "";
+            gateMarkDone();
+            closeGate();
+            msg("تم حفظ الرقم ✅");
+          });
         });
     }).catch(function () {
       gateBtn("حفظ ومتابعة");
       gateMsg("مش عارف أحفظ الرقم دلوقتي، جرّب تاني");
     });
   }
+  /* الكارت بيظهر لكل حساب لسه مفيش رقمه في auth.users.phone، ولو اتقفل بيرجع بعد يومين لحد ما الرقم يتحفظ */
   function checkPhone() {
     if (!loadS()) return;
     token().then(function (t) {
       if (!t) return;
-      return api("/auth/v1/user", { method: "GET", headers: H(t) }).then(function (u) {
-        var d = (u && u.user_metadata) || {};
-        var has = !!(d.phone && String(d.phone).trim());
-        if (has) {
-          closeGate();
-          api("/functions/v1/set-phone", { method: "POST", headers: H(t), body: JSON.stringify({ phone: e164(d.phone) }) }).catch(function () {});
-          return;
-        }
-        if (openGate()) msg("فاضل بس رقم موبايلك");
+      return verifyPhone(t, 1).then(function (ph) {
+        if (ph) { gateMarkDone(); closeGate(); return; }
+        if (openGate()) gateMsg("فاضل بس رقم موبايلك");
       });
     }).catch(function () {});
   }
@@ -5772,6 +5791,7 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     checkPhone();
   } else if (oauthErr) msg("تعذر الدخول بحساب جوجل، جرّب تاني", true);
   else if (loadS()) checkPhone();
+  window.addEventListener("tam-auth", safe(function () { checkPhone(); }));
 
   /* ---- start (waits for the reciters list when the page exposes it) ---- */
   function boot(tries) {
@@ -7519,6 +7539,60 @@ window.__musafGo=function(p){mu.classList.add('on');go(p)};window.__musafSetPage
 <script>/* mushaf bridge */
 window.__suraPages=[0,1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,553,556,559,562,565,568,571,574,577,580,583,586,589,592,595,598,601,604];
 window.__musafGo=function(p){var mu=document.getElementById("musaf");if(!mu)return;mu.classList.add("on");document.body.style.overflow="hidden";if(window.__musafSetPage)window.__musafSetPage(p);};
+</script>
+<script>/* إعادة تسجيل الإشعارات لو المفتاح العام اتغير */
+(function () {
+  "use strict";
+  var PUB = "BBL10ZLjBb8b789b_LJzbEQBvoRHN1p0QuDG7kgpeqNJQab6PdxF37NjASND2ChThGQ7tsEt5YZm3tEpwRGaZug";
+  var URL_ = "https://uyynnamfpppxqyluenoa.supabase.co";
+  var KEY = "sb_publishable_VMQYYnZ4n4OOUHvDSWA40g_NXHlhHCV";
+  try {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
+    if (Notification.permission !== "granted") return;
+    if (/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.standalone === true)) return;
+  } catch (e) { return; }
+  function b64u(t) {
+    var p = "=".repeat((4 - t.length % 4) % 4);
+    var b = atob((t + p).replace(/-/g, "+").replace(/_/g, "/"));
+    var u = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return u;
+  }
+  var WANT = b64u(PUB);
+  function same(k) {
+    if (!k) return false;
+    var a = new Uint8Array(k);
+    if (a.length !== WANT.length) return false;
+    for (var i = 0; i < a.length; i++) if (a[i] !== WANT[i]) return false;
+    return true;
+  }
+  function save(sub, oldEndpoint) {
+    var j = (sub && typeof sub.toJSON === "function") ? sub.toJSON() : (sub || {});
+    var kk = (j && j.keys) || {};
+    var body = [{ endpoint: j.endpoint || "", p256dh: kk.p256dh || "", auth: kk.auth || "" }];
+    fetch(URL_ + "/rest/v1/push_subs", {
+      method: "POST",
+      headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal,resolution=merge-duplicates" },
+      body: JSON.stringify(body)
+    }).catch(function () {});
+    if (oldEndpoint && oldEndpoint !== j.endpoint) {
+      fetch(URL_ + "/rest/v1/push_subs?endpoint=eq." + encodeURIComponent(oldEndpoint), {
+        method: "DELETE", headers: { apikey: KEY, Prefer: "return=minimal" }
+      }).catch(function () {});
+    }
+  }
+  navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function () {
+    return navigator.serviceWorker.ready;
+  }).then(function (reg) {
+    return reg.pushManager.getSubscription().then(function (sub) {
+      if (sub && same(sub.options && sub.options.applicationServerKey)) return null;
+      var old = sub ? sub.endpoint : null;
+      return (sub ? sub.unsubscribe().catch(function () {}) : Promise.resolve())
+        .then(function () { return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: WANT }); })
+        .then(function (nsub) { save(nsub, old); return null; });
+    });
+  }).catch(function () {});
+})();
 </script>
 </body>
 </html>
