@@ -5694,7 +5694,7 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     return true;
   }
   function closeGate() { var g = document.getElementById("tamPhoneGate"); if (g) g.style.display = "none"; }
-  function gateMsg(t) { var m = document.getElementById("tamGateMsg"); if (m) m.textContent = t || ""; }
+  function gateMsg(t, color) { var m = document.getElementById("tamGateMsg"); if (m) { m.textContent = t || ""; m.style.color = color || "#e57373"; } }
   function gateBtn(t, off) { var b = document.getElementById("tamGateSave"); if (!b) return; b.textContent = t; b.disabled = !!off; }
   function e164(digits) {
     var d = String(digits || "").replace(/[^0-9]/g, "");
@@ -5766,7 +5766,7 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
         var x = localDigits(d);
         var el = document.getElementById("tamGatePhone");
         if (el && x && !el.value) el.value = x;
-        gateMsg("فاضل بس رقم موبايلك");
+        gateMsg("فاضل بس رقم موبايلك", "var(--text-sub,#9db3aa)");
       });
     }).catch(function () {});
   }
