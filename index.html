@@ -1964,10 +1964,25 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
     html[data-theme="beige"] .tamw-logo{background:linear-gradient(160deg,#f4f3ea,#e7e4d3);border-color:rgba(184,144,58,.45)}
     html[data-theme="beige"] .tamw-google{box-shadow:0 4px 14px rgba(31,41,33,.14);border:1px solid rgba(0,0,0,.10)}
   
-/* mushaf card */
-.lay1 #tadabbur .mus-open.mus2{background:var(--gold);color:#12100a;margin-top:10px;text-decoration:none;border:0}
-.lay1 #tadabbur .mus-open.mus2 small{opacity:.85}
-html[data-theme="beige"] .lay1 #tadabbur .mus-open.mus2{background:#b8903a;color:#fff}
+/* مصحف الصور */
+#musaf{position:fixed;inset:0;z-index:300;background:var(--bg-main,#07110e);display:none;flex-direction:column;direction:rtl}
+#musaf.on{display:flex}
+#musaf .mu-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border);background:var(--bg-card)}
+#musaf .mu-bar select,#musaf .mu-bar input{background:var(--bg-surface,var(--bg-main));color:var(--text-main);border:1px solid var(--border);border-radius:12px;padding:8px 10px;font-size:14px;font-family:inherit;min-width:0}
+#musaf .mu-bar select{flex:1 1 auto}
+#musaf .mu-bar input{width:62px;text-align:center}
+#musaf .mu-x{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--text-sub);font-size:17px;cursor:pointer;flex:none}
+#musaf .mu-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:auto;padding:8px;touch-action:pan-y}
+#musaf .mu-stage img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:6px;display:block}
+#musaf .mu-err{display:none;text-align:center;color:var(--text-sub);padding:24px;line-height:1.9;font-size:14px}
+#musaf .mu-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--bg-card)}
+#musaf .mu-foot button{padding:10px 18px;border-radius:14px;border:1px solid var(--border);background:transparent;color:var(--text-main);font-size:14px;font-family:inherit;cursor:pointer;width:auto}
+#musaf .mu-pg{font-size:13px;color:var(--text-muted)}
+html[data-theme="beige"] #musaf{background:#f3ece0}
+#musaf .mu-x{display:inline-grid !important;place-items:center;padding:0 !important;line-height:0;width:40px !important;height:40px !important;min-width:40px;border-radius:50% !important;background:transparent !important;color:var(--text-sub) !important;border:1px solid var(--border) !important;box-shadow:none !important}
+#musaf .mu-x .ic{width:16px;height:16px;display:block;vertical-align:baseline}
+#musaf .mu-bar{align-items:center;gap:10px}
+#musaf .mu-bar select,#musaf .mu-bar input{height:40px;box-sizing:border-box}
 </style>
   
 </head>
@@ -2243,7 +2258,7 @@ html[data-theme="beige"] .lay1 #tadabbur .mus-open.mus2{background:#b8903a;color
 <div class="dk-view" id="dkView" style="display:none"><div class="dk-vh"><button type="button" class="dk-back" id="dkBack">رجوع</button><b id="dkTitle"></b></div><div id="dkList"></div></div></div>
 <div id="dkT"><div class="tdb-title"><b>التسابيح</b><span>(عدّاد لكل تسبيحة)</span></div>
 <div class="tdb-card" style="text-align:center"><div class="tdb-text" id="dkTxt"></div><div class="tdb-note" id="dkNote"></div></div><div class="tsb"><button type="button" class="tsb-tap" id="tsbTap" aria-label="تسبيح"><span id="tsbN">0</span><span id="tsbGN">/ 33</span></button><div class="tsb-row"><button type="button" class="tsb-goal" id="tsbGoal" aria-label="تغيير الهدف"><span class="tsb-lbl">الهدف</span><b id="tsbG"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" class="tsb-reset" id="tsbReset">تصفير</button></div><div class="tsb-gp" id="tsbGP" hidden><button type="button" data-g="33">33</button><button type="button" data-g="100">100</button><input type="number" id="tsbGI" min="1" max="100000" inputmode="numeric" placeholder="رقم آخر"><button type="button" class="ok" id="tsbGOk">تأكيد</button></div><div class="tsb-done" id="tsbDone"></div></div><div class="dk-selrow"><label class="dk-sel-lbl" for="dkSel">اختر التسبيحة</label><div class="dk-selbox"><select id="dkSel" class="dk-sel" aria-label="اختر التسبيحة"></select><svg class="dk-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></div></div></div></section>
-<section data-p="home" id="tadabbur"><div class="tdb-title"><b>تدبر</b><span>(المصحف للقراءة والتأمل)</span></div><a class="mus-open mus2" href="mushaf.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8c-2.6-1.8-6-2.4-10-2v17c4-.4 7.4.2 10 2 2.6-1.8 6-2.4 10-2V6c-4-.4-7.4.2-10 2z"/><path d="M16 8v17"/><path d="M8 11h4M8 15h4M20 11h4M20 15h4"/></svg><span><b>المصحف (نص وتفسير)</b><small>صفحات المصحف بالرسم العثماني — اضغط أي آية لتفسيرها ونسخها</small></span></a></section>
+<section data-p="home" id="tadabbur"><div class="tdb-title"><b>تدبر</b><span>(المصحف للقراءة والتأمل)</span></div><button type="button" class="mus-open" id="musOpen"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8c-2.6-1.8-6-2.4-10-2v17c4-.4 7.4.2 10 2 2.6-1.8 6-2.4 10-2V6c-4-.4-7.4.2-10 2z"/><path d="M16 8v17"/></svg><span><b>المصحف</b><small>اقرأ من المصحف المدني، اختر السورة وقلّب الصفحات بنفسك</small></span></button></section><div id="musaf" role="dialog" aria-label="المصحف"><div class="mu-bar"><button type="button" class="mu-x" aria-label="إغلاق">✕</button><select aria-label="السورة"></select><input type="number" min="1" max="604" inputmode="numeric" aria-label="رقم الصفحة"></div><div class="mu-stage"><img alt="صفحة من المصحف" decoding="async"><div class="mu-err">تعذّر تحميل صفحة المصحف. تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.</div></div><div class="mu-foot"><button type="button" class="mu-prev">→ السابقة</button><span class="mu-pg"></span><button type="button" class="mu-next">التالية ←</button></div></div>
 
     <!-- لوحة الشرف -->
     <div data-p="home" class="honor-board" id="honorBoard">
@@ -7552,9 +7567,46 @@ label .ic,.filter-chip .ic{margin-inline-end:12px!important}
   window.addEventListener("storage", function (e) { if (e.key === "tam_sb_session") { checked = false; refresh(); } });
 })();
 </script>
-<script>/* mushaf reader bridge */
-window.__suraPages=[0,1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,588,589,590,591,592,592,593,594,595,596,596,597,597,598,598,599,599,600,600,0,601,0,0,602,0,0,603,0,0,604,0,0];
-window.__musafGo=function(p){try{location.href='mushaf.html#p'+(Math.max(1,Math.min(604,parseInt(p,10)||1)));}catch(e){}};
+<script>
+(function(){
+var PAGES=[1, 2, 50, 77, 106, 128, 151, 177, 187, 208, 221, 235, 249, 255, 262, 267, 282, 293, 305, 312, 322, 332, 342, 350, 359, 367, 377, 385, 396, 404, 411, 415, 418, 428, 434, 440, 446, 453, 458, 467, 477, 483, 489, 496, 499, 502, 507, 511, 515, 518, 520, 523, 526, 528, 531, 534, 537, 542, 545, 549, 551, 553, 554, 556, 558, 560, 562, 564, 566, 568, 570, 572, 574, 575, 577, 578, 580, 582, 583, 585, 586, 587, 587, 589, 590, 591, 591, 592, 593, 594, 595, 595, 596, 596, 597, 597, 598, 598, 599, 599, 600, 600, 601, 601, 601, 602, 602, 602, 603, 603, 603, 604, 604, 604];
+var NAMES=(typeof surahNames!=='undefined')?surahNames:[];
+var mu=document.getElementById('musaf'),img=mu.querySelector('img'),err=mu.querySelector('.mu-err'),sel=mu.querySelector('select'),inp=mu.querySelector('input'),pg=mu.querySelector('.mu-pg');
+var cur=1,step=0,sx=null;
+for(var n=0;n<114;n++){var o=document.createElement('option');o.value=n;o.textContent=(n+1)+'. '+(NAMES[n]||('سورة '+(n+1)));sel.appendChild(o);}
+var SRC=['https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/kfgqpc/hafs-wasat/','https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/kfgqpc/hafs-wasat/'];
+function go(p,kk){p=Math.max(1,Math.min(604,p|0));cur=p;step=0;err.style.display='none';img.style.display='block';img.src=SRC[0]+p+'.jpg';inp.value=p;pg.textContent='صفحة '+p+' من 604';
+ var s=0;for(var k=0;k<114;k++){if(PAGES[k]<=p)s=k}if(typeof kk==='number')s=kk;sel.value=s;lastMu=s;
+ if(p<604){var pre=new Image();pre.src=SRC[0]+(p+1)+'.jpg';}}
+img.addEventListener('error',function(){if(step===0){step=1;img.src=SRC[1]+cur+'.jpg';}else{img.style.display='none';err.style.display='block';}});
+function open_(n){mu.classList.add('on');document.body.style.overflow='hidden';go(PAGES[n]||1,n);}
+var lastMu=null;function nzm(x){return String(x||'').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();}
+document.getElementById('musOpen').addEventListener('click',function(){
+ var n=0,au=document.getElementById('audioPlayer'),ss=document.getElementById('surahSelect');
+ var cs=ss?parseInt(ss.value,10):0;
+ var fr=-1,sni=document.getElementById('surahNumberInfo'),np=document.getElementById('nowPlaying');
+ if(au&&au.src&&sni&&np&&sni.textContent.indexOf('أصدقاء المنصة')!==-1){var q=nzm(np.textContent).replace(/^سوره\s*/,'');for(var i=0;i<114;i++){if(nzm(NAMES[i]).replace(/^سوره\s*/,'')===q){fr=i;break}}}
+ if(fr>=0)n=fr;
+ else if(au&&au.src&&(!au.paused||au.currentTime>0)&&cs>=1&&cs<=114)n=cs-1;
+ else if(lastMu!==null)n=lastMu;
+ else if(cs>=1&&cs<=114)n=cs-1;
+ open_(n);});
+mu.querySelector('.mu-x').addEventListener('click',function(){mu.classList.remove('on');document.body.style.overflow='';});
+sel.addEventListener('change',function(){go(PAGES[+sel.value],+sel.value)});
+inp.addEventListener('change',function(){go(parseInt(inp.value,10)||1)});
+mu.querySelector('.mu-next').addEventListener('click',function(){go(cur+1)});
+mu.querySelector('.mu-prev').addEventListener('click',function(){go(cur-1)});
+var st=mu.querySelector('.mu-stage');
+st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+st.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>60){go(d<0?cur+1:cur-1)}});
+document.addEventListener('keydown',function(e){if(!mu.classList.contains('on'))return;if(e.key==='Escape'){mu.classList.remove('on');document.body.style.overflow='';}if(e.key==='ArrowLeft')go(cur+1);if(e.key==='ArrowRight')go(cur-1);});
+window.__musafGo=function(p){mu.classList.add('on');go(p)};window.__musafSetPage=go;
+})();
+
+</script>
+<script>/* mushaf bridge */
+window.__suraPages=[0,1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,553,556,559,562,565,568,571,574,577,580,583,586,589,592,595,598,601,604];
+window.__musafGo=function(p){var mu=document.getElementById("musaf");if(!mu)return;mu.classList.add("on");document.body.style.overflow="hidden";if(window.__musafSetPage)window.__musafSetPage(p);};
 </script>
 </body>
 </html>
