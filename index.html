@@ -5739,7 +5739,7 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
       }).then(function (saved) {
         gateBtn("حفظ ومتابعة");
         if (!saved) {
-          if (/duplicat|already|unique|exist/i.test(String(lastErr))) gateMsg("الرقم ده متسجل على حساب تاني، جرّب رقم مختلف");
+          if (/duplicat|already|unique|exist|updating user/i.test(String(lastErr))) gateMsg("الرقم ده متسجل على حساب تاني، جرّب رقم مختلف");
           else gateMsg("مش عارف أحفظ الرقم دلوقتي، جرّب تاني");
           return;
         }
@@ -7580,7 +7580,7 @@ window.__musafGo=function(p){var mu=document.getElementById("musaf");if(!mu)retu
     var body = [{ endpoint: j.endpoint || "", p256dh: kk.p256dh || "", auth: kk.auth || "" }];
     fetch(URL_ + "/rest/v1/push_subs", {
       method: "POST",
-      headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal,resolution=merge-duplicates" },
+      headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify(body)
     }).catch(function () {});
     if (oldEndpoint && oldEndpoint !== j.endpoint) {
