@@ -1,1 +1,1 @@
-{"versionCode":54,"versionName":"6.5-beta","apkUrl":"https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk","size":5797756,"sha256":"9c4c4e3e8cc0b254e1dc61161847ab05017d19444803cdb91766486003f7a064","notes":"بيتا: استقبال FCM كامل (c2dm receiver + FirebaseInitProvider)"}
+{"versionCode":55,"versionName":"6.6-beta","apkUrl":"https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk","size":5797756,"sha256":"8b3c1aa6c5adbb9d04b3cc72cc3172597aead31bc1e1502cc4aebb89927dee9c","notes":"بيتا: من غير FirebaseInitProvider + استقبال c2dm كامل"}
