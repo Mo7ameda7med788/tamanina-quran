@@ -40,7 +40,7 @@ html[data-theme="beige"] .sura-band::before,html[data-theme="beige"] .sura-band:
    background:#0a1712;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
 html[data-theme="beige"] .sb-cart{color:#8a6a1c;border-color:rgba(176,141,58,.8);background:#f7f0dd}
 
-.lines{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;padding:2px 0 0;min-height:0}
+.lines{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;padding:2px 13px 0;min-height:0}
 .ln{display:flex;justify-content:space-between;align-items:center;gap:.1em;font-size:22px;line-height:1.5;white-space:nowrap;min-height:1.5em}
 .w{display:inline-block;border-radius:5px;transition:background .15s}
 .w.end{color:#f3e6c4}
@@ -53,6 +53,18 @@ html[data-theme="beige"] .w.sel{background:rgba(176,141,58,.22)}
    font-family:"Amiri Quran","Amiri",serif;font-size:14px;font-weight:400;color:#8f8a78;border:none;border-radius:0;background:none}
 html[data-theme="beige"] .pf-cart{color:#9b8f70}
 
+
+/* أسهم التقليب: شريط بلور رفيع على جنب الصفحة */
+.side-nav{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:78px;border-radius:13px;
+  display:inline-flex;align-items:center;justify-content:center;padding:0;z-index:6;cursor:pointer;
+  border:1px solid rgba(201,162,74,.22);background:rgba(255,255,255,.055);color:#d8b566;opacity:.75;
+  -webkit-backdrop-filter:blur(9px) saturate(120%);backdrop-filter:blur(9px) saturate(120%);
+  box-shadow:0 2px 10px rgba(0,0,0,.18);transition:opacity .16s,background .16s}
+.side-nav svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.side-nav:active{opacity:1;background:rgba(255,255,255,.14)}
+.side-nav.sr{right:1px}.side-nav.sl{left:1px}
+html[data-theme="beige"] .side-nav{background:rgba(255,255,255,.42);border-color:rgba(176,141,58,.28);color:#8a6a1c;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+@media (hover:hover){.side-nav:hover{opacity:.95;background:rgba(255,255,255,.13)}}
 /* شريط التنقل */
 .bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));
   background:#0a1712;border-top:1px solid rgba(201,162,74,.22);max-width:100%}
@@ -117,6 +129,8 @@ html[data-theme="beige"] .go-row input{border-color:#e3dfc6;background:#fff}
     <div class="ph"><span class="juz" id="phJuz"></span><span class="sura" id="phSura"></span></div>
     <div class="lines" id="lines"></div>
     <div class="pf"><span class="pf-cart" id="pfNum"></span></div>
+    <button class="side-nav sr" id="sNext" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="side-nav sl" id="sPrev" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="loading" id="loading">جارٍ تحميل الصفحة…</div>
   </div>
 </div>
@@ -251,6 +265,8 @@ function go(p,noPush){
 }
 
 /* ---- تنقل ---- */
+document.getElementById('sNext').addEventListener('click',function(e){e.stopPropagation();go(cur+1);});
+document.getElementById('sPrev').addEventListener('click',function(e){e.stopPropagation();go(cur-1);});
 document.getElementById('bPrev').addEventListener('click',function(){ go(cur-1); });
 document.getElementById('bNext').addEventListener('click',function(){ go(cur+1); });
 document.getElementById('bPage').addEventListener('click',function(){ openOv('ovGo'); var i=document.getElementById('goInput'); i.value=cur; setTimeout(function(){i.focus()},60); });
