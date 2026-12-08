@@ -6611,10 +6611,35 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     return s + pad3(n) + ".mp3";
   }
   function surahName(n) { return (typeof surahNames !== "undefined" && surahNames && surahNames[n - 1]) || ("رقم " + n); }
+  /* ---- خريطة الأسماء الموحّدة (نفس الملف اللي التطبيق بيقراه) ---- */
+  var REC_MAP = null;
+  function loadRecMap() {
+    fetch("assets/reciters-map.json", { cache: "no-cache" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var m = {};
+        (d && d.reciters || []).forEach(function (e) {
+          if (!e || !e.site || !e.app) return;
+          m[(e.app.name || "") + "|" + (e.app.riwaya || "")] = { name: e.site.name, riwaya: e.site.riwaya || "" };
+          m[(e.site.name || "") + "|" + (e.site.riwaya || "")] = { name: e.site.name, riwaya: e.site.riwaya || "" };
+        });
+        REC_MAP = m;
+      })
+      .catch(function () {});
+  }
+  function recMapLookup(name, riwaya) {
+    if (!REC_MAP) return null;
+    return REC_MAP[(name || "") + "|" + (riwaya || "")] || null;
+  }
+  try { loadRecMap(); } catch (e) {}
+
   function metaFor(name, riwaya, n) {
     try {
       var list = reciters(); if (!list) return null;
       var rw = riwaya || "";
+      /* لو الصف جاي من التطبيق باسم مختلف، نحوّله لاسم الموقع من الخريطة الموحّدة */
+      var al = recMapLookup(name, rw);
+      if (al) { name = al.name; rw = al.riwaya || ""; }
       var r = list.find(function (x) { return x.name === name && (x.riwaya || "") === rw; }) ||
               list.find(function (x) { return x.name === name; });
       if (!r) return null;
