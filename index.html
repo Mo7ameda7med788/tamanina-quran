@@ -2169,35 +2169,6 @@ html[data-theme="beige"] #musaf{background:#f3ece0}
       <input type="text" id="unifiedSearchInput" class="unified-search-input" placeholder="ابحث باسم القارئ أو الصديق..." autocomplete="off" />
     </div>
 
-    <!-- إصدارات رمضان — ياسر الدوسري -->
-    <style>
-.yd-editions{margin:18px 0;padding:14px;border:1px solid rgba(120,220,180,.18);border-radius:16px;background:rgba(255,255,255,.02)}
-.yd-head h3{margin:0 0 4px;font-size:17px}
-.yd-sub{margin:0 0 10px;font-size:12.5px;opacity:.65}
-.yd-body{display:flex;flex-direction:column;gap:8px}
-.yd-year{border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden;background:rgba(0,0,0,.15)}
-.yd-year>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;font-weight:700;font-size:14.5px}
-.yd-year>summary::-webkit-details-marker{display:none}
-.yd-year>summary .yd-cnt{font-weight:500;font-size:12px;opacity:.7;background:rgba(120,220,180,.12);border-radius:999px;padding:3px 9px}
-.yd-year[open]>summary{border-bottom:1px solid rgba(255,255,255,.07)}
-.yd-groups{padding:8px 10px 12px;display:flex;flex-direction:column;gap:10px}
-.yd-group>h4{margin:0 0 6px;font-size:13px;font-weight:700;opacity:.9}
-.yd-group>h4 span{font-weight:400;font-size:11.5px;opacity:.6}
-.yd-tracks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.yd-tracks li button{width:100%;text-align:right;display:flex;gap:8px;align-items:baseline;justify-content:space-between;background:transparent;border:0;border-radius:9px;padding:8px 9px;color:inherit;font:inherit;font-size:13px;line-height:1.35;cursor:pointer}
-.yd-tracks li button:hover,.yd-tracks li button:focus-visible{background:rgba(120,220,180,.10)}
-.yd-tracks li button .yd-n{opacity:.5;font-size:11.5px;flex:0 0 auto}
-.yd-tracks li button .yd-name{flex:1 1 auto}
-.yd-loading,.yd-err{padding:10px;font-size:13px;opacity:.7}
-    </style>
-    <section id="ydEditions" class="yd-editions" aria-labelledby="ydEditionsTitle">
-      <div class="yd-head">
-        <h3 id="ydEditionsTitle">إصدارات رمضان — ياسر الدوسري</h3>
-        <p class="yd-sub" id="ydEditionsMeta">جارٍ التحميل…</p>
-      </div>
-      <div id="ydEditionsBody" class="yd-body"></div>
-    </section>
-
     <!-- قراء انضموا إلى طمأنينة -->
     <style>
       #joinedWrap{margin:12px 0 6px;padding:14px 14px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:18px}
@@ -2595,6 +2566,33 @@ window.setMuteIcon = function (muted) {
     ];
 
     const extraCuratedReciters = [
+      {
+        name: "ياسر الدوسري — رمضان 1446",
+        riwaya: "تسجيلات التراويح · 18 مقطع",
+        server: "",
+        fallbackServers: [],
+        surahs: [],
+        tracks: [
+          { name: "ليلة 2 · البقرة", url: "https://media.altilawat.com/yaldosry-taraweeh-3355.mp3" },
+          { name: "ليلة 5 · آل عمران", url: "https://media.altilawat.com/yaldosry-taraweeh-3357.mp3" },
+          { name: "ليلة 5 · الشفع والوتر", url: "https://media.altilawat.com/haramain-taraweeh-5592.mp3" },
+          { name: "ليلة 8 · المائدة", url: "https://media.altilawat.com/yaldosry-taraweeh-3358.mp3" },
+          { name: "ليلة 11 · الأعراف", url: "https://media.altilawat.com/yaldosry-taraweeh-3359.mp3" },
+          { name: "ليلة 11 · الشفع والوتر", url: "https://media.altilawat.com/yaldosry-taraweeh-3360.mp3" },
+          { name: "ليلة 14 · التوبة", url: "https://media.altilawat.com/yaldosry-taraweeh-3362.mp3" },
+          { name: "ليلة 17 · الرعد وإبراهيم", url: "https://media.altilawat.com/yaldosry-taraweeh-3363.mp3" },
+          { name: "ليلة 17 · الشفع والوتر", url: "https://media.altilawat.com/yaldosry-taraweeh-3364.mp3" },
+          { name: "ليلة 20 · الإسراء والكهف", url: "https://media.altilawat.com/yaldosry-taraweeh-3366.mp3" },
+          { name: "ليلة 21 · الأنبياء والحج", url: "https://media.altilawat.com/yaldosry-taraweeh-3367.mp3" },
+          { name: "ليلة 23 · النمل والقصص", url: "https://media.altilawat.com/yaldosry-taraweeh-3368.mp3" },
+          { name: "ليلة 25 · غافر وفصلت", url: "https://media.altilawat.com/yaldosry-taraweeh-3369.mp3" },
+          { name: "ليلة 26 · الزخرف والدخان", url: "https://media.altilawat.com/yaldosry-taraweeh-3370.mp3" },
+          { name: "ليلة 28 · القلم إلى المعارج", url: "https://media.altilawat.com/yaldosry-taraweeh-3371.mp3" },
+          { name: "ليلة 29 · لقمان", url: "https://media.altilawat.com/yaldosry-taraweeh-3373.mp3" },
+          { name: "ليلة 29 · الشفع والوتر", url: "https://media.altilawat.com/yaldosry-taraweeh-3374.mp3" },
+          { name: "التلاوات كاملة · رمضان 1446", url: "https://media.altilawat.com/yaldosryRamadan46.mp3" },
+        ]
+      },
       {
         name: "ياسر الدوسري — جامع الدخيل",
         riwaya: "تسجيلات من الجامع · 7 مقاطع",
@@ -8427,100 +8425,5 @@ window.__musafGo=function(p){var mu=document.getElementById("musaf");if(!mu)retu
   setTimeout(render, 3500);
 })();
 </script>
-<script>
-(function () {
-  var DATA_URL = "assets/yasser-editions.json";
-  var loaded = null;
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  function playTrack(t) {
-    var a = document.getElementById("audioPlayer");
-    if (!a || !t || !t.url) return;
-    a.src = t.url;
-    try { a.load(); } catch (e) {}
-    var p = a.play();
-    if (p && p.catch) p.catch(function () {});
-    var np = document.getElementById("nowPlaying");
-    if (np) np.textContent = t.name;
-    var rs = document.getElementById("reciterSubline");
-    if (rs) rs.textContent = "القارئ: ياسر الدوسري — " + (t.label || "");
-  }
-  function render(data) {
-    var body = document.getElementById("ydEditionsBody");
-    var meta = document.getElementById("ydEditionsMeta");
-    if (!body) return;
-    var eds = (data && data.editions) || [];
-    var total = 0;
-    eds.forEach(function (e) { e.groups.forEach(function (g) { total += g.tracks.length; }); });
-    if (meta) meta.textContent = eds.length + " إصداراً · " + total + " تلاوة — اضغط على السنة لعرض تلاواتها";
-    body.innerHTML = "";
-    eds.forEach(function (ed, ei) {
-      var label = "رمضان " + ed.year + " هـ";
-      var cnt = 0;
-      ed.groups.forEach(function (g) { cnt += g.tracks.length; });
-      var det = document.createElement("details");
-      det.className = "yd-year";
-      if (ei === 0) det.open = true;
-      var sum = document.createElement("summary");
-      sum.innerHTML = "<span>" + esc(label) + "</span><span class=\"yd-cnt\">" + cnt + "</span>";
-      det.appendChild(sum);
-      var gs = document.createElement("div");
-      gs.className = "yd-groups";
-      ed.groups.forEach(function (g) {
-        var gw = document.createElement("div");
-        gw.className = "yd-group";
-        var h4 = document.createElement("h4");
-        h4.innerHTML = esc(g.name) + " <span>" + g.tracks.length + "</span>";
-        gw.appendChild(h4);
-        var ul = document.createElement("ul");
-        ul.className = "yd-tracks";
-        g.tracks.forEach(function (t, i) {
-          var li = document.createElement("li");
-          var b = document.createElement("button");
-          b.type = "button";
-          b.innerHTML = "<span class=\"yd-n\">" + (i + 1) + "</span><span class=\"yd-name\">" + esc(t.name) + "</span>";
-          b.addEventListener("click", function () {
-            playTrack({ url: t.url, name: t.name, label: label });
-          });
-          li.appendChild(b);
-          ul.appendChild(li);
-        });
-        gw.appendChild(ul);
-        gs.appendChild(gw);
-      });
-      det.appendChild(gs);
-      body.appendChild(det);
-    });
-  }
-  function load() {
-    if (loaded) return loaded;
-    loaded = fetch(DATA_URL, { cache: "force-cache" })
-      .then(function (r) { return r.json(); })
-      .then(function (d) { render(d); return d; })
-      .catch(function (err) {
-        var b = document.getElementById("ydEditionsBody");
-        if (b) b.innerHTML = '<div class="yd-err">تعذّر تحميل الإصدارات.</div>';
-        throw err;
-      });
-    return loaded;
-  }
-  function boot() {
-    var sec = document.getElementById("ydEditions");
-    if (!sec) return;
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
-      }, { rootMargin: "300px" });
-      io.observe(sec);
-    } else { load(); }
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
-})();
-</script>
-
 </body>
 </html>
