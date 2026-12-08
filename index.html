@@ -1181,19 +1181,19 @@
 .lay1 .container{display:flex;flex-direction:column}
 .lay1 .top-app-header{order:1;padding-bottom:10px}
 .lay1 .header-sub-actions{order:2}
-.lay1 .search-box-wrap{order:3;margin:6px 0 8px}
-.lay1 #reciterSurahControls{order:4;margin-top:4px}
-.lay1 #quickFilters{order:5}
-.lay1 #favoritesSection{order:6}
-.lay1 .top-listened-card{order:7}
-.lay1 .daily-spotlight{order:8}
-.lay1 .journey-note{order:9}
-.lay1 .honor-board{order:10}
-.lay1 .ajr-box{order:11}
-.lay1 .support-box{order:12}
-.lay1 .install-guide{order:13}
-.lay1 .login-panel{order:14}
-.lay1 .resume-banner{order:15}
+.lay1 .resume-banner{order:-1}
+.lay1 .search-box-wrap{order:4;margin:6px 0 8px}
+.lay1 #reciterSurahControls{order:5;margin-top:4px}
+.lay1 #quickFilters{order:6}
+.lay1 #favoritesSection{order:7}
+.lay1 .top-listened-card{order:8}
+.lay1 .daily-spotlight{order:9}
+.lay1 .journey-note{order:10}
+.lay1 .honor-board{order:11}
+.lay1 .ajr-box{order:12}
+.lay1 .support-box{order:13}
+.lay1 .install-guide{order:14}
+.lay1 .login-panel{order:15}
 .lay1 .dev-credit{order:16}
 .lay1 .container{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
 .lay1 body{padding-bottom:176px !important}
@@ -2060,6 +2060,16 @@ html[data-theme="beige"] #musaf{background:#f3ece0}
         <button type="button" id="installAppBtn" class="install-btn" title="إضافة الموقع للشاشة الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7"/><path d="M9 11.5l3 3 3-3"/></svg><span>إضافة للشاشة الرئيسية</span></button>
         <button type="button" id="logoutBtn" class="mini-btn secondary" style="display:none;">خروج</button>
       </div>
+
+    <div class="resume-banner" id="resumeBanner">
+      <span class="rb-ic" data-ico="book"></span>
+      <span class="rb-body">
+        <b class="rb-title">كمّل من حيث وقفت</b>
+        <span id="resumeText" class="rb-sub">آخر ما استمعت إليه محفوظ وجاهز للمتابعة.</span>
+        <span class="rb-progress"><i id="resumeBar"></i></span>
+      </span>
+      <button type="button" id="resumePlayBtn" class="resume-btn"><span class="rb-play-ic" data-ico="play"></span><span>كمّل</span></button>
+    </div>
     </div>
 
     <button type="button" data-p="home" class="pt-card" id="ptCard" aria-label="مواقيت الصلاة"><span class="pt-top"><span class="pt-l"><small>الصلاة القادمة</small><b id="ptName"></b></span><span class="pt-r"><b id="ptTime"></b><small id="ptLeft"></small></span></span><span class="pt-bot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><span id="ptCity"></span><span class="pt-chg">مواقيت اليوم وتغيير المدينة</span></span></button>
@@ -2076,10 +2086,6 @@ html[data-theme="beige"] #musaf{background:#f3ece0}
     
     <div class="login-panel" id="loginPanel"></div>
 
-    <div class="resume-banner" id="resumeBanner">
-      <div id="resumeText">📌 آخر ما استمعت إليه محفوظ وجاهز للمتابعة.</div>
-      <button type="button" id="resumePlayBtn" class="resume-btn">متابعة الاستماع ▶️</button>
-    </div>
 
     <!-- كارت المشغل الرئيسي -->
     <div class="player-box" id="mainPlayerBox">
@@ -2143,8 +2149,12 @@ html[data-theme="beige"] #musaf{background:#f3ece0}
       </div>
 
       <div class="player-wide-actions">
-        <button id="shareTrackBtn" type="button" class="wide-action-btn">🔗 مشاركة السورة</button>
-        <button id="downloadBtn" type="button" class="wide-action-btn">⬇️ تحميل التلاوة</button>
+        <button id="shareTrackBtn" type="button" class="wide-action-btn pwa-btn">
+          <span class="pwa-ic" data-ico="share"></span><span class="pwa-tx">مشاركة السورة</span>
+        </button>
+        <button id="downloadBtn" type="button" class="wide-action-btn pwa-btn dl-btn" data-state="idle">
+          <span class="pwa-ic" data-ico="download"></span><span class="pwa-tx">تحميل السورة</span><span class="dl-bar"><i></i></span>
+        </button>
       </div>
 
       <div class="actions">
@@ -3205,9 +3215,12 @@ window.setMuteIcon = function (muted) {
     function saveLastPlayed(seconds = 0) {
       const meta = getCurrentTrackMeta();
       if (!meta) return;
+      const dur = isFinite(audioPlayer.duration) ? Math.floor(audioPlayer.duration) : 0;
+      const pos = seconds === 0 ? 0 : Math.floor(seconds || audioPlayer.currentTime || 0);
       localStorage.setItem(STORAGE_KEYS.LAST, JSON.stringify({
         ...meta,
-        seconds: Math.floor(seconds || audioPlayer.currentTime || 0),
+        seconds: pos,
+        duration: dur,
         updatedAt: Date.now()
       }));
     }
@@ -3217,13 +3230,19 @@ window.setMuteIcon = function (muted) {
         const data = JSON.parse(localStorage.getItem(STORAGE_KEYS.LAST) || "null");
         if (!data || !data.url) return;
         pendingResumeData = data;
-        const mins = Math.floor((data.seconds || 0) / 60);
-        const secs = String(Math.floor((data.seconds || 0) % 60)).padStart(2, "0");
-        resumeText.textContent = `📌 آخر ما استمعت إليه: سورة ${data.surahName} — ${data.reciterName} (${mins}:${secs})`;
-        resumeBanner.classList.add("visible");
+        const secs = Math.max(0, Math.floor(data.seconds || 0));
+        resumeText.textContent = "سورة " + data.surahName + " · " + formatTime(secs);
+        resumeBanner.title = "سورة " + data.surahName + " — " + data.reciterName;
+        const bar = document.getElementById("resumeBar");
+        if (bar) {
+          const dur = Number(data.duration) || 0;
+          bar.style.width = dur > 0 ? Math.min(100, Math.max(2, Math.round((secs / dur) * 100))) + "%" : "0%";
+        }
+        let hidden = false;
+        try { hidden = sessionStorage.getItem("tamanina_resume_hidden") === "1"; } catch (e) {}
+        if (!hidden) resumeBanner.classList.add("visible");
       } catch (e) {}
     }
-
     function resetListenProgressForTrack() {
       accumulatedListenSeconds = 0;
       lastTickTime = Date.now();
@@ -3250,7 +3269,7 @@ window.setMuteIcon = function (muted) {
       currentCandidateUrls = Array.from(new Set([resolvedUrl, ...built].filter(Boolean)));
       currentCandidateIndex = 0;
       currentUrl = currentCandidateUrls[0];
-      audioPlayer.src = currentUrl;
+      setAudioSrc(currentUrl, renderDownloadBtn);
       audioPlayer.playbackRate = Number(cpSpeedSelect.value) || 1;
       setSeekVisualByPct(0);
       cpCurrentTime.textContent = "00:00";
@@ -3452,7 +3471,14 @@ window.setMuteIcon = function (muted) {
       currentCandidateIndex = 0;
       currentUrl = currentCandidateUrls[0] || "";
 
-      audioPlayer.src = currentUrl;
+      setAudioSrc(currentUrl, () => {
+        renderDownloadBtn();
+        if (!autoPlay) return;
+        audioPlayer.play().catch(() => {
+          playerStatePill.textContent = "جاهز للتشغيل";
+          statusText.textContent = "▶️ اضغط على زر التشغيل لبدء الاستماع.";
+        });
+      });
       audioPlayer.playbackRate = Number(cpSpeedSelect.value) || 1;
       setSeekVisualByPct(0);
       cpCurrentTime.textContent = "00:00";
@@ -3467,12 +3493,6 @@ window.setMuteIcon = function (muted) {
       updateMediaSessionArtwork();
       saveLastPlayed(0);
 
-      if (autoPlay) {
-        audioPlayer.play().catch(() => {
-          playerStatePill.textContent = "جاهز للتشغيل";
-          statusText.textContent = "▶️ اضغط على زر التشغيل لبدء الاستماع.";
-        });
-      }
     }
 
     function dedupeReciters(list) {
@@ -3686,8 +3706,11 @@ window.setMuteIcon = function (muted) {
     });
 
     resumePlayBtn.addEventListener("click", () => {
-      if (pendingResumeData) playSpecificTrack(pendingResumeData, pendingResumeData.seconds || 0);
+      if (!pendingResumeData) return;
+      resumeBanner.classList.remove("visible");
+      playSpecificTrack(pendingResumeData, pendingResumeData.seconds || 0);
     });
+
 
     refreshSpotlightBtn.addEventListener("click", showRandomSpotlight);
     surahSelect.addEventListener("change", () => loadTrack(true));
@@ -3717,31 +3740,180 @@ window.setMuteIcon = function (muted) {
       if (idx === -1 && window.__gcEvent) { try { window.__gcEvent("محفوظة: " + meta.reciterName + " - " + meta.surahName); } catch (e) {} }
     });
 
-    downloadBtn.addEventListener("click", async () => {
-      const meta = getCurrentTrackMeta();
-      if (!meta || !meta.url) return;
-      if (window.__gcEvent) { try { window.__gcEvent("تحميل: " + meta.reciterName + " - " + meta.surahName); } catch (e) {} }
-      const activeSrcUrl = audioPlayer.currentSrc || audioPlayer.src || meta.url;
-      const niceName = `سورة_${sanitizeFileName(meta.surahName)}_-_${sanitizeFileName(meta.reciterName)}.mp3`;
-      statusText.textContent = "⬇️ جاري تجهيز تحميل الملف...";
-      try {
-        const response = await fetch(activeSrcUrl);
-        if (!response.ok) throw new Error("Fetch failed");
-        const blob = await response.blob();
-        const blobUrl = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = blobUrl;
-        link.download = niceName;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
-        statusText.textContent = `✅ تم بدء تحميل: ${niceName}`;
-      } catch (err) {
-        window.open(activeSrcUrl, "_blank");
-        statusText.textContent = "↗️ تم فتح ملف التلاوة للتحميل المباشر.";
+    /* ===== v27: تحميل السورة للاستماع من غير نت ===== */
+    const DL_CACHE = "tamanina-audio-v1";
+    const DL_INDEX = "tamanina_downloads_v1";
+    const DL_MAX = 10;
+    let dlBusy = false;
+    let audioSrcToken = 0;
+
+    function dlIndexRead() {
+      try { return JSON.parse(localStorage.getItem(DL_INDEX) || "{}") || {}; } catch (e) { return {}; }
+    }
+    function dlIndexWrite(obj) {
+      try { localStorage.setItem(DL_INDEX, JSON.stringify(obj)); } catch (e) {}
+    }
+    function dlIcon(el, name) {
+      if (!el) return;
+      el.innerHTML = "";
+      if (typeof window.__tamIco === "function") {
+        try { el.appendChild(window.__tamIco(name)); } catch (e) {}
       }
+    }
+    function dlTrackUrl(meta) {
+      if (currentCandidateUrls && currentCandidateUrls.length) return currentCandidateUrls[0];
+      return meta && meta.url ? meta.url : "";
+    }
+    function dlOwnTrackPlaying() {
+      const src = audioPlayer.currentSrc || audioPlayer.src || "";
+      if (!src) return true;
+      if (src.indexOf("blob:") === 0) return true;
+      return (currentCandidateUrls || []).some(function (u) { return u && src.indexOf(u) === 0; });
+    }
+    let dlStateToken = 0;
+    function paintDownloadBtn(done) {
+      const btn = downloadBtn;
+      if (!btn || dlBusy) return;
+      const tx = btn.querySelector(".pwa-tx");
+      const ic = btn.querySelector(".pwa-ic");
+      if (done) {
+        btn.dataset.state = "done";
+        if (tx) tx.textContent = "اتحمّلت";
+        dlIcon(ic, "checkc");
+        btn.title = "اضغط لو عايز تمسح التحميل";
+      } else {
+        btn.dataset.state = "idle";
+        if (tx) tx.textContent = "تحميل السورة";
+        dlIcon(ic, "download");
+        btn.title = "تحميل السورة والاستماع لها من غير نت";
+      }
+    }
+    function renderDownloadBtn() {
+      const btn = downloadBtn;
+      if (!btn || dlBusy) return;
+      const bar = btn.querySelector(".dl-bar i");
+      if (bar) bar.style.width = "0%";
+      const meta = getCurrentTrackMeta();
+      const url = meta ? dlTrackUrl(meta) : "";
+      if (!url || !("caches" in window)) { paintDownloadBtn(false); return; }
+      if (!dlOwnTrackPlaying()) { paintDownloadBtn(false); return; }
+      const token = ++dlStateToken;
+      caches.open(DL_CACHE).then(function (c) { return c.match(url); }).then(function (hit) {
+        if (token !== dlStateToken) return;
+        paintDownloadBtn(!!hit);
+      }).catch(function () { if (token === dlStateToken) paintDownloadBtn(false); });
+    }
+    async function dlTrim() {
+      const idx = dlIndexRead();
+      const keys = Object.keys(idx);
+      if (keys.length <= DL_MAX) return;
+      keys.sort(function (a, b) { return (idx[a].at || 0) - (idx[b].at || 0); });
+      let cache = null;
+      try { cache = await caches.open(DL_CACHE); } catch (e) {}
+      while (keys.length > DL_MAX) {
+        const k = keys.shift();
+        try { if (cache) await cache.delete(idx[k].url); } catch (e) {}
+        delete idx[k];
+      }
+      dlIndexWrite(idx);
+    }
+    async function dlRemove(meta, url) {
+      try { const cache = await caches.open(DL_CACHE); await cache.delete(url); } catch (e) {}
+      const idx = dlIndexRead();
+      if (idx[meta.id]) { delete idx[meta.id]; dlIndexWrite(idx); }
+      renderDownloadBtn();
+      statusText.textContent = "🗑️ اتمسح التحميل — مش هتشتغل من غير نت لحد ما تحملها تاني.";
+    }
+    async function dlStart(meta) {
+      const btn = downloadBtn;
+      const tx = btn.querySelector(".pwa-tx");
+      const bar = btn.querySelector(".dl-bar i");
+      const url = dlTrackUrl(meta);
+      if (!url) return;
+      if (!("caches" in window) || !window.fetch) {
+        statusText.textContent = "⚠️ المتصفح ده مش بيدعم التحميل للاستماع من غير نت.";
+        return;
+      }
+      dlBusy = true;
+      btn.dataset.state = "loading";
+      dlIcon(btn.querySelector(".pwa-ic"), "download");
+      if (tx) tx.textContent = "بيتحمل…";
+      if (bar) bar.style.width = "3%";
+      statusText.textContent = "⏳ بنحمّل السورة على جهازك…";
+      try {
+        const res = await fetch(url, { mode: "cors", cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const total = Number(res.headers.get("content-length")) || 0;
+        let received = 0;
+        let body = res.body;
+        if (body && body.getReader) {
+          const reader = body.getReader();
+          body = new ReadableStream({
+            start(controller) {
+              const pump = function () {
+                reader.read().then(function (chunk) {
+                  if (chunk.done) { controller.close(); return; }
+                  received += chunk.value.length;
+                  const pct = total ? Math.min(99, Math.round((received / total) * 100)) : 0;
+                  if (pct && tx) tx.textContent = "بيتحمل… " + pct + "%";
+                  if (bar) bar.style.width = (pct || 3) + "%";
+                  controller.enqueue(chunk.value);
+                  pump();
+                }).catch(function (err) { controller.error(err); });
+              };
+              pump();
+            }
+          });
+        }
+        const cache = await caches.open(DL_CACHE);
+        await cache.put(url, new Response(body, { headers: { "Content-Type": "audio/mpeg" } }));
+        const idx = dlIndexRead();
+        idx[meta.id] = { url: url, surah: meta.surahName, reciter: meta.reciterName, at: Date.now() };
+        dlIndexWrite(idx);
+        await dlTrim();
+        dlBusy = false;
+        renderDownloadBtn();
+        statusText.textContent = "✅ اتحمّلت — تقدر تسمعها من غير نت. اضغط الزرار تاني لو عايز تمسحها.";
+      } catch (err) {
+        dlBusy = false;
+        btn.dataset.state = "error";
+        if (tx) tx.textContent = "تعذّر التحميل";
+        if (bar) bar.style.width = "0%";
+        statusText.textContent = "⚠️ التحميل مكملش. اتأكد من النت وجرّب تاني.";
+        setTimeout(renderDownloadBtn, 2600);
+      }
+    }
+    downloadBtn.addEventListener("click", () => {
+      const meta = getCurrentTrackMeta();
+      if (!meta || dlBusy) return;
+      const url = dlTrackUrl(meta);
+      if (!url) return;
+      if (!("caches" in window)) { dlStart(meta); return; }
+      caches.open(DL_CACHE).then(function (c) { return c.match(url); }).then(function (hit) {
+        if (window.__gcEvent) {
+          try { window.__gcEvent((hit ? "مسح تحميل: " : "تحميل: ") + meta.reciterName + " - " + meta.surahName); } catch (e) {}
+        }
+        if (hit) dlRemove(meta, url);
+        else dlStart(meta);
+      }).catch(function () { dlStart(meta); });
     });
+
+    /* يشغّل الصوت من النسخة المحفوظة لو موجودة، وإلا من النت */
+    function setAudioSrc(url, onSet) {
+      const token = ++audioSrcToken;
+      const apply = function (finalUrl) {
+        if (token !== audioSrcToken) return;
+        audioPlayer.src = finalUrl;
+        if (typeof onSet === "function") onSet();
+      };
+      if (!url) return;
+      if (!("caches" in window)) { apply(url); return; }
+      caches.open(DL_CACHE).then(function (c) { return c.match(url); }).then(function (hit) {
+        if (token !== audioSrcToken) return;
+        if (!hit) { apply(url); return; }
+        return hit.blob().then(function (blob) { apply(URL.createObjectURL(blob)); });
+      }).catch(function () { apply(url); });
+    }
 
     shareSiteBtn.addEventListener("click", async () => {
       addCurrentUserToHonorRoll();
@@ -3986,6 +4158,10 @@ function applySharedLinkFromUrl() {
         var pb = document.querySelector(".player-box");
         if (pb) pb.scrollIntoView({ behavior: "smooth", block: "start" });
       } catch (e) {}
+      try {
+        document.body.classList.add("pl-on");
+        document.body.classList.add("x1-open");
+      } catch (e) {}
       if (window.__tamaninaSharePlay) window.__tamaninaSharePlay();
     }, 400);
   } catch (e) {}
@@ -4015,9 +4191,10 @@ document.getElementById("shareTrackBtn").addEventListener("click", async functio
   if (navigator.clipboard && navigator.clipboard.writeText) {
     try {
       await navigator.clipboard.writeText(shareText + "\n" + url);
-      var oldText = shareTrackBtn.textContent;
-      shareTrackBtn.textContent = "تم نسخ الرابط ✓";
-      setTimeout(function () { shareTrackBtn.textContent = oldText; }, 2200);
+      var txEl = shareTrackBtn.querySelector(".pwa-tx") || shareTrackBtn;
+      var oldText = txEl.textContent;
+      txEl.textContent = "اتنسخ الرابط ✓";
+      setTimeout(function () { txEl.textContent = oldText; }, 2200);
       return;
     } catch (err) {}
   }
@@ -4727,6 +4904,7 @@ renderCard();setInterval(tick,1000);
 (function(){
 var S='stroke-linecap="round" stroke-linejoin="round"';
 var P={
+download:'<path d="M12 4.2v9.6M8.3 10.4L12 14l3.7-3.6M5 19.6h14"/>',
 home:'<path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',
 mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/>',
 beads:'<circle cx="12" cy="4.5" r="1.7"/><circle cx="17.6" cy="7" r="1.7"/><circle cx="19" cy="12.8" r="1.7"/><circle cx="15.8" cy="17.5" r="1.7"/><circle cx="8.2" cy="17.5" r="1.7"/><circle cx="5" cy="12.8" r="1.7"/><circle cx="6.4" cy="7" r="1.7"/><path d="M12 19.2v2.3"/>',
@@ -4765,7 +4943,7 @@ close:'<path d="M6 6l12 12M18 6L6 18"/>',
 play:'<path d="M8 5.5l11 6.5-11 6.5z"/>',
 share:'<path d="M12 14V4M8.5 7.5L12 4l3.5 3.5M6 11h-.5A1.5 1.5 0 0 0 4 12.5v6A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 18.5 11H18"/>'
 };
-var M={'🏠':'home','🎙️':'mic','🎙':'mic','🤲':'dua','🤍':'heart','❤️':'heart!','🤝':'users','👤':'user','☀️':'sun','🌙':'moon','📲':'install','🌱':'sprout','🌿':'sprout','📌':'pin','🔢':'hash','🔤':'sort','🔊':'vol','⏮':'prev','⏭':'next','🔁':'repeat','🔗':'link','🔍':'search','★':'star','⭐':'star','🏆':'trophy','📖':'book','📜':'book','📚':'book','✨':'spark','🕊️':'spark','🏅':'medal','🥇':'medal','🥈':'medal','🥉':'medal','🎧':'phones','⏳':'hour','✅':'checkc','✓':'check','⚠️':'warn','🔄':'refresh','📿':'beads','🛠️':'tool','✈️':'plane','✕':'close','▶️':'play','⬆️':'share','🌟':'','✦':'','⚡':'','👇':''};
+var M={'⬇️':'download','⬇':'download','🏠':'home','🎙️':'mic','🎙':'mic','🤲':'dua','🤍':'heart','❤️':'heart!','🤝':'users','👤':'user','☀️':'sun','🌙':'moon','📲':'install','🌱':'sprout','🌿':'sprout','📌':'pin','🔢':'hash','🔤':'sort','🔊':'vol','⏮':'prev','⏭':'next','🔁':'repeat','🔗':'link','🔍':'search','★':'star','⭐':'star','🏆':'trophy','📖':'book','📜':'book','📚':'book','✨':'spark','🕊️':'spark','🏅':'medal','🥇':'medal','🥈':'medal','🥉':'medal','🎧':'phones','⏳':'hour','✅':'checkc','✓':'check','⚠️':'warn','🔄':'refresh','📿':'beads','🛠️':'tool','✈️':'plane','✕':'close','▶️':'play','⬆️':'share','🌟':'','✦':'','⚡':'','👇':''};
 var M2={};Object.keys(M).forEach(function(k){M2[k.replace(/\uFE0F/g,'')]=M[k]});M=M2;
 var keys=Object.keys(M).sort(function(a,b){return b.length-a.length}).map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')});
 var RE=new RegExp('(?:'+keys.join('|')+'|\\p{Extended_Pictographic})\\uFE0F?|\\uFE0F','gu');
@@ -7319,6 +7497,42 @@ html[data-theme="beige"] .top-app-header .brand-emblem{background:#13201b;border
 .tm-title .ui-ico,.tm-btn .ui-ico,.tm-opt .ui-ico{margin-inline-end:12px!important}
 .dp-head .ic,.empty-fav .ic{margin-inline:12px!important}
 label .ic,.filter-chip .ic{margin-inline-end:12px!important}
+
+/* v27: أزرار مشاركة وتحميل السورة + كارت «كمّل من حيث وقفت» */
+.player-wide-actions{display:flex!important;gap:10px;margin-top:10px}
+.player-wide-actions .wide-action-btn{flex:1 1 0;min-width:0}
+.pwa-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;overflow:hidden;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.pwa-btn .pwa-ic{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none}
+.pwa-btn .pwa-ic .ic{width:20px;height:20px;display:block}
+.pwa-btn .pwa-ic .ic svg{width:20px;height:20px;stroke-width:1.7;display:block}
+.pwa-btn .pwa-tx{font-size:13px;line-height:1.2;white-space:nowrap}
+.dl-btn .dl-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.10);opacity:0;transition:opacity .2s ease}
+.dl-btn[data-state="loading"] .dl-bar{opacity:1}
+.dl-btn .dl-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#10b981,#6ee7b7);transition:width .15s linear}
+.dl-btn[data-state="done"]{border-color:rgba(52,211,153,.70)!important;color:#a7f3d0!important;background:rgba(16,185,129,.16)!important}
+.dl-btn[data-state="error"]{border-color:rgba(244,63,94,.55)!important;color:#fda4af!important}
+html[data-theme="beige"] .dl-btn .dl-bar{background:rgba(97,118,95,.14)}
+html[data-theme="beige"] .dl-btn[data-state="done"]{border-color:#61765f!important;color:#3f5241!important;background:rgba(97,118,95,.14)!important}
+.resume-banner{display:none;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,rgba(16,185,129,.14),rgba(16,185,129,.05));border:1px solid rgba(52,211,153,.30);margin-bottom:14px}
+.resume-banner.visible{display:grid}
+.rb-ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(52,211,153,.15);color:#6ee7b7;flex:none}
+.rb-ic .ic,.rb-ic .ic svg{width:19px;height:19px;display:block}
+.rb-body{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rb-title{font-size:13px;font-weight:800;color:var(--text-main);line-height:1.2}
+.rb-sub{font-size:11.5px;color:var(--text-sub);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb-progress{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:2px}
+.rb-progress i{display:block;height:100%;width:0;background:#34d399;border-radius:3px;transition:width .3s ease}
+.rb-time{font-size:11.5px;color:#a7f3d0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.resume-banner .resume-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:12px;font-size:12.5px;font-weight:800;white-space:nowrap;width:auto}
+.resume-btn .rb-play-ic,.resume-btn .rb-play-ic .ic,.resume-btn .rb-play-ic .ic svg{width:14px;height:14px;display:block}
+.rb-x{width:26px;height:26px;padding:0;border:0;background:transparent;color:var(--text-sub);display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.rb-x .ic,.rb-x .ic svg{width:14px;height:14px;display:block}
+html[data-theme="beige"] .resume-banner{background:linear-gradient(180deg,rgba(97,118,95,.13),rgba(97,118,95,.05));border-color:rgba(97,118,95,.28)}
+html[data-theme="beige"] .rb-ic{background:rgba(97,118,95,.16);color:#4f6350}
+html[data-theme="beige"] .rb-time{color:#4f6350}
+html[data-theme="beige"] .rb-progress{background:rgba(97,118,95,.18)}
+html[data-theme="beige"] .rb-progress i{background:#61765f}
+@media (max-width:360px){.rb-ic{display:none}.resume-banner{grid-template-columns:minmax(0,1fr) auto}}
 </style>
 <script>
 /* ===== صفحة إحصائيات الاستماع: نفس مصادر الموقع، قراءة فقط ===== */
