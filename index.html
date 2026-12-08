@@ -791,6 +791,174 @@
       font-weight: bold;
     }
 
+    /* ===== قائمة مقاطع التلاوة ===== */
+    .tracks-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .tracks-trigger {
+      visibility: visible;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      text-align: right;
+      cursor: pointer;
+    }
+
+    .tracks-trigger:hover { border-color: rgba(52, 211, 153, 0.4); }
+
+    .tracks-trigger-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .tracks-trigger-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tracks-trigger-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tracks-chev {
+      flex: 0 0 auto;
+      font-size: 11px;
+      color: var(--text-sub);
+      transition: transform 0.15s ease;
+    }
+
+    .tracks-box.open .tracks-chev { transform: rotate(180deg); }
+
+    .tracks-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      left: 0;
+      z-index: 120;
+      background: var(--bg-card);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 14px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    .tracks-box.open .tracks-dropdown { display: block; }
+
+    .track-list {
+      max-height: 330px;
+      overflow-y: auto;
+      padding: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .track-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      text-align: right;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .track-row + .track-row { margin-top: 4px; }
+
+    .track-row:hover,
+    .track-row:focus-visible {
+      background: var(--bg-hover);
+      border-color: var(--border);
+    }
+
+    .track-row:active { background: var(--accent-soft); }
+
+    .track-row.selected {
+      background: var(--accent-soft);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .track-ord {
+      flex: 0 0 24px;
+      padding-top: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track-row.selected .track-ord { color: var(--emerald); }
+
+    .track-text {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .track-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .track-sub {
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--text-sub);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .track-play {
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--emerald);
+    }
+
+    .track-row.selected .track-play { background: var(--emerald); color: #06251b; }
+
+    .track-empty {
+      padding: 14px 10px;
+      font-size: 12px;
+      color: var(--text-sub);
+      text-align: center;
+    }
+
     /* ===== قسم سور وقراء مختارون بأسلوب الصورة ===== */
     .curated-section {
       margin-bottom: 18px;
@@ -2256,12 +2424,30 @@ html[data-theme="beige"] #musaf{background:#f3ece0}
         <label for="surahSelect">
           <span id="surahSelectLabel">📜 السورة</span>
         </label>
-        <div class="custom-select-search-wrap" id="surahSearchWrap" style="border:1px solid var(--border);border-radius:12px;margin-bottom:8px;">
-          <input type="text" id="surahSearchInput" class="custom-select-search" placeholder="اكتب اسم السورة أو رقمها..." autocomplete="off" />
-          <button type="button" id="surahSearchClear" class="custom-select-clear">مسح</button>
+        <div id="surahPlainWrap">
+          <div class="custom-select-search-wrap" id="surahSearchWrap" style="border:1px solid var(--border);border-radius:12px;margin-bottom:8px;">
+            <input type="text" id="surahSearchInput" class="custom-select-search" placeholder="اكتب اسم السورة أو رقمها..." autocomplete="off" />
+            <button type="button" id="surahSearchClear" class="custom-select-clear">مسح</button>
+          </div>
+          <div class="custom-select-list" id="surahSearchList" style="display:none;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;"></div>
+          <select id="surahSelect"></select>
         </div>
-        <div class="custom-select-list" id="surahSearchList" style="display:none;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;"></div>
-        <select id="surahSelect"></select>
+        <div class="tracks-box" id="tracksBox" hidden>
+          <button type="button" class="tracks-trigger" id="tracksTrigger" aria-haspopup="listbox" aria-expanded="false">
+            <span class="tracks-trigger-main">
+              <span class="tracks-trigger-title" id="tracksTriggerTitle">🎧 المقاطع</span>
+              <span class="tracks-trigger-sub" id="tracksTriggerSub"></span>
+            </span>
+            <span class="tracks-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="tracks-dropdown" id="tracksDropdown">
+            <div class="custom-select-search-wrap">
+              <input type="text" id="tracksSearch" class="custom-select-search" placeholder="اكتب اسم المقطع..." autocomplete="off" />
+              <button type="button" id="tracksClear" class="custom-select-clear">مسح</button>
+            </div>
+            <div class="track-list" id="tracksList" role="listbox" aria-label="مقاطع التلاوة"></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2899,6 +3085,7 @@ window.setMuteIcon = function (muted) {
               const tracks = [];
               ed.groups.forEach(g => g.tracks.forEach(t => tracks.push({
                 name: ed.groups.length > 1 ? g.name + " · " + t.name : t.name,
+                group: ed.groups.length > 1 ? g.name : "",
                 url: t.url
               })));
               return {
@@ -3503,12 +3690,14 @@ window.setMuteIcon = function (muted) {
         tr.forEach((t, i) => {
           const opt = document.createElement("option");
           opt.value = String(i + 1);
-          opt.textContent = `${i + 1}. ${t.name}`;
+          opt.textContent = t.name;
           surahSelect.appendChild(opt);
         });
         if (prevSurah >= 1 && prevSurah <= tr.length) surahSelect.value = String(prevSurah);
+        syncTracksMode(tr);
         return;
       }
+      syncTracksMode(null);
       const list = (availableSurahs && availableSurahs.length > 0)
         ? availableSurahs
         : Array.from({ length: 114 }, (_, i) => i + 1);
@@ -3521,6 +3710,185 @@ window.setMuteIcon = function (muted) {
       });
 
       if (list.includes(prevSurah)) surahSelect.value = prevSurah;
+    }
+
+    /* ===== اختيار مقطع من إصدار (بدل القائمة اللي بتطلع أزرار راديو) ===== */
+    var tracksWired = false;
+
+    /** يفصل اسم المقطع: سطر رئيسي قصير، وتحته السورة أو المدى */
+    function trackSplit(name, group) {
+      var n = String(name || "").replace(/\s+/g, " ").trim();
+      var g = String(group || "").replace(/\s+/g, " ").trim();
+      var pre = n.match(/^([^·]{2,40})\s·\s(.+)$/);
+      if (pre) { if (!g) g = pre[1].trim(); n = pre[2].trim(); }
+      if (n.indexOf("|") >= 0) {
+        var segs = n.split("|").map(function (x) { return x.trim(); }).filter(Boolean);
+        var timeRe = /ليلة|ليله|تراويح|تهجد|رمضان/;
+        var ti = -1;
+        for (var i = 0; i < segs.length; i++) { if (timeRe.test(segs[i])) { ti = i; break; } }
+        if (segs.length > 1 && ti >= 0) {
+          return { title: segs[ti], sub: segs.filter(function (_, j) { return j !== ti; }).join(" · ") };
+        }
+        if (segs.length > 1) return { title: segs[0], sub: segs.slice(1).join(" · ") };
+        if (segs.length === 1) n = segs[0];
+      }
+      var night = n.match(/(تراويح|تهجد|الشفع و ?الوتر|ليلة|ليله)/);
+      if (night && night.index > 0) {
+        return { title: n.slice(night.index).trim(), sub: n.slice(0, night.index).trim() };
+      }
+      var sm = n.match(/\s(من سور(?:ة|تي)(?=\s|$)[\s\S]*)$/);
+      if (sm) return { title: n.slice(0, sm.index).trim(), sub: sm[1].trim() };
+      if (g && g !== "السور" && g !== "السور المكتملة" && g !== "التراويح") return { title: n, sub: g };
+      return { title: n, sub: "" };
+    }
+
+    function tracksOfActive() {
+      try {
+        if (typeof activeReciter !== "undefined" && activeReciter && typeof isTracksReciter === "function" && isTracksReciter(activeReciter)) {
+          return activeReciter.tracks || null;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function playIcon() {
+      return '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    }
+
+    function renderTracksList() {
+      var box = document.getElementById("tracksList");
+      if (!box) return;
+      var tr = tracksOfActive();
+      box.innerHTML = "";
+      if (!tr || !tr.length) return;
+      var inp = document.getElementById("tracksSearch");
+      var q = inp ? inp.value.trim() : "";
+      var tokens = normalizeArabicForSearch(q).split(" ").filter(Boolean);
+      var cur = Number(surahSelect.value) || 1;
+      var shown = 0;
+      tr.forEach(function (t, i) {
+        var hay = normalizeArabicForSearch(t.name);
+        if (tokens.length && !tokens.every(function (k) { return hay.indexOf(k) >= 0; })) return;
+        shown++;
+        var parts = trackSplit(t.name, t.group);
+        var row = document.createElement("button");
+        row.type = "button";
+        row.className = "track-row" + (i + 1 === cur ? " selected" : "");
+        row.setAttribute("role", "option");
+        row.setAttribute("data-idx", String(i + 1));
+        row.setAttribute("aria-selected", i + 1 === cur ? "true" : "false");
+
+        var ord = document.createElement("span");
+        ord.className = "track-ord";
+        ord.textContent = String(i + 1);
+
+        var txt = document.createElement("span");
+        txt.className = "track-text";
+        var tt = document.createElement("span");
+        tt.className = "track-title";
+        tt.textContent = parts.title;
+        txt.appendChild(tt);
+        if (parts.sub) {
+          var sb = document.createElement("span");
+          sb.className = "track-sub";
+          sb.textContent = parts.sub;
+          txt.appendChild(sb);
+        }
+
+        var pl = document.createElement("span");
+        pl.className = "track-play";
+        pl.innerHTML = playIcon();
+
+        row.appendChild(ord);
+        row.appendChild(txt);
+        row.appendChild(pl);
+        row.addEventListener("click", function () {
+          surahSelect.value = String(i + 1);
+          surahSelect.dispatchEvent(new Event("change"));
+          var bx = document.getElementById("tracksBox");
+          if (bx) bx.classList.remove("open");
+          var tg = document.getElementById("tracksTrigger");
+          if (tg) tg.setAttribute("aria-expanded", "false");
+        });
+        box.appendChild(row);
+      });
+      if (!shown) {
+        var e = document.createElement("div");
+        e.className = "track-empty";
+        e.textContent = "لا يوجد مقطع بالاسم ده.";
+        box.appendChild(e);
+      }
+    }
+
+    function syncTracksTrigger() {
+      var tr = tracksOfActive();
+      var titleEl = document.getElementById("tracksTriggerTitle");
+      var subEl = document.getElementById("tracksTriggerSub");
+      if (!titleEl || !subEl) return;
+      if (!tr || !tr.length) { titleEl.textContent = "🎧 المقاطع"; subEl.textContent = ""; return; }
+      var idx = (Number(surahSelect.value) || 1) - 1;
+      if (idx < 0 || idx >= tr.length) idx = 0;
+      var parts = trackSplit(tr[idx].name, tr[idx].group);
+      titleEl.textContent = parts.title;
+      subEl.textContent = parts.sub || ("مقطع " + (idx + 1) + " من " + tr.length);
+    }
+
+    function syncTracksMode(tr) {
+      var plain = document.getElementById("surahPlainWrap");
+      var boxEl = document.getElementById("tracksBox");
+      if (!plain || !boxEl) return;
+      if (tr) {
+        plain.style.display = "none";
+        boxEl.hidden = false;
+      } else {
+        plain.style.display = "";
+        boxEl.hidden = true;
+        boxEl.classList.remove("open");
+      }
+      if (!tracksWired) {
+        tracksWired = true;
+        var trigger = document.getElementById("tracksTrigger");
+        var search = document.getElementById("tracksSearch");
+        var clear = document.getElementById("tracksClear");
+        if (trigger) {
+          trigger.addEventListener("click", function () {
+            var open = boxEl.classList.toggle("open");
+            trigger.setAttribute("aria-expanded", open ? "true" : "false");
+            if (open) {
+              renderTracksList();
+              var s = document.getElementById("tracksSearch");
+              if (s) s.focus();
+            }
+          });
+        }
+        if (search) search.addEventListener("input", renderTracksList);
+        if (clear) {
+          clear.addEventListener("click", function () {
+            if (search) search.value = "";
+            renderTracksList();
+          });
+        }
+        document.addEventListener("click", function (e) {
+          if (!boxEl.classList.contains("open")) return;
+          if (!boxEl.contains(e.target)) {
+            boxEl.classList.remove("open");
+            if (trigger) trigger.setAttribute("aria-expanded", "false");
+          }
+        });
+        surahSelect.addEventListener("change", function () {
+          syncTracksTrigger();
+          var cur = Number(surahSelect.value) || 1;
+          Array.prototype.forEach.call(document.querySelectorAll("#tracksList .track-row"), function (r) {
+            var on = Number(r.getAttribute("data-idx")) === cur;
+            r.classList.toggle("selected", on);
+            r.setAttribute("aria-selected", on ? "true" : "false");
+          });
+        });
+      }
+      if (tr) {
+        renderTracksList();
+        syncTracksTrigger();
+      }
     }
 
     function isSameReciter(a, b) {
@@ -4545,10 +4913,37 @@ function buildShareTrackUrl() {
     var r = typeof getSelectedReciter === "function" ? getSelectedReciter() : null;
     var s = Number(document.getElementById("surahSelect").value) || 0;
     if (!r || !s) return "";
-    return location.origin + location.pathname +
+    var base = location.origin + location.pathname;
+    var tr = (typeof trackOf === "function") ? trackOf(r, s) : null;
+    if (tr) {
+      return base +
+        "?reciter=" + encodeURIComponent(r.name) +
+        "&riwaya=" + encodeURIComponent(r.riwaya) +
+        "&track=" + s +
+        "&tname=" + encodeURIComponent(String(tr.name || "").replace(/\s+/g, " ").trim());
+    }
+    return base +
       "?reciter=" + encodeURIComponent(r.name) +
       "&riwaya=" + encodeURIComponent(r.riwaya) +
       "&surah=" + s;
+  } catch (e) { return ""; }
+}
+
+/** نص المشاركة للعنصر الشغال حالياً: مقطع/ليلة/دعاء باسمه، أو سورة لو القارئ سور */
+function buildShareText() {
+  try {
+    var r = getSelectedReciter();
+    var s = Number(document.getElementById("surahSelect").value) || 0;
+    if (!r || !s) return "";
+    var tr = (typeof trackOf === "function") ? trackOf(r, s) : null;
+    if (tr) {
+      var nm = String(tr.name || "").replace(/\s+/g, " ").trim();
+      var ed = r.editionLabel || r.riwaya || "";
+      return "🎧 " + nm + " — " + r.name + (ed ? " (" + ed + ")" : "") +
+        " | استمع من مكتبة التلاوات القرآنية";
+    }
+    return "🎧 سورة " + (surahNames[s - 1] || "") + " — " + r.name + " (" + r.riwaya + ")" +
+      " | استمع من مكتبة التلاوات القرآنية";
   } catch (e) { return ""; }
 }
 
@@ -4570,6 +4965,10 @@ function applySharedLinkFromUrl() {
     customReciterLabel.textContent = formatReciterLabel(r);
     renderReciters(allReciters, false);
     updateSurahDropdown(r.surahs);
+    var ti = Number(p.get("track")) || 0;
+    if (ti >= 1 && Array.prototype.some.call(surahSelect.options, function (o) { return Number(o.value) === ti; })) {
+      surahSelect.value = String(ti);
+    }
     if (sn >= 1 && sn <= 114) {
       var ok = Array.prototype.some.call(surahSelect.options, function (o) { return Number(o.value) === sn; });
       if (ok) surahSelect.value = String(sn);
@@ -4605,8 +5004,8 @@ document.getElementById("shareTrackBtn").addEventListener("click", async functio
   if (!url) return;
   var r = getSelectedReciter();
   var s = Number(document.getElementById("surahSelect").value) || 0;
-  if (window.__gcEvent) { try { window.__gcEvent("مشاركة: " + r.name + " - " + surahNames[s - 1]); } catch (e) {} }
-  var shareText = "🎧 سورة " + surahNames[s - 1] + " — " + r.name + " (" + r.riwaya + ") | استمع من مكتبة التلاوات القرآنية";
+  var shareText = buildShareText();
+  if (window.__gcEvent) { try { window.__gcEvent("مشاركة: " + shareText.replace(" | استمع من مكتبة التلاوات القرآنية", "")); } catch (e) {} }
   if (navigator.share) {
     try { await navigator.share({ title: "مكتبة التلاوات القرآنية الشاملة", text: shareText, url: url }); return; } catch (err) {}
   }
