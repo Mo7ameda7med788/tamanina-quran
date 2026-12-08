@@ -2169,6 +2169,23 @@ html[data-theme="beige"] #musaf{background:#f3ece0}
       <input type="text" id="unifiedSearchInput" class="unified-search-input" placeholder="ابحث باسم القارئ أو الصديق..." autocomplete="off" />
     </div>
 
+    <!-- قراء انضموا إلى طمأنينة -->
+    <style>
+      #joinedWrap{margin:12px 0 6px;padding:14px 14px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:18px}
+      #joinedWrap[hidden]{display:none}
+      .joined-head{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--gold-bright);font-size:15px;margin-bottom:10px}
+      .joined-head .count-pill{margin-inline-start:auto;background:var(--gold-soft);color:var(--gold-bright);border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800}
+      .joined-list{display:flex;flex-wrap:wrap;gap:8px}
+      .joined-chip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 13px;border-radius:14px;background:var(--bg-surface);border:1px solid var(--border);cursor:pointer;text-align:start;font-family:inherit;color:inherit;transition:background .15s,border-color .15s}
+      .joined-chip:hover,.joined-chip:focus-visible{background:var(--bg-hover);border-color:var(--gold);outline:none}
+      .joined-nm{font-size:13px;font-weight:800}
+      .joined-rw{font-size:10.5px;opacity:.65}
+    </style>
+    <div data-p="home rec fr" id="joinedWrap" hidden>
+      <div class="joined-head"><span>✨ قراء انضموا إلى طمأنينة</span><span class="count-pill" id="joinedCount">0</span></div>
+      <div class="joined-list" id="joinedList"></div>
+    </div>
+
     <div class="quick-filters" id="quickFilters">
       <button type="button" class="filter-chip active" data-filter="all">● الكل</button>
       <button type="button" class="filter-chip" data-filter="friends">🤝 أصدقاء المنصة</button>
@@ -8269,6 +8286,54 @@ window.__musafGo=function(p){var mu=document.getElementById("musaf");if(!mu)retu
       try { localStorage.setItem(KEY, "1"); } catch (err) {}
     });
   } catch (e) {}
+})();
+</script>
+
+<script>
+/* قراء انضموا إلى طمأنينة — بتتغذّى من نفس مصفوفة extraCuratedReciters،
+   فأي قارئ يتضاف هناك بيظهر هنا لوحده من غير أي تعديل تاني */
+(function () {
+  function pick(r) {
+    try {
+      var p = new URLSearchParams(location.search);
+      p.set("reciter", r.name);
+      if (r.riwaya) p.set("riwaya", r.riwaya);
+      history.replaceState(null, "", location.pathname + "?" + p.toString());
+      if (typeof applySharedLinkFromUrl === "function") applySharedLinkFromUrl();
+    } catch (e) {}
+  }
+  function render() {
+    var wrap = document.getElementById("joinedWrap");
+    var list = document.getElementById("joinedList");
+    var cnt = document.getElementById("joinedCount");
+    if (!wrap || !list) return;
+    var src = [];
+    try { src = (typeof extraCuratedReciters !== "undefined" && extraCuratedReciters) || []; } catch (e) { src = []; }
+    if (!src.length) { wrap.hidden = true; return; }
+    var items = src.slice(0, 8);
+    list.textContent = "";
+    items.forEach(function (r) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "joined-chip";
+      var nm = document.createElement("span");
+      nm.className = "joined-nm";
+      nm.textContent = r.name || "";
+      var rw = document.createElement("span");
+      rw.className = "joined-rw";
+      rw.textContent = r.riwaya || "";
+      b.appendChild(nm);
+      if (r.riwaya) b.appendChild(rw);
+      b.addEventListener("click", function () { pick(r); });
+      list.appendChild(b);
+    });
+    if (cnt) cnt.textContent = String(items.length);
+    wrap.hidden = false;
+  }
+  document.addEventListener("DOMContentLoaded", render);
+  setTimeout(render, 600);
+  setTimeout(render, 1800);
+  setTimeout(render, 3500);
 })();
 </script>
 </body>
