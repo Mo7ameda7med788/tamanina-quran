@@ -1,8 +1,8 @@
 {
-  "versionCode": 88,
-  "versionName": "6.24-beta8",
+  "versionCode": 89,
+  "versionName": "6.24-beta9",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
   "size": 8665365,
-  "sha256": "1a0ea2cdb6c056f3c86f71278f5b9f4007c015607286bbd4aababc62cab9e4ae",
-  "notes": "تحديث ذاتي: بينزّل النسخة الجديدة لوحده ويفتح شاشة التثبيت · شاشة تجميد ببانر شبه شفاف لحد ما يتثبت · ومعاه كل اللي في 87: مزامنة تلقائية وخريطة أسماء موحّدة"
+  "sha256": "6068bf5190fc52eddebbe191b6fd3e7d2b7ed7c85ff3a95262c33f81915cef8d",
+  "notes": "تحديث ذاتي مع شاشة تجميد وبانر «حدّث الآن لمواصلة الاستماع» · لو النت قطع التطبيق بيفتح عادي · ومعاه كل اللي في 88"
 }
