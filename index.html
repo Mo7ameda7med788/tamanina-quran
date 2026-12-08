@@ -3474,6 +3474,8 @@ window.setMuteIcon = function (muted) {
       const tr = (typeof activeReciter !== "undefined" && isTracksReciter(activeReciter)) ? activeReciter.tracks : null;
       const slbl = document.getElementById("surahSelectLabel");
       if (slbl) slbl.textContent = tr ? `🎧 المقاطع (${tr.length})` : "📜 السورة";
+      const sinp = document.getElementById("surahSearchInput");
+      if (sinp) sinp.placeholder = tr ? "اكتب اسم المقطع..." : "اكتب اسم السورة أو رقمها...";
       if (tr) {
         tr.forEach((t, i) => {
           const opt = document.createElement("option");
