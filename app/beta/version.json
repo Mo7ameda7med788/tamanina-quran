@@ -1,1 +1,8 @@
-{"versionCode": 82, "versionName": "6.24-beta2", "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk", "size": 8657103, "sha256": "85e6e71a22fff8d64c884ba9406be90a35bc30a0cb259b9ea918de379d3a30ad", "notes": "مسافات الكروت بقت موحّدة في شاشة الإحصائيات وصفحة الإعدادات · نفس إصلاحات 81: كارت الشهر ثابت، المقاطع مش بتتحسب سور، لينك المشاركة بيبعت اسم المقطع"}
+{
+  "versionCode": 84,
+  "versionName": "6.24-beta4",
+  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
+  "size": 8657103,
+  "sha256": "02c8bba707ccb19347e033db8718163a241e2fa0f636049033a64a1dd01698b3",
+  "notes": "دوسة على شاشة البداية بتوقف صوت الترحيب فورًا وتفتح التطبيق على طول (من غير دوسة بيكمّل زي ما هو) · تظبيط ارتفاع الديالوجات والـ bottom sheets عشان الأزرار تبان كاملة"
+}
