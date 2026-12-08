@@ -1,8 +1,8 @@
 {
-  "versionCode": 90,
-  "versionName": "6.24-beta10",
+  "versionCode": 91,
+  "versionName": "6.24-beta11",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
   "size": 8665365,
-  "sha256": "50713ce058325b83fdff49c0274d51255b84da9491ba7dbddfc7784e083f5db8",
-  "notes": "نص البانر ثابت «حدّث الآن لمواصلة الاستماع» وحالة التحميل/النت في سطر أصغر تحته · كارت التحديث القديم اتشال خالص وقت البانر الإجباري"
+  "sha256": "d1aab21cb50daac685d1084d485438d040134ee43714054e7d2bad6a392b5625",
+  "notes": "قائمة القراء بقت من كتالوج الموقع (reciters-catalog.json) — أي قارئ جديد ينزل هناك يظهر هنا أوتوماتيك · ومعاها تصليح البانر: نص ثابت «حدّث الآن لمواصلة الاستماع» وحالة التحميل تحته"
 }
