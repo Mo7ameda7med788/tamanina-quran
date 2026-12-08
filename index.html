@@ -2061,16 +2061,6 @@ html[data-theme="beige"] #musaf{background:#f3ece0}
         <button type="button" id="logoutBtn" class="mini-btn secondary" style="display:none;">خروج</button>
       </div>
 
-    <div class="resume-banner" id="resumeBanner">
-      <span class="rb-ic" data-ico="book"></span>
-      <span class="rb-body">
-        <b class="rb-title">كمّل من حيث وقفت</b>
-        <span id="resumeText" class="rb-sub">آخر ما استمعت إليه محفوظ وجاهز للمتابعة.</span>
-        <span class="rb-progress"><i id="resumeBar"></i></span>
-      </span>
-      <button type="button" id="resumePlayBtn" class="resume-btn"><span class="rb-play-ic" data-ico="play"></span><span>كمّل</span></button>
-    </div>
-
     <button type="button" class="dl-card" id="dlCard" hidden>
       <span class="dlc-ic" data-ico="download"></span>
       <span class="dlc-body">
@@ -2845,7 +2835,6 @@ window.setMuteIcon = function (muted) {
     let currentCandidateUrls = [];
     let currentCandidateIndex = 0;
     let currentSpotlightIndex = -1;
-    let pendingResumeData = null;
     let activeFilter = "all";
     let activePeriod = "day";
     let sleepTimerId = null;
@@ -2864,9 +2853,6 @@ window.setMuteIcon = function (muted) {
     const loginPanel = document.getElementById("loginPanel");
     const usernameInput = document.getElementById("usernameInput");
     const saveLoginBtn = document.getElementById("saveLoginBtn");
-    const resumeBanner = document.getElementById("resumeBanner");
-    const resumeText = document.getElementById("resumeText");
-    const resumePlayBtn = document.getElementById("resumePlayBtn");
     const spotlightBadge = document.getElementById("spotlightBadge");
     const spotlightText = document.getElementById("spotlightText");
     const spotlightNote = document.getElementById("spotlightNote");
@@ -3260,24 +3246,6 @@ window.setMuteIcon = function (muted) {
       }));
     }
 
-    function checkLastPlayedBanner() {
-      try {
-        const data = JSON.parse(localStorage.getItem(STORAGE_KEYS.LAST) || "null");
-        if (!data || !data.url) return;
-        pendingResumeData = data;
-        const secs = Math.max(0, Math.floor(data.seconds || 0));
-        resumeText.textContent = "سورة " + data.surahName + " · " + formatTime(secs);
-        resumeBanner.title = "سورة " + data.surahName + " — " + data.reciterName;
-        const bar = document.getElementById("resumeBar");
-        if (bar) {
-          const dur = Number(data.duration) || 0;
-          bar.style.width = dur > 0 ? Math.min(100, Math.max(2, Math.round((secs / dur) * 100))) + "%" : "0%";
-        }
-        let hidden = false;
-        try { hidden = sessionStorage.getItem("tamanina_resume_hidden") === "1"; } catch (e) {}
-        if (!hidden) resumeBanner.classList.add("visible");
-      } catch (e) {}
-    }
     function resetListenProgressForTrack() {
       accumulatedListenSeconds = 0;
       lastTickTime = Date.now();
@@ -3738,12 +3706,6 @@ window.setMuteIcon = function (muted) {
       localStorage.removeItem(STORAGE_KEYS.USER);
       renderUserUI();
       try { if (typeof window.__tamSignOut === "function") window.__tamSignOut({ quiet: true }); } catch (e) {}
-    });
-
-    resumePlayBtn.addEventListener("click", () => {
-      if (!pendingResumeData) return;
-      resumeBanner.classList.remove("visible");
-      playSpecificTrack(pendingResumeData, pendingResumeData.seconds || 0);
     });
 
 
@@ -4314,7 +4276,6 @@ ${shareUrl}`);
     applyBackgroundImage();
     setupPwaSupport();
     renderUserUI();
-    checkLastPlayedBanner();
     showRandomSpotlight();
     renderTopListened("day");
     updateMediaSessionArtwork();
