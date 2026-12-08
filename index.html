@@ -3110,10 +3110,15 @@ window.setMuteIcon = function (muted) {
             });
             allReciters = sortRecitersAlphabetically(allReciters);
             applyFiltersAndSearch();
+            window.__tamEditionsReady = true;
+            try { if (window.__tamSharePending) applySharedLinkFromUrl(); } catch (e) {}
           };
           apply();
         })
-        .catch(() => {});
+        .catch(() => {
+          window.__tamEditionsReady = true;
+          try { if (window.__tamSharePending) applySharedLinkFromUrl(); } catch (e) {}
+        });
     })();
     let filteredReciters = [];
     let activeReciter = null;
@@ -3208,7 +3213,7 @@ window.setMuteIcon = function (muted) {
       try {
         if (!("mediaSession" in navigator) || typeof MediaMetadata === "undefined") return;
         const meta = typeof getCurrentTrackMeta === "function" ? getCurrentTrackMeta() : null;
-        const title = meta ? `سورة ${meta.surahName}` : (nowPlaying.textContent || "مكتبة التلاوات القرآنية");
+        const title = meta ? (meta.isTrack ? meta.surahName : `سورة ${meta.surahName}`) : (nowPlaying.textContent || "مكتبة التلاوات القرآنية");
         const artist = meta ? `${meta.reciterName} — ${meta.riwaya}` : "المكتبة الصوتية الشاملة للقرآن الكريم";
         navigator.mediaSession.metadata = new MediaMetadata({
           title,
@@ -3837,6 +3842,10 @@ window.setMuteIcon = function (muted) {
       var plain = document.getElementById("surahPlainWrap");
       var boxEl = document.getElementById("tracksBox");
       if (!plain || !boxEl) return;
+      try {
+        var stx = document.querySelector("#shareTrackBtn .pwa-tx");
+        if (stx) stx.textContent = tr ? "مشاركة المقطع" : "مشاركة السورة";
+      } catch (e) {}
       if (tr) {
         plain.style.display = "none";
         boxEl.hidden = false;
@@ -4539,9 +4548,10 @@ window.setMuteIcon = function (muted) {
         btn.title = "اضغط لو عايز تمسح التحميل";
       } else {
         btn.dataset.state = "idle";
-        if (tx) tx.textContent = "تحميل السورة";
+        var isTr = (typeof activeReciter !== "undefined") && isTracksReciter(activeReciter);
+        if (tx) tx.textContent = isTr ? "تحميل المقطع" : "تحميل السورة";
         dlIcon(ic, "download");
-        btn.title = "تحميل السورة والاستماع لها من غير نت";
+        btn.title = isTr ? "تحميل المقطع والاستماع له من غير نت" : "تحميل السورة والاستماع لها من غير نت";
       }
     }
     function renderDownloadBtn() {
@@ -4952,11 +4962,42 @@ function applySharedLinkFromUrl() {
     var p = new URLSearchParams(location.search);
     var rn = p.get("reciter");
     if (!rn) return;
+    /* إصدارات رمضان بتتحمّل بعد قائمة القراء — نستنى لحد ما توصل قبل ما نطابق */
+    if (!window.__tamEditionsReady) { window.__tamSharePending = true; return; }
+    window.__tamSharePending = false;
     var rw = p.get("riwaya") || "";
+    var tname = p.get("tname") || "";
+    var ti = Number(p.get("track")) || 0;
     var sn = Number(p.get("surah")) || 0;
     var norm = normalizeArabicForSearch;
-    var r = allReciters.find(function (x) { return norm(x.name) === norm(rn) && (!rw || norm(x.riwaya) === norm(rw)); })
-         || allReciters.find(function (x) { return norm(x.name) === norm(rn); });
+    function nm(x) { return norm(String(x == null ? "" : x)); }
+    var r = null;
+    if (rw) {
+      r = allReciters.find(function (x) { return nm(x.name) === nm(rn) && nm(x.riwaya) === nm(rw); });
+    }
+    /* إصدارات رمضان مش في القائمة الرئيسية — جوه hub «تلاوات رمضان».
+       روابط التطبيق بتكتب اسم الإصدار في خانة القارئ: «ياسر الدوسري — رمضان 1434 هـ»،
+       وروابط الموقع بتكتب الاسم لوحده والرواية = الإصدار. */
+    if (!r) {
+      var base = rn, label = rw;
+      if (rn.indexOf("—") >= 0) {
+        var cut = rn.lastIndexOf("—");
+        base = rn.slice(0, cut).trim();
+        label = rn.slice(cut + 1).trim();
+      }
+      if (label) {
+        for (var hi = 0; hi < allReciters.length && !r; hi++) {
+          var hub = allReciters[hi];
+          if (!hub.editions) continue;
+          for (var ei = 0; ei < hub.editions.length && !r; ei++) {
+            var ed = hub.editions[ei];
+            if (nm(ed.name) !== nm(base)) continue;
+            if (nm(ed.riwaya) === nm(label) || nm(ed.editionLabel || "") === nm(label)) r = ed;
+          }
+        }
+      }
+    }
+    if (!r) r = allReciters.find(function (x) { return nm(x.name) === nm(rn); });
     if (!r) {
       statusText.textContent = "⚠️ القارئ الموجود في الرابط غير متوفر حالياً.";
       return;
@@ -4965,13 +5006,59 @@ function applySharedLinkFromUrl() {
     customReciterLabel.textContent = formatReciterLabel(r);
     renderReciters(allReciters, false);
     updateSurahDropdown(r.surahs);
-    var ti = Number(p.get("track")) || 0;
-    if (ti >= 1 && Array.prototype.some.call(surahSelect.options, function (o) { return Number(o.value) === ti; })) {
-      surahSelect.value = String(ti);
+    var tracks = isTracksReciter(r) ? (r.tracks || []) : null;
+    var picked = 0;
+    if (tracks) {
+      if (ti >= 1 && ti <= tracks.length) picked = ti;
+      if (!picked) {
+        /* في روابط التطبيق اسم المقطع بييجي في riwaya، وفي روابط الموقع في tname */
+        var want = tname || rw;
+        if (want && nm(want)) {
+          var k = -1;
+          for (var i = 0; i < tracks.length && k < 0; i++) {
+            if (nm(tracks[i].name) === nm(want)) k = i;
+          }
+          if (k < 0) {
+            var b = nm(want);
+            for (var j2 = 0; j2 < tracks.length && k < 0; j2++) {
+              var a2 = nm(tracks[j2].name);
+              if (a2 && (a2.indexOf(b) >= 0 || b.indexOf(a2) >= 0)) k = j2;
+            }
+          }
+          if (k >= 0) picked = k + 1;
+        }
+      }
+      if (picked) surahSelect.value = String(picked);
+    } else {
+      if (ti >= 1 && Array.prototype.some.call(surahSelect.options, function (o) { return Number(o.value) === ti; })) {
+        surahSelect.value = String(ti);
+      }
+      if (sn >= 1 && sn <= 114) {
+        var ok = Array.prototype.some.call(surahSelect.options, function (o) { return Number(o.value) === sn; });
+        if (ok) surahSelect.value = String(sn);
+      }
     }
-    if (sn >= 1 && sn <= 114) {
-      var ok = Array.prototype.some.call(surahSelect.options, function (o) { return Number(o.value) === sn; });
-      if (ok) surahSelect.value = String(sn);
+    /* مقطع إصدار من غير تحديد: ما نشغّلش سورة غلط بدل المقطع */
+    if (tracks && !picked) {
+      statusText.textContent = "🎧 الرابط مش محدد مقطع معيّن — اختار المقطع من قائمة المقاطع.";
+      try {
+        nowPlaying.textContent = r.editionLabel || r.riwaya || "إصدار";
+        reciterSubline.textContent = "القارئ: " + r.name;
+        riwayaInfo.textContent = r.editionLabel || r.riwaya || "";
+        surahNumberInfo.textContent = "🎧 اختر مقطع";
+        try { audioPlayer.pause(); } catch (e) {}
+        try { audioPlayer.removeAttribute("src"); audioPlayer.load(); } catch (e) {}
+      } catch (e) {}
+      try {
+        var boxEl = document.getElementById("tracksBox");
+        if (boxEl) {
+          boxEl.classList.add("open");
+          var trig = document.getElementById("tracksTrigger");
+          if (trig) trig.setAttribute("aria-expanded", "true");
+          if (typeof renderTracksList === "function") renderTracksList();
+        }
+      } catch (e) {}
+      return;
     }
     loadTrack(false);
     setTimeout(function () {
