@@ -2411,6 +2411,19 @@ html[data-theme="beige"] #musaf{background:#f3ece0}
   </div>
 
   <!-- شريط التنقل السفلي -->
+  <div class="rp-wrap" id="reciterPick" role="dialog" aria-modal="true" aria-label="اختيار القارئ">
+    <div class="rp-back" id="rpBack"></div>
+    <div class="rp-sheet">
+      <div class="rp-head">
+        <b>اختر القارئ</b>
+        <span class="rp-sub" id="rpNow"></span>
+        <button type="button" class="rp-x" id="rpClose" aria-label="إغلاق"><span data-ico="close"></span></button>
+      </div>
+      <input type="text" id="rpSearch" class="rp-search" placeholder="ابحث باسم القارئ أو الرواية..." autocomplete="off" />
+      <div class="rp-list" id="rpList"></div>
+    </div>
+  </div>
+
   <nav class="bottom-nav" id="bottomNav" aria-label="التنقل السريع">
     <button type="button" class="bottom-nav-btn active" data-nav="home">
       <span class="bottom-nav-ic" data-ico="home"></span>
@@ -3740,12 +3753,90 @@ window.setMuteIcon = function (muted) {
       if (idx === -1 && window.__gcEvent) { try { window.__gcEvent("محفوظة: " + meta.reciterName + " - " + meta.surahName); } catch (e) {} }
     });
 
+
+    /* ===== v27: اختيار القارئ من شاشة التشغيل ===== */
+    const reciterPick = document.getElementById("reciterPick");
+    const rpList = document.getElementById("rpList");
+    const rpSearch = document.getElementById("rpSearch");
+    const rpNow = document.getElementById("rpNow");
+    function renderReciterPicker() {
+      if (!rpList) return;
+      const q = normalizeArabicForSearch(rpSearch ? rpSearch.value : "");
+      const cur = getSelectedReciter();
+      const items = allReciters.filter(function (r) {
+        if (!q) return true;
+        return normalizeArabicForSearch(r.name + " " + r.riwaya).indexOf(q) >= 0;
+      }).slice(0, 250);
+      rpList.innerHTML = "";
+      if (!items.length) {
+        const e = document.createElement("div");
+        e.className = "rp-empty";
+        e.textContent = "مفيش قارئ بالاسم ده.";
+        rpList.appendChild(e);
+        return;
+      }
+      items.forEach(function (r) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "rp-item" + (cur && r.name === cur.name && r.riwaya === cur.riwaya ? " on" : "");
+        const n = document.createElement("span");
+        n.className = "rp-n";
+        n.textContent = r.name;
+        const w = document.createElement("span");
+        w.className = "rp-r";
+        w.textContent = r.riwaya;
+        b.appendChild(n);
+        b.appendChild(w);
+        b.addEventListener("click", function () { pickReciter(r); });
+        rpList.appendChild(b);
+      });
+    }
+    function openReciterPicker() {
+      if (!reciterPick) return;
+      const cur = getSelectedReciter();
+      if (rpNow) rpNow.textContent = cur ? (cur.name + " — " + cur.riwaya) : "";
+      if (rpSearch) rpSearch.value = "";
+      renderReciterPicker();
+      reciterPick.classList.add("open");
+    }
+    function closeReciterPicker() {
+      if (reciterPick) reciterPick.classList.remove("open");
+    }
+    function pickReciter(r) {
+      if (!r) return;
+      const wanted = Number(surahSelect.value) || 1;
+      activeReciter = r;
+      customReciterLabel.textContent = formatReciterLabel(r);
+      renderReciters(allReciters, false);
+      updateSurahDropdown(r.surahs);
+      const has = Array.prototype.some.call(surahSelect.options, function (o) { return Number(o.value) === wanted; });
+      if (has) surahSelect.value = String(wanted);
+      closeReciterPicker();
+      loadTrack(true);
+      if (window.__gcEvent) { try { window.__gcEvent("تغيير القارئ: " + r.name); } catch (e) {} }
+    }
+    if (reciterSubline) reciterSubline.addEventListener("click", function (e) { e.stopPropagation(); openReciterPicker(); });
+    if (rpSearch) rpSearch.addEventListener("input", renderReciterPicker);
+    const rpCloseBtn = document.getElementById("rpClose");
+    if (rpCloseBtn) rpCloseBtn.addEventListener("click", closeReciterPicker);
+    const rpBackBtn = document.getElementById("rpBack");
+    if (rpBackBtn) rpBackBtn.addEventListener("click", closeReciterPicker);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeReciterPicker(); });
+
     /* ===== v27: تحميل السورة للاستماع من غير نت ===== */
     const DL_CACHE = "tamanina-audio-v1";
     const DL_INDEX = "tamanina_downloads_v1";
     const DL_MAX = 10;
     let dlBusy = false;
     let audioSrcToken = 0;
+    let dlController = null;
+    let dlLastTick = 0;
+    let dlWatchdog = null;
+    let dlCancelReason = "";
+    function dlCancel(reason) {
+      dlCancelReason = reason || "user";
+      if (dlController) { try { dlController.abort(); } catch (e) {} }
+    }
 
     function dlIndexRead() {
       try { return JSON.parse(localStorage.getItem(DL_INDEX) || "{}") || {}; } catch (e) { return {}; }
@@ -3835,13 +3926,22 @@ window.setMuteIcon = function (muted) {
         return;
       }
       dlBusy = true;
+      dlCancelReason = "";
+      dlController = new AbortController();
+      dlLastTick = Date.now();
+      clearInterval(dlWatchdog);
+      dlWatchdog = setInterval(function () {
+        if (!dlBusy) { clearInterval(dlWatchdog); return; }
+        if (Date.now() - dlLastTick > 25000) dlCancel("timeout");
+      }, 4000);
       btn.dataset.state = "loading";
-      dlIcon(btn.querySelector(".pwa-ic"), "download");
-      if (tx) tx.textContent = "بيتحمل…";
+      dlIcon(btn.querySelector(".pwa-ic"), "close");
+      if (tx) tx.textContent = "إلغاء";
       if (bar) bar.style.width = "3%";
-      statusText.textContent = "⏳ بنحمّل السورة على جهازك…";
+      btn.title = "اضغط لإلغاء التحميل";
+      statusText.textContent = "⏳ بنحمّل السورة على جهازك… اضغط الزرار لو عايز تلغي.";
       try {
-        const res = await fetch(url, { mode: "cors", cache: "no-store" });
+        const res = await fetch(url, { mode: "cors", cache: "no-store", signal: dlController.signal });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const total = Number(res.headers.get("content-length")) || 0;
         let received = 0;
@@ -3854,8 +3954,9 @@ window.setMuteIcon = function (muted) {
                 reader.read().then(function (chunk) {
                   if (chunk.done) { controller.close(); return; }
                   received += chunk.value.length;
+                  dlLastTick = Date.now();
                   const pct = total ? Math.min(99, Math.round((received / total) * 100)) : 0;
-                  if (pct && tx) tx.textContent = "بيتحمل… " + pct + "%";
+                  if (pct && tx) tx.textContent = "إلغاء · " + pct + "%";
                   if (bar) bar.style.width = (pct || 3) + "%";
                   controller.enqueue(chunk.value);
                   pump();
@@ -3867,6 +3968,7 @@ window.setMuteIcon = function (muted) {
         }
         const cache = await caches.open(DL_CACHE);
         await cache.put(url, new Response(body, { headers: { "Content-Type": "audio/mpeg" } }));
+        clearInterval(dlWatchdog);
         const idx = dlIndexRead();
         idx[meta.id] = { url: url, surah: meta.surahName, reciter: meta.reciterName, at: Date.now() };
         dlIndexWrite(idx);
@@ -3875,21 +3977,39 @@ window.setMuteIcon = function (muted) {
         renderDownloadBtn();
         statusText.textContent = "✅ اتحمّلت — تقدر تسمعها من غير نت. اضغط الزرار تاني لو عايز تمسحها.";
       } catch (err) {
+        clearInterval(dlWatchdog);
         dlBusy = false;
-        let opened = false;
-        try { opened = !!window.open(url, "_blank", "noopener"); } catch (e) { opened = false; }
-        btn.dataset.state = "error";
-        if (tx) tx.textContent = opened ? "اتفتح في تاب" : "تعذّر التحميل";
+        try { const c = await caches.open(DL_CACHE); await c.delete(url); } catch (e) {}
         if (bar) bar.style.width = "0%";
-        statusText.textContent = opened
-          ? "↗️ المصدر ده مش بيسمح بالتحميل جوه الموقع — فتحناه في تاب جديد عشان تنزّله."
-          : "⚠️ التحميل مكملش. اتأكد من النت وجرّب تاني.";
-        setTimeout(renderDownloadBtn, 2600);
+        if (dlCancelReason === "user") {
+          renderDownloadBtn();
+          statusText.textContent = "✋ اتلغى التحميل، ومفيش أي جزء ناقص اتحفظ.";
+        } else if (dlCancelReason === "timeout") {
+          btn.dataset.state = "error";
+          if (tx) tx.textContent = "التحميل وقف";
+          statusText.textContent = "⚠️ التحميل وقف في النص. اتأكد من النت وجرّب تاني.";
+          setTimeout(renderDownloadBtn, 2600);
+        } else if (!navigator.onLine) {
+          btn.dataset.state = "error";
+          if (tx) tx.textContent = "النت قطع";
+          statusText.textContent = "⚠️ النت قطع والتحميل مكملش. جرّب تاني لما يرجع.";
+          setTimeout(renderDownloadBtn, 2600);
+        } else {
+          let opened = false;
+          try { opened = !!window.open(url, "_blank", "noopener"); } catch (e) { opened = false; }
+          btn.dataset.state = "error";
+          if (tx) tx.textContent = opened ? "اتفتح في تاب" : "تعذّر التحميل";
+          statusText.textContent = opened
+            ? "↗️ المصدر ده مش بيسمح بالتحميل جوه الموقع — فتحناه في تاب جديد عشان تنزّله."
+            : "⚠️ التحميل مكملش. اتأكد من النت وجرّب تاني.";
+          setTimeout(renderDownloadBtn, 2600);
+        }
       }
     }
     downloadBtn.addEventListener("click", () => {
+      if (dlBusy) { dlCancel("user"); return; }
       const meta = getCurrentTrackMeta();
-      if (!meta || dlBusy) return;
+      if (!meta) return;
       const url = dlTrackUrl(meta);
       if (!url) return;
       if (!("caches" in window)) { dlStart(meta); return; }
@@ -7537,6 +7657,32 @@ html[data-theme="beige"] .rb-time{color:#4f6350}
 html[data-theme="beige"] .rb-progress{background:rgba(97,118,95,.18)}
 html[data-theme="beige"] .rb-progress i{background:#61765f}
 @media (max-width:360px){.rb-ic{display:none}.resume-banner{grid-template-columns:minmax(0,1fr) auto}}
+
+/* v27: اختيار القارئ من شاشة التشغيل */
+#reciterSubline{cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+#reciterSubline::after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.6;flex:none}
+.rp-wrap{position:fixed;inset:0;z-index:200;display:none}
+.rp-wrap.open{display:block}
+.rp-back{position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
+.rp-sheet{position:absolute;left:0;right:0;bottom:0;max-height:76vh;display:flex;flex-direction:column;background:#0b1d18;border:1px solid rgba(52,211,153,.22);border-radius:20px 20px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.5);animation:rpUp .22s ease}
+@keyframes rpUp{from{transform:translateY(16px);opacity:.5}to{transform:none;opacity:1}}
+.rp-head{display:flex;align-items:center;gap:10px;padding-bottom:10px}
+.rp-head b{font-size:14.5px;color:var(--text-main);white-space:nowrap}
+.rp-sub{font-size:11.5px;color:var(--text-sub);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-x{width:32px;height:32px;border:1px solid var(--border);background:transparent;color:var(--text-sub);border-radius:50%;display:grid;place-items:center;flex:none;cursor:pointer}
+.rp-x .ic,.rp-x .ic svg{width:14px;height:14px;display:block}
+.rp-search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text-main);font-size:13px;font-family:inherit;box-sizing:border-box}
+.rp-list{overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:10px;display:flex;flex-direction:column;gap:2px}
+.rp-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 10px;background:transparent;border:0;border-radius:11px;color:var(--text-main);text-align:right;font-family:inherit;cursor:pointer}
+.rp-item .rp-n{font-size:13.5px;font-weight:700}
+.rp-item .rp-r{font-size:11px;color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
+.rp-item.on{background:rgba(52,211,153,.15)}
+.rp-item:active{background:rgba(52,211,153,.10)}
+.rp-empty{padding:18px;text-align:center;color:var(--text-sub);font-size:12.5px}
+html[data-theme="beige"] .rp-sheet{background:#fbfaf4;border-color:rgba(97,118,95,.25)}
+html[data-theme="beige"] .rp-item.on{background:rgba(97,118,95,.15)}
+html[data-theme="beige"] .rp-search{background:#fff;border-color:#dcd7c4;color:#1f2620}
+html[data-theme="beige"] .rp-x{border-color:#dcd7c4;color:#5a6457}
 </style>
 <script>
 /* ===== صفحة إحصائيات الاستماع: نفس مصادر الموقع، قراءة فقط ===== */
