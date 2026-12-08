@@ -1,8 +1,8 @@
 {
-  "versionCode": 89,
-  "versionName": "6.24-beta9",
+  "versionCode": 90,
+  "versionName": "6.24-beta10",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
   "size": 8665365,
-  "sha256": "6068bf5190fc52eddebbe191b6fd3e7d2b7ed7c85ff3a95262c33f81915cef8d",
-  "notes": "تحديث ذاتي مع شاشة تجميد وبانر «حدّث الآن لمواصلة الاستماع» · لو النت قطع التطبيق بيفتح عادي · ومعاه كل اللي في 88"
+  "sha256": "50713ce058325b83fdff49c0274d51255b84da9491ba7dbddfc7784e083f5db8",
+  "notes": "نص البانر ثابت «حدّث الآن لمواصلة الاستماع» وحالة التحميل/النت في سطر أصغر تحته · كارت التحديث القديم اتشال خالص وقت البانر الإجباري"
 }
