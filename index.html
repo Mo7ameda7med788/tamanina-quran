@@ -2567,38 +2567,12 @@ window.setMuteIcon = function (muted) {
 
     const extraCuratedReciters = [
       {
-        name: "ياسر الدوسري — رمضان 1446",
-        riwaya: "تسجيلات التراويح · 18 مقطع",
-        server: "",
-        fallbackServers: [],
-        surahs: [],
-        tracks: [
-          { name: "ليلة 2 · البقرة", url: "https://media.altilawat.com/yaldosry-taraweeh-3355.mp3" },
-          { name: "ليلة 5 · آل عمران", url: "https://media.altilawat.com/yaldosry-taraweeh-3357.mp3" },
-          { name: "ليلة 5 · الشفع والوتر", url: "https://media.altilawat.com/haramain-taraweeh-5592.mp3" },
-          { name: "ليلة 8 · المائدة", url: "https://media.altilawat.com/yaldosry-taraweeh-3358.mp3" },
-          { name: "ليلة 11 · الأعراف", url: "https://media.altilawat.com/yaldosry-taraweeh-3359.mp3" },
-          { name: "ليلة 11 · الشفع والوتر", url: "https://media.altilawat.com/yaldosry-taraweeh-3360.mp3" },
-          { name: "ليلة 14 · التوبة", url: "https://media.altilawat.com/yaldosry-taraweeh-3362.mp3" },
-          { name: "ليلة 17 · الرعد وإبراهيم", url: "https://media.altilawat.com/yaldosry-taraweeh-3363.mp3" },
-          { name: "ليلة 17 · الشفع والوتر", url: "https://media.altilawat.com/yaldosry-taraweeh-3364.mp3" },
-          { name: "ليلة 20 · الإسراء والكهف", url: "https://media.altilawat.com/yaldosry-taraweeh-3366.mp3" },
-          { name: "ليلة 21 · الأنبياء والحج", url: "https://media.altilawat.com/yaldosry-taraweeh-3367.mp3" },
-          { name: "ليلة 23 · النمل والقصص", url: "https://media.altilawat.com/yaldosry-taraweeh-3368.mp3" },
-          { name: "ليلة 25 · غافر وفصلت", url: "https://media.altilawat.com/yaldosry-taraweeh-3369.mp3" },
-          { name: "ليلة 26 · الزخرف والدخان", url: "https://media.altilawat.com/yaldosry-taraweeh-3370.mp3" },
-          { name: "ليلة 28 · القلم إلى المعارج", url: "https://media.altilawat.com/yaldosry-taraweeh-3371.mp3" },
-          { name: "ليلة 29 · لقمان", url: "https://media.altilawat.com/yaldosry-taraweeh-3373.mp3" },
-          { name: "ليلة 29 · الشفع والوتر", url: "https://media.altilawat.com/yaldosry-taraweeh-3374.mp3" },
-          { name: "التلاوات كاملة · رمضان 1446", url: "https://media.altilawat.com/yaldosryRamadan46.mp3" },
-        ]
-      },
-      {
         name: "ياسر الدوسري — جامع الدخيل",
         riwaya: "تسجيلات من الجامع · 7 مقاطع",
         server: "",
         fallbackServers: [],
         surahs: [],
+        order: 2,
         tracks: [
           { name: "إصدار التبيان — أروع تلاوات الجامع", url: "https://ia801503.us.archive.org/7/items/yasser-best-haram-1436-1440/Yd.mp3" },
           { name: "مغرب ١٦ صفر ١٤٣٨ — البقرة والنور", url: "https://media.altilawat.com/yaldosry-prayers-5036.mp3" },
@@ -2908,6 +2882,52 @@ window.setMuteIcon = function (muted) {
     ];
 
     let allReciters = [];
+
+    // إصدارات رمضان للشيخ ياسر الدوسري — تُضاف كمداخل عادية في قائمة القراء
+    (function ramadanEditions() {
+      let done = false;
+      fetch("assets/yasser-editions.json", { cache: "force-cache" })
+        .then(r => r.json())
+        .then(data => {
+          const eds = (data && data.editions) || [];
+          if (!eds.length) return;
+          const apply = () => {
+            if (done) return;
+            if (!allReciters.length) { setTimeout(apply, 150); return; }
+            done = true;
+            const years = eds.map(ed => {
+              const tracks = [];
+              ed.groups.forEach(g => g.tracks.forEach(t => tracks.push({
+                name: ed.groups.length > 1 ? g.name + " · " + t.name : t.name,
+                url: t.url
+              })));
+              return {
+                name: "ياسر الدوسري",
+                riwaya: "رمضان " + ed.year + " هـ",
+                editionLabel: "رمضان " + ed.year + " هـ",
+                server: "",
+                fallbackServers: [],
+                surahs: [],
+                tracks: tracks
+              };
+            });
+            allReciters.push({
+              name: "تلاوات رمضان",
+              riwaya: "ياسر الدوسري · " + years.length + " إصداراً",
+              server: "",
+              fallbackServers: [],
+              surahs: [],
+              tracks: [],
+              editionsHub: true,
+              editions: years
+            });
+            allReciters = sortRecitersAlphabetically(allReciters);
+            applyFiltersAndSearch();
+          };
+          apply();
+        })
+        .catch(() => {});
+    })();
     let filteredReciters = [];
     let activeReciter = null;
     let currentUrl = "";
@@ -3437,6 +3457,9 @@ window.setMuteIcon = function (muted) {
 
     function sortRecitersAlphabetically(list) {
       return [...list].sort((a, b) => {
+        const ao = typeof a.order === "number" ? a.order : null;
+        const bo = typeof b.order === "number" ? b.order : null;
+        if (ao !== null && bo !== null && ao !== bo) return ao - bo;
         const byName = normalizeArabicForSort(a.name).localeCompare(normalizeArabicForSort(b.name), "ar");
         if (byName !== 0) return byName;
         return normalizeArabicForSort(a.riwaya).localeCompare(normalizeArabicForSort(b.riwaya), "ar");
@@ -3540,6 +3563,11 @@ window.setMuteIcon = function (muted) {
         item.className = "custom-select-option" + (isSameReciter(r, activeReciter) ? " selected" : "");
         item.textContent = formatReciterLabel(r);
         item.addEventListener("click", () => {
+          if (r.editionsHub) {
+            customReciterBox.classList.remove("open");
+            openDosariSheet(r);
+            return;
+          }
           activeReciter = r;
           customReciterLabel.textContent = formatReciterLabel(r);
           customReciterBox.classList.remove("open");
@@ -3550,6 +3578,50 @@ window.setMuteIcon = function (muted) {
       });
 
       if (activeReciter) customReciterLabel.textContent = formatReciterLabel(activeReciter);
+    }
+
+    function editionCountLabel(r) {
+      if (r && r.tracks && r.tracks.length) return r.tracks.length + " مقطع";
+      if (r && r.surahs && r.surahs.length) return r.surahs.length + " سورة";
+      return "";
+    }
+
+    function openDosariSheet(hub) {
+      const editions = (hub && hub.editions) || [];
+      let sheet = document.getElementById("editionSheet");
+      if (sheet) sheet.remove();
+      sheet = document.createElement("div");
+      sheet.id = "editionSheet";
+      sheet.className = "edition-sheet";
+      const panel = document.createElement("div");
+      panel.className = "edition-panel";
+      const head = document.createElement("div");
+      head.className = "edition-head";
+      head.innerHTML = '<span>' + hub.name + '</span><button type="button" class="edition-close" aria-label="إغلاق">✕</button>';
+      panel.appendChild(head);
+      const list = document.createElement("div");
+      list.className = "edition-list";
+      editions.forEach(function (ed) {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "edition-row";
+        const title = ed.editionLabel || ed.riwaya || "";
+        row.innerHTML = '<span class="edition-name">' + title + '</span><span class="edition-cnt">' + editionCountLabel(ed) + '</span>';
+        row.addEventListener("click", function () {
+          sheet.remove();
+          activeReciter = ed;
+          customReciterLabel.textContent = formatReciterLabel(ed);
+          renderReciters(filteredReciters, false);
+          onReciterChange(true);
+        });
+        list.appendChild(row);
+      });
+      panel.appendChild(list);
+      sheet.appendChild(panel);
+      document.body.appendChild(sheet);
+      requestAnimationFrame(function () { sheet.classList.add("show"); });
+      head.querySelector(".edition-close").addEventListener("click", function () { sheet.remove(); });
+      sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.remove(); });
     }
 
     function onReciterChange(autoPlay = true) {
@@ -8425,5 +8497,19 @@ window.__musafGo=function(p){var mu=document.getElementById("musaf");if(!mu)retu
   setTimeout(render, 3500);
 })();
 </script>
+<style>
+.edition-sheet{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;opacity:0;transition:opacity .18s ease}
+.edition-sheet.show{opacity:1}
+.edition-panel{width:100%;max-height:78vh;overflow:auto;background:#0e1513;border-top-left-radius:18px;border-top-right-radius:18px;border:1px solid rgba(120,220,180,.18);padding:10px 12px 18px;transform:translateY(12px);transition:transform .18s ease}
+.edition-sheet.show .edition-panel{transform:translateY(0)}
+.edition-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 4px 10px;font-weight:700;font-size:15px}
+.edition-head span{white-space:nowrap}
+.edition-close{background:transparent;border:0;color:inherit;font-size:16px;opacity:.7;cursor:pointer}
+.edition-list{display:flex;flex-direction:column;gap:6px}
+.edition-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px;color:inherit;font:inherit;font-size:13.5px;cursor:pointer;text-align:right}
+.edition-row:hover,.edition-row:focus-visible{background:rgba(120,220,180,.10)}
+.edition-name{font-weight:600}
+.edition-cnt{opacity:.65;font-size:12px;flex:0 0 auto}
+</style>
 </body>
 </html>
