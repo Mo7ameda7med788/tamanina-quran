@@ -3876,10 +3876,14 @@ window.setMuteIcon = function (muted) {
         statusText.textContent = "✅ اتحمّلت — تقدر تسمعها من غير نت. اضغط الزرار تاني لو عايز تمسحها.";
       } catch (err) {
         dlBusy = false;
+        let opened = false;
+        try { opened = !!window.open(url, "_blank", "noopener"); } catch (e) { opened = false; }
         btn.dataset.state = "error";
-        if (tx) tx.textContent = "تعذّر التحميل";
+        if (tx) tx.textContent = opened ? "اتفتح في تاب" : "تعذّر التحميل";
         if (bar) bar.style.width = "0%";
-        statusText.textContent = "⚠️ التحميل مكملش. اتأكد من النت وجرّب تاني.";
+        statusText.textContent = opened
+          ? "↗️ المصدر ده مش بيسمح بالتحميل جوه الموقع — فتحناه في تاب جديد عشان تنزّله."
+          : "⚠️ التحميل مكملش. اتأكد من النت وجرّب تاني.";
         setTimeout(renderDownloadBtn, 2600);
       }
     }
