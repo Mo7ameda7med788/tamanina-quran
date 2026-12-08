@@ -2254,7 +2254,7 @@ html[data-theme="beige"] #musaf{background:#f3ece0}
 
       <div>
         <label for="surahSelect">
-          <span>📜 السورة</span>
+          <span id="surahSelectLabel">📜 السورة</span>
         </label>
         <div class="custom-select-search-wrap" id="surahSearchWrap" style="border:1px solid var(--border);border-radius:12px;margin-bottom:8px;">
           <input type="text" id="surahSearchInput" class="custom-select-search" placeholder="اكتب اسم السورة أو رقمها..." autocomplete="off" />
@@ -2566,6 +2566,49 @@ window.setMuteIcon = function (muted) {
     ];
 
     const extraCuratedReciters = [
+      {
+        name: "ياسر الدوسري — رمضان 1446",
+        riwaya: "تسجيلات التراويح · 18 مقطع",
+        server: "",
+        fallbackServers: [],
+        surahs: [],
+        tracks: [
+          { name: "ليلة 2 · البقرة", url: "https://media.altilawat.com/yaldosry-taraweeh-3355.mp3" },
+          { name: "ليلة 5 · آل عمران", url: "https://media.altilawat.com/yaldosry-taraweeh-3357.mp3" },
+          { name: "ليلة 5 · الشفع والوتر", url: "https://media.altilawat.com/haramain-taraweeh-5592.mp3" },
+          { name: "ليلة 8 · المائدة", url: "https://media.altilawat.com/yaldosry-taraweeh-3358.mp3" },
+          { name: "ليلة 11 · الأعراف", url: "https://media.altilawat.com/yaldosry-taraweeh-3359.mp3" },
+          { name: "ليلة 11 · الشفع والوتر", url: "https://media.altilawat.com/yaldosry-taraweeh-3360.mp3" },
+          { name: "ليلة 14 · التوبة", url: "https://media.altilawat.com/yaldosry-taraweeh-3362.mp3" },
+          { name: "ليلة 17 · الرعد وإبراهيم", url: "https://media.altilawat.com/yaldosry-taraweeh-3363.mp3" },
+          { name: "ليلة 17 · الشفع والوتر", url: "https://media.altilawat.com/yaldosry-taraweeh-3364.mp3" },
+          { name: "ليلة 20 · الإسراء والكهف", url: "https://media.altilawat.com/yaldosry-taraweeh-3366.mp3" },
+          { name: "ليلة 21 · الأنبياء والحج", url: "https://media.altilawat.com/yaldosry-taraweeh-3367.mp3" },
+          { name: "ليلة 23 · النمل والقصص", url: "https://media.altilawat.com/yaldosry-taraweeh-3368.mp3" },
+          { name: "ليلة 25 · غافر وفصلت", url: "https://media.altilawat.com/yaldosry-taraweeh-3369.mp3" },
+          { name: "ليلة 26 · الزخرف والدخان", url: "https://media.altilawat.com/yaldosry-taraweeh-3370.mp3" },
+          { name: "ليلة 28 · القلم إلى المعارج", url: "https://media.altilawat.com/yaldosry-taraweeh-3371.mp3" },
+          { name: "ليلة 29 · لقمان", url: "https://media.altilawat.com/yaldosry-taraweeh-3373.mp3" },
+          { name: "ليلة 29 · الشفع والوتر", url: "https://media.altilawat.com/yaldosry-taraweeh-3374.mp3" },
+          { name: "التلاوات كاملة · رمضان 1446", url: "https://media.altilawat.com/yaldosryRamadan46.mp3" },
+        ]
+      },
+      {
+        name: "ياسر الدوسري — جامع الدخيل",
+        riwaya: "تسجيلات من الجامع · 7 مقاطع",
+        server: "",
+        fallbackServers: [],
+        surahs: [],
+        tracks: [
+          { name: "إصدار التبيان — أروع تلاوات الجامع", url: "https://ia801503.us.archive.org/7/items/yasser-best-haram-1436-1440/Yd.mp3" },
+          { name: "مغرب ١٦ صفر ١٤٣٨ — البقرة والنور", url: "https://media.altilawat.com/yaldosry-prayers-5036.mp3" },
+          { name: "فجر ١٦ صفر ١٤٣٨ — آل عمران والفجر", url: "https://media.altilawat.com/yaldosry-prayers-5035.mp3" },
+          { name: "عشائية ١٥-١١-١٤٣٧ — خواتيم لقمان", url: "https://media.altilawat.com/yaldosry-prayers-2016.mp3" },
+          { name: "عشاء ٢٢ صفر ١٤٣١", url: "https://media.altilawat.com/yaldosry-prayers-3647.mp3" },
+          { name: "دعاء رمضان ١٤٣١", url: "https://media.altilawat.com/yaldosry-taraweeh-2444.mp3" },
+          { name: "عشائية محرم ١٤٢٦ — أوائل عشائياته بالدخيل", url: "https://media.altilawat.com/yaldosry-prayers-1037.mp3" },
+        ]
+      },
       { name: "محمود خليل الحصري — ورش", riwaya: "ورش عن نافع", server: "https://cdn.mp3quran.net/audio/mahmoud-husary/r3/", fallbackServers: [], surahs: Array.from({ length: 114 }, (_, i) => i + 1) },
       { name: "محمود خليل الحصري — الدوري", riwaya: "الدوري عن أبي عمرو", server: "https://cdn.mp3quran.net/audio/mahmoud-husary/r4/", fallbackServers: [], surahs: Array.from({ length: 114 }, (_, i) => i + 1) },
       { name: "محمد صديق المنشاوي — المصحف المعلم", riwaya: "حفص عن عاصم - معلم", server: "https://cdn.mp3quran.net/audio/muhammad-minshawi/r3/", fallbackServers: [], surahs: Array.from({ length: 114 }, (_, i) => i + 1) },
@@ -2937,6 +2980,14 @@ window.setMuteIcon = function (muted) {
     const unifiedSearchInput = document.getElementById("unifiedSearchInput");
 
     function updatePlayerHeaderMeta(surahNum, reciterName, riwayaText) {
+      const trk = (typeof activeReciter !== "undefined") ? trackOf(activeReciter, surahNum) : null;
+      if (trk) {
+        nowPlaying.textContent = trk.name;
+        reciterSubline.textContent = `القارئ: ${reciterName}`;
+        riwayaInfo.textContent = riwayaText || "";
+        surahNumberInfo.textContent = "🎧 مقطع مختار";
+        return;
+      }
       const sName = surahNames[surahNum - 1] || "";
       nowPlaying.textContent = sName ? `سورة ${sName}` : "مكتبة التلاوات القرآنية";
       reciterSubline.textContent = `القارئ: ${reciterName}`;
@@ -3193,7 +3244,12 @@ window.setMuteIcon = function (muted) {
       return String(num).padStart(3, "0");
     }
 
+    function isTracksReciter(r) { return Boolean(r && Array.isArray(r.tracks) && r.tracks.length > 0); }
+    function trackOf(reciter, n) { return isTracksReciter(reciter) ? (reciter.tracks[Number(n) - 1] || null) : null; }
+
     function trackUrl(reciter, surahNum) {
+      const tr = trackOf(reciter, surahNum);
+      if (tr) return tr.url;
       if (reciter && reciter.urlMap && reciter.urlMap[surahNum]) return reciter.urlMap[surahNum];
       const srv = reciter.server.endsWith("/") ? reciter.server : reciter.server + "/";
       return `${srv}${padThree(surahNum)}.mp3`;
@@ -3203,14 +3259,16 @@ window.setMuteIcon = function (muted) {
       const reciter = getSelectedReciter();
       const surahNum = Number(surahSelect.value);
       if (!reciter || !surahNum) return null;
-      const server = reciter.server.endsWith("/") ? reciter.server : reciter.server + "/";
+      const server = reciter.server ? (reciter.server.endsWith("/") ? reciter.server : reciter.server + "/") : "";
+      const trk = trackOf(reciter, surahNum);
       return {
         id: `${reciter.name}__${reciter.riwaya}__${surahNum}`,
         reciterName: reciter.name,
         riwaya: reciter.riwaya,
         server,
         surahNum,
-        surahName: surahNames[surahNum - 1],
+        surahName: trk ? trk.name : surahNames[surahNum - 1],
+        isTrack: Boolean(trk),
         url: trackUrl(reciter, surahNum)
       };
     }
@@ -3413,6 +3471,19 @@ window.setMuteIcon = function (muted) {
     function updateSurahDropdown(availableSurahs) {
       const prevSurah = Number(surahSelect.value) || 1;
       surahSelect.innerHTML = "";
+      const tr = (typeof activeReciter !== "undefined" && isTracksReciter(activeReciter)) ? activeReciter.tracks : null;
+      const slbl = document.getElementById("surahSelectLabel");
+      if (slbl) slbl.textContent = tr ? `🎧 المقاطع (${tr.length})` : "📜 السورة";
+      if (tr) {
+        tr.forEach((t, i) => {
+          const opt = document.createElement("option");
+          opt.value = String(i + 1);
+          opt.textContent = `${i + 1}. ${t.name}`;
+          surahSelect.appendChild(opt);
+        });
+        if (prevSurah >= 1 && prevSurah <= tr.length) surahSelect.value = String(prevSurah);
+        return;
+      }
       const list = (availableSurahs && availableSurahs.length > 0)
         ? availableSurahs
         : Array.from({ length: 114 }, (_, i) => i + 1);
@@ -3488,6 +3559,8 @@ window.setMuteIcon = function (muted) {
 
     function buildCandidateUrls(reciter, surahNum) {
       if (!reciter || !surahNum) return [];
+      const trk = trackOf(reciter, surahNum);
+      if (trk) return [trk.url];
       if (reciter.urlMap && reciter.urlMap[surahNum]) return [reciter.urlMap[surahNum]];
       const fileName = `${padThree(surahNum)}.mp3`;
       const servers = [reciter.server, ...(reciter.fallbackServers || [])].filter(Boolean);
