@@ -2180,9 +2180,15 @@ html[data-theme="beige"] #musaf{background:#f3ece0}
       .joined-chip:hover,.joined-chip:focus-visible{background:var(--bg-hover);border-color:var(--gold);outline:none}
       .joined-nm{font-size:13px;font-weight:800}
       .joined-rw{font-size:10.5px;opacity:.65}
+      #joinedWrap.closed{padding:9px 14px}
+      #joinedWrap.closed .joined-list{display:none}
+      #joinedWrap.closed .joined-head{margin-bottom:0}
+      .joined-head{width:100%;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;text-align:start}
+      .joined-head .joined-arrow{margin-inline-start:6px;font-size:12px;opacity:.7;transition:transform .18s}
+      #joinedWrap.open .joined-arrow{transform:rotate(180deg)}
     </style>
-    <div data-p="home" id="joinedWrap" hidden>
-      <div class="joined-head"><span>✨ قراء انضموا إلى طمأنينة</span><span class="count-pill" id="joinedCount">0</span></div>
+    <div data-p="home" id="joinedWrap" class="closed" hidden>
+      <button type="button" class="joined-head" id="joinedToggle" aria-expanded="false" aria-controls="joinedList"><span>✨ قراء انضموا إلى طمأنينة</span><span class="count-pill" id="joinedCount">0</span><span class="joined-arrow" aria-hidden="true">▾</span></button>
       <div class="joined-list" id="joinedList"></div>
     </div>
 
@@ -8327,6 +8333,15 @@ window.__musafGo=function(p){var mu=document.getElementById("musaf");if(!mu)retu
       list.appendChild(b);
     });
     if (cnt) cnt.textContent = String(items.length);
+    var head = document.getElementById("joinedToggle");
+    if (head && !head.dataset.bound) {
+      head.dataset.bound = "1";
+      head.addEventListener("click", function () {
+        var open = wrap.classList.toggle("open");
+        wrap.classList.toggle("closed", !open);
+        head.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
     wrap.hidden = false;
   }
   document.addEventListener("DOMContentLoaded", render);
