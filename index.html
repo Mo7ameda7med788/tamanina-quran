@@ -2070,6 +2070,16 @@ html[data-theme="beige"] #musaf{background:#f3ece0}
       </span>
       <button type="button" id="resumePlayBtn" class="resume-btn"><span class="rb-play-ic" data-ico="play"></span><span>كمّل</span></button>
     </div>
+
+    <button type="button" class="dl-card" id="dlCard" hidden>
+      <span class="dlc-ic" data-ico="download"></span>
+      <span class="dlc-body">
+        <b>السور المحمّلة</b>
+        <span class="dlc-sub" id="dlCardSub">تشتغل من غير نت</span>
+      </span>
+      <span class="dlc-count" id="dlCardCount">0</span>
+      <span class="dlc-arrow" data-ico="next"></span>
+    </button>
     </div>
 
     <button type="button" data-p="home" class="pt-card" id="ptCard" aria-label="مواقيت الصلاة"><span class="pt-top"><span class="pt-l"><small>الصلاة القادمة</small><b id="ptName"></b></span><span class="pt-r"><b id="ptTime"></b><small id="ptLeft"></small></span></span><span class="pt-bot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><span id="ptCity"></span><span class="pt-chg">مواقيت اليوم وتغيير المدينة</span></span></button>
@@ -2421,6 +2431,18 @@ html[data-theme="beige"] #musaf{background:#f3ece0}
       </div>
       <input type="text" id="rpSearch" class="rp-search" placeholder="ابحث باسم القارئ أو الرواية..." autocomplete="off" />
       <div class="rp-list" id="rpList"></div>
+    </div>
+  </div>
+
+  <div class="rp-wrap" id="dlSheet" role="dialog" aria-modal="true" aria-label="السور المحمّلة">
+    <div class="rp-back" id="dlBack"></div>
+    <div class="rp-sheet">
+      <div class="rp-head">
+        <b>السور المحمّلة</b>
+        <span class="rp-sub" id="dlSheetSub"></span>
+        <button type="button" class="rp-x" id="dlClose" aria-label="إغلاق"><span data-ico="close"></span></button>
+      </div>
+      <div class="rp-list" id="dlList"></div>
     </div>
   </div>
 
@@ -3754,6 +3776,136 @@ window.setMuteIcon = function (muted) {
     });
 
 
+
+    /* ===== v27: قسم السور المحمّلة ===== */
+    const dlCard = document.getElementById("dlCard");
+    const dlCardSub = document.getElementById("dlCardSub");
+    const dlCardCount = document.getElementById("dlCardCount");
+    const dlSheet = document.getElementById("dlSheet");
+    const dlList = document.getElementById("dlList");
+    const dlSheetSub = document.getElementById("dlSheetSub");
+
+    function dlNameFromUrl(url) {
+      const m = String(url || "").match(/(\d{3})\.mp3/);
+      const n = m ? Number(m[1]) : 0;
+      return n >= 1 && n <= 114 ? surahNames[n - 1] : "";
+    }
+    async function dlEntries() {
+      if (!("caches" in window)) return [];
+      let keys = [];
+      try { const c = await caches.open(DL_CACHE); keys = await c.keys(); } catch (e) { return []; }
+      const idx = dlIndexRead();
+      const byUrl = {};
+      Object.keys(idx).forEach(function (k) {
+        const rec = idx[k] || {};
+        if (rec.url) byUrl[rec.url] = Object.assign({ id: k }, rec);
+      });
+      return keys.map(function (r) {
+        const url = r.url;
+        const rec = byUrl[url] || {};
+        const num = Number(rec.surahNum) || 0;
+        return {
+          url: url,
+          id: rec.id || url,
+          surahNum: num,
+          surah: rec.surah || dlNameFromUrl(url) || "سورة",
+          reciter: rec.reciter || "",
+          riwaya: rec.riwaya || "",
+          at: rec.at || 0
+        };
+      }).sort(function (a, b) { return (a.surahNum || 0) - (b.surahNum || 0); });
+    }
+    function renderDownloadList(items) {
+      if (!dlList) return;
+      dlList.innerHTML = "";
+      items.forEach(function (it) {
+        const row = document.createElement("div");
+        row.className = "dl-row";
+        const play = document.createElement("button");
+        play.type = "button";
+        play.className = "dl-play";
+        const n = document.createElement("span");
+        n.className = "dl-n";
+        n.textContent = "سورة " + it.surah;
+        const r = document.createElement("span");
+        r.className = "dl-r";
+        r.textContent = it.reciter ? (it.reciter + (it.riwaya ? " — " + it.riwaya : "")) : "تشتغل من غير نت";
+        play.appendChild(n);
+        play.appendChild(r);
+        play.addEventListener("click", function () { playDownloaded(it); });
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "dl-del";
+        del.setAttribute("aria-label", "مسح التحميل");
+        del.title = "مسح التحميل";
+        del.innerHTML = "";
+        if (typeof window.__tamIco === "function") del.appendChild(window.__tamIco("trash"));
+        del.addEventListener("click", function (e) { e.stopPropagation(); removeDownloaded(it); });
+        row.appendChild(play);
+        row.appendChild(del);
+        dlList.appendChild(row);
+      });
+    }
+    async function renderDownloadsCard() {
+      const items = await dlEntries();
+      if (dlCard) {
+        dlCard.hidden = items.length === 0;
+        if (dlCardCount) dlCardCount.textContent = String(items.length);
+        if (dlCardSub) dlCardSub.textContent = "تشتغل من غير نت";
+      }
+      if (dlSheet && dlSheet.classList.contains("open")) {
+        renderDownloadList(items);
+        if (dlSheetSub) dlSheetSub.textContent = items.length === 1 ? "سورة واحدة" : (items.length + " سور");
+        if (!items.length) closeDownloadsSheet();
+      }
+      return items;
+    }
+    function openDownloadsSheet() {
+      renderDownloadsCard().then(function (items) {
+        if (!items.length || !dlSheet) return;
+        if (dlSheetSub) dlSheetSub.textContent = items.length === 1 ? "سورة واحدة" : (items.length + " سور");
+        renderDownloadList(items);
+        dlSheet.classList.add("open");
+      });
+    }
+    function closeDownloadsSheet() {
+      if (dlSheet) dlSheet.classList.remove("open");
+    }
+    function playDownloaded(it) {
+      closeDownloadsSheet();
+      const r = allReciters.find(function (x) { return x.name === it.reciter && (!it.riwaya || x.riwaya === it.riwaya); })
+        || allReciters.find(function (x) { return x.name === it.reciter; });
+      if (r) {
+        activeReciter = r;
+        customReciterLabel.textContent = formatReciterLabel(r);
+        renderReciters(allReciters, false);
+        updateSurahDropdown(r.surahs);
+        const has = Array.prototype.some.call(surahSelect.options, function (o) { return Number(o.value) === it.surahNum; });
+        if (has) surahSelect.value = String(it.surahNum);
+        loadTrack(true);
+      } else {
+        playSpecificTrack({ url: it.url, surahNum: it.surahNum, surahName: it.surah, reciterName: it.reciter, riwaya: it.riwaya }, 0);
+      }
+      try { document.body.classList.add("pl-on"); } catch (e) {}
+      if (window.__gcEvent) { try { window.__gcEvent("تشغيل محمّلة: " + it.reciter + " - " + it.surah); } catch (e) {} }
+    }
+    async function removeDownloaded(it) {
+      try { const c = await caches.open(DL_CACHE); await c.delete(it.url); } catch (e) {}
+      const idx = dlIndexRead();
+      Object.keys(idx).forEach(function (k) { if (idx[k] && idx[k].url === it.url) delete idx[k]; });
+      dlIndexWrite(idx);
+      statusText.textContent = "🗑️ اتمسح تحميل سورة " + it.surah + ".";
+      await renderDownloadsCard();
+      renderDownloadBtn();
+    }
+    if (dlCard) dlCard.addEventListener("click", openDownloadsSheet);
+    const dlCloseBtn = document.getElementById("dlClose");
+    if (dlCloseBtn) dlCloseBtn.addEventListener("click", closeDownloadsSheet);
+    const dlBackBtn = document.getElementById("dlBack");
+    if (dlBackBtn) dlBackBtn.addEventListener("click", closeDownloadsSheet);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDownloadsSheet(); });
+    renderDownloadsCard();
+
     /* ===== v27: اختيار القارئ من شاشة التشغيل ===== */
     const reciterPick = document.getElementById("reciterPick");
     const rpList = document.getElementById("rpList");
@@ -3913,6 +4065,7 @@ window.setMuteIcon = function (muted) {
       const idx = dlIndexRead();
       if (idx[meta.id]) { delete idx[meta.id]; dlIndexWrite(idx); }
       renderDownloadBtn();
+      renderDownloadsCard();
       statusText.textContent = "🗑️ اتمسح التحميل — مش هتشتغل من غير نت لحد ما تحملها تاني.";
     }
     async function dlStart(meta) {
@@ -3970,11 +4123,12 @@ window.setMuteIcon = function (muted) {
         await cache.put(url, new Response(body, { headers: { "Content-Type": "audio/mpeg" } }));
         clearInterval(dlWatchdog);
         const idx = dlIndexRead();
-        idx[meta.id] = { url: url, surah: meta.surahName, reciter: meta.reciterName, at: Date.now() };
+        idx[meta.id] = { url: url, surah: meta.surahName, surahNum: meta.surahNum, reciter: meta.reciterName, riwaya: meta.riwaya, at: Date.now() };
         dlIndexWrite(idx);
         await dlTrim();
         dlBusy = false;
         renderDownloadBtn();
+        renderDownloadsCard();
         statusText.textContent = "✅ اتحمّلت — تقدر تسمعها من غير نت. اضغط الزرار تاني لو عايز تمسحها.";
       } catch (err) {
         clearInterval(dlWatchdog);
@@ -7683,6 +7837,31 @@ html[data-theme="beige"] .rp-sheet{background:#fbfaf4;border-color:rgba(97,118,9
 html[data-theme="beige"] .rp-item.on{background:rgba(97,118,95,.15)}
 html[data-theme="beige"] .rp-search{background:#fff;border-color:#dcd7c4;color:#1f2620}
 html[data-theme="beige"] .rp-x{border-color:#dcd7c4;color:#5a6457}
+
+/* v27: كارت وقسم السور المحمّلة */
+.dl-card{display:flex;align-items:center;gap:11px;width:100%;margin-bottom:14px;padding:12px 14px;border-radius:16px;background:rgba(16,185,129,.10);border:1px solid rgba(52,211,153,.28);color:var(--text-main);font-family:inherit;text-align:right;cursor:pointer}
+.dl-card[hidden]{display:none}
+.dlc-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(52,211,153,.15);color:#6ee7b7;flex:none}
+.dlc-ic .ic,.dlc-ic .ic svg{width:18px;height:18px;display:block}
+.dlc-body{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.dlc-body b{font-size:13px;font-weight:800}
+.dlc-sub{font-size:11.5px;color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlc-count{font-size:11.5px;font-weight:800;color:#6ee7b7;background:rgba(52,211,153,.16);border-radius:9px;padding:3px 9px;flex:none}
+.dlc-arrow{width:16px;height:16px;color:var(--text-sub);flex:none;display:grid;place-items:center}
+.dlc-arrow .ic,.dlc-arrow .ic svg{width:15px;height:15px;display:block;transform:scaleX(-1)}
+.dl-row{display:flex;align-items:center;gap:8px;border-radius:12px}
+.dl-row + .dl-row{margin-top:2px}
+.dl-play{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;padding:11px 10px;background:transparent;border:0;border-radius:12px;color:var(--text-main);text-align:right;font-family:inherit;cursor:pointer}
+.dl-play:active{background:rgba(52,211,153,.10)}
+.dl-play .dl-n{font-size:13.5px;font-weight:700}
+.dl-play .dl-r{font-size:11px;color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl-del{width:38px;height:38px;flex:none;display:grid;place-items:center;background:transparent;border:1px solid var(--border);border-radius:11px;color:#fda4af;cursor:pointer}
+.dl-del .ic,.dl-del .ic svg{width:16px;height:16px;display:block}
+html[data-theme="beige"] .dl-card{background:rgba(97,118,95,.10);border-color:rgba(97,118,95,.26)}
+html[data-theme="beige"] .dlc-ic{background:rgba(97,118,95,.16);color:#4f6350}
+html[data-theme="beige"] .dlc-count{background:rgba(97,118,95,.16);color:#3f5241}
+html[data-theme="beige"] .dl-del{border-color:#dcd7c4;color:#b4545a}
+.lay1 .dl-card{order:-1}
 </style>
 <script>
 /* ===== صفحة إحصائيات الاستماع: نفس مصادر الموقع، قراءة فقط ===== */
