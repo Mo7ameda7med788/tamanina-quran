@@ -1,0 +1,7 @@
+النسخة الرسمية المنشورة يوم 2026-12-08
+versionName: 6.23
+versionCode: 78
+package: com.mohamedahmed.tamanina
+size: 8657103
+sha256: 39c14c25d07e5b8ba9311f4b53c04afd4396cfb71028ce0945789ab9ae4660a9
+المصدر: https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk
