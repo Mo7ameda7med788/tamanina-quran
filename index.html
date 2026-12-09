@@ -3560,7 +3560,7 @@ window.setMuteIcon = function (muted) {
 
     function playSpecificTrack(item, resumeSeconds = 0) {
       if (!item) return;
-      const matchedReciter = allReciters.find(r => r.name === item.reciterName && r.riwaya === item.riwaya)
+      const matchedReciter = findReciterDeep(item.reciterName, item.riwaya)
         || allReciters.find(r => r.name === item.reciterName);
 
       if (matchedReciter) {
@@ -3903,6 +3903,20 @@ window.setMuteIcon = function (muted) {
 
     function isSameReciter(a, b) {
       return Boolean(a && b && a.name === b.name && a.riwaya === b.riwaya && a.server === b.server);
+    }
+
+    /* يدوّر على قارئ في اللستة الرئيسية أو جوه إصدارات رمضان (مدخل «تلاوات رمضان») */
+    function findReciterDeep(name, riwaya) {
+      const n = name || "", w = riwaya || "";
+      const direct = allReciters.find(r => r.name === n && (r.riwaya || "") === w);
+      if (direct) return direct;
+      for (let i = 0; i < allReciters.length; i++) {
+        const hub = allReciters[i];
+        if (!hub || !Array.isArray(hub.editions)) continue;
+        const ed = hub.editions.find(x => x.name === n && (x.riwaya || "") === w);
+        if (ed) return ed;
+      }
+      return null;
     }
 
     function recLetter(name) {
@@ -6641,12 +6655,16 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
       /* لو الصف جاي من التطبيق باسم مختلف، نحوّله لاسم الموقع من الخريطة الموحّدة */
       var al = recMapLookup(name, rw);
       if (al) { name = al.name; rw = al.riwaya || ""; }
-      var r = list.find(function (x) { return x.name === name && (x.riwaya || "") === rw; }) ||
-              list.find(function (x) { return x.name === name; });
+      /* إصدارات رمضان جوه المدخل: الاسم «ياسر الدوسري» والرواية «رمضان ١٤٤٧ هـ» ورقم المقطع = ترتيبه */
+      var deep = (typeof findReciterDeep === "function") ? findReciterDeep(name, rw) : null;
+      var r = deep || list.find(function (x) { return x.name === name; });
       if (!r) return null;
-      var srv = r.server.endsWith("/") ? r.server : r.server + "/";
+      var srv = r.server ? (r.server.endsWith("/") ? r.server : r.server + "/") : "";
+      var hasTracks = Array.isArray(r.tracks) && r.tracks.length > 0;
+      var trackName = "";
+      if (hasTracks) { var tk = r.tracks[Number(n) - 1]; trackName = tk ? (tk.name || "") : ""; }
       return { id: r.name + "__" + r.riwaya + "__" + n, reciterName: r.name, riwaya: r.riwaya, server: srv,
-               surahNum: n, surahName: surahName(n), url: urlOf(r, n) };
+               surahNum: n, surahName: trackName || surahName(n), url: urlOf(r, n), isTrack: hasTracks };
     } catch (e) { return null; }
   }
   function fk(m) { return m.reciterName + "|" + (m.riwaya || "") + "|" + m.surahNum; }
