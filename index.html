@@ -1746,10 +1746,10 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 #qsBtn svg{width:15px;height:15px;flex:none}
 #qsBtn .qs-lbl{font-size:11.5px;font-weight:600;line-height:1;color:var(--text-sub);white-space:nowrap}
 
-/* v36: tiktok social link in the header tools */
+/* v36: tiktok + facebook social links in the header tools */
 a.icon-circle-btn{text-decoration:none}
 a.icon-circle-btn svg{width:19px;height:19px;display:block}
-#tiktokLink:hover,#tiktokLink:focus-visible{color:var(--emerald);border-color:var(--emerald)}
+#tiktokLink:hover,#tiktokLink:focus-visible,#facebookLink:hover,#facebookLink:focus-visible{color:var(--emerald);border-color:var(--emerald)}
 
 /* v38: reciters section layout - quiet search, aligned label, grouped list */
 html[data-theme="beige"] .unified-search-input{border-color:#dfe1e6!important;background:#fff!important}
@@ -2213,6 +2213,7 @@ html[data-theme="beige"] #musaf{background:#f3ece0}
         </div>
       </div>
       <div class="header-tools">
+        <a id="facebookLink" class="icon-circle-btn" href="https://www.facebook.com/tamanina.quran1" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="تابعنا على فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M13.6 22v-8.1h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.7-1.6h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.5H7.5v3.2h2.9V22z"/></svg></a>
         <a id="tiktokLink" class="icon-circle-btn" href="https://www.tiktok.com/@mo79pshl3" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" title="تابعنا على تيك توك"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
         <button type="button" id="themeToggleBtn" class="icon-circle-btn" title="تبديل الوضع الليلي / الفاتح">☀️</button>
         <button type="button" id="toggleLoginBtn" class="icon-circle-btn" title="الحساب">👤</button>
