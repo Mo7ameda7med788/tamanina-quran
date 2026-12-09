@@ -1,8 +1,8 @@
 {
-  "versionCode": 89,
-  "versionName": "6.34",
+  "versionCode": 90,
+  "versionName": "6.35",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk",
   "size": 8669461,
-  "sha256": "38d7a2d4dd8a38cffe1c1b9909e55edb19f1208542658c397decb2d3004e9250",
-  "notes": "جديد 6.34: الفحص التلقائي للتحديث بقى يشتغل على فتح التطبيق وعلى الرجوع من الخلفية (كان بيتأجل ١٥ دقيقة بالغلط) · + اسم اللانشر «طمأنينة» وإذن التثبيت وكتالوج القراء"
+  "sha256": "2c6f8cef592f7af32c59c5c53a6b9e6caed90188f8e1cf384dc89c4e20020cd2",
+  "notes": "6.35: نفس 6.34 بالحرف — الرقم أعلى بس عشان تجربة البانر الإجباري والفحص التلقائي"
 }
