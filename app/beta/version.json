@@ -1,8 +1,8 @@
 {
-  "versionCode": 117,
-  "versionName": "6.24-beta37",
+  "versionCode": 118,
+  "versionName": "6.24-beta38",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
   "size": 8780196,
-  "sha256": "584ffe1bd69ce56b2ce1e9b5419d7ca4582b1f5ea20ea84349614ec94a64d919",
-  "notes": "تظليل الكلمة بطبقة زجاجية شفافة من غير إطار. وتقليب الصفحات تلقائيًا أثناء تلاوة آية آية."
+  "sha256": "45f1e48e44f930907c01e1b89ef94a1aed12315988a77bfe2b2c32793d3a1c4c",
+  "notes": "تظليل الكلمة الحالية بنور أخضر ناعم ورا الكلمة من غير مستطيل، مع تقليب الصفحات تلقائيًا أثناء التلاوة."
 }
