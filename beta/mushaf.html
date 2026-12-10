@@ -583,7 +583,11 @@ body{
     if (!row) return;
     var pr = row.getAttribute('data-k').split(':'), pg = +row.getAttribute('data-p');
     sClose(); goto(pg);
-    setTimeout(function(){ openPanel(+pr[0], +pr[1]); }, 400);
+    setTimeout(function(){
+      var el = tx.querySelector('.ay[data-s="'+pr[0]+'"][data-a="'+pr[1]+'"]');
+      if (el){ try{ el.scrollIntoView({block:'center'}); }catch(e){} }
+      openPanel(+pr[0], +pr[1]);
+    }, 400);
   });
 
   // ---------- panel ----------
