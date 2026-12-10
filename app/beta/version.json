@@ -1,8 +1,8 @@
 {
-  "versionCode": 112,
-  "versionName": "6.24-beta32",
+  "versionCode": 113,
+  "versionName": "6.24-beta33",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
-  "size": 9206245,
-  "sha256": "521943f0b0db1fc08efe84f5e37c71bc040a79ee9081a6ef02f7c8c6b964f734",
-  "notes": "إصلاح تظليل التلاوة: في وضع آية آية الآية اللي بتتلا بس هي اللي بتتظلل، وأول ما تنتقل للي بعدها التظليل بيتشال من اللي قبلها · ولما التلاوة تخلص مفيش حاجة فاضلة مظللة"
+  "size": 8780196,
+  "sha256": "0f257e19dc60eaec83bb07666779a44f85744fe9acb79f8b5033182c43ddbf5f",
+  "notes": "التلاوة بتكمّل لما تقفل لوحة الآية أو تقلّب الصفحة، وزر الإيقاف جنب الأسهم. إزالة صورة المصحف القديمة."
 }
