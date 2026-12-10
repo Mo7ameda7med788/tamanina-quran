@@ -35,7 +35,11 @@ body{
   box-shadow:0 18px 40px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.05) inset}
 .mh{display:flex;align-items:baseline;justify-content:space-between;flex:none;
   color:var(--green);font-size:1em;font-weight:600;line-height:1}
-.quran{flex:1;min-height:0;display:flex;align-items:flex-start;overflow:hidden;margin:10px 0 4px}
+.quran{flex:1;min-height:0;display:flex;align-items:flex-start;overflow:hidden;margin:10px 0 4px;position:relative}
+.spin{position:absolute;left:0;top:0;right:0;bottom:0;display:none;align-items:center;justify-content:center;pointer-events:none}
+.spin.on{display:flex}
+.spin i{display:block;width:26px;height:26px;border-radius:50%;border:2.5px solid var(--green-line);border-top-color:var(--green);animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 .tx{width:100%;font-family:'Hafs',serif;color:var(--ink)}
 .r{text-align:justify;text-align-last:justify;text-justify:inter-word}
 .sname{text-align:center;color:var(--green);font-family:'Cairo',sans-serif;font-size:.6em;font-weight:700;line-height:inherit;border-top:1px solid var(--green-line);border-bottom:1px solid var(--green-line)}
@@ -124,7 +128,7 @@ body{
 <div class="stage">
   <div class="sheet" id="sheet">
     <div class="mh"><span id="hSurah">الإسراء</span><span id="hJuz">الجزء ١٥</span></div>
-    <div class="quran" id="quran"><div class="tx" id="tx"></div></div>
+    <div class="quran" id="quran"><div class="tx" id="tx"></div><div class="spin" id="spin"><i></i></div></div>
     <div class="pf" id="pf">٢٨٦</div>
   </div>
 </div>
@@ -228,6 +232,20 @@ body{
     FONT_P[name] = f.load().then(function(){ FONT_OK[name] = 1; return name; })
       .catch(function(){ return null; });
     return FONT_P[name];
+  }
+  var spinEl = null;
+  function showSpin(on){
+    if (!spinEl) spinEl = document.getElementById('spin');
+    if (spinEl) spinEl.className = 'spin' + (on ? ' on' : '');
+  }
+  function prefetch(n){
+    var q = [n+1, n-1], i, p, nm;
+    for (i=0;i<q.length;i++){
+      p = q[i];
+      if (p < 1 || p > 604) continue;
+      nm = 'QCF_P' + p;
+      if (!FONT_OK[nm] && !FONT_P[nm]) qcfFont(p);
+    }
   }
   function fit(){
     var H = quran.clientHeight, W = quran.clientWidth;
@@ -344,21 +362,38 @@ body{
     document.getElementById('nTx').textContent = arNum(n) + ' من ' + arNum(604);
     ORDER = ends.map(function(x){ return [x[1], x[2]]; });
     paintFavs();
+    var myPage = n, fname = 'QCF_P' + n;
     tx.style.fontFamily = "'Hafs', serif";
+    if (FONT_OK[fname]){
+      tx.style.fontFamily = "'"+fname+"', 'Hafs', serif";
+      tx.style.visibility = 'visible';
+      showSpin(false);
+      layout();
+      prefetch(myPage);
+      return;
+    }
+    tx.style.visibility = 'hidden';
+    showSpin(true);
     layout();
-    var myPage = n;
     qcfFont(myPage).then(function(name){
       if (state.page !== myPage) return;
-      if (name){ tx.style.fontFamily = "'"+name+"', 'Hafs', serif"; fit(); return; }
+      showSpin(false);
+      if (name){
+        tx.style.fontFamily = "'"+name+"', 'Hafs', serif";
+        tx.style.visibility = 'visible';
+        fit();
+        prefetch(myPage);
+        return;
+      }
       var parts = [], kk;
       for (kk in (P.v||{})) parts.push(P.v[kk]);
       if (parts.length){
         tx.innerHTML = '<div class="r">'+parts.join(' ')+'</div>';
         tx.style.fontFamily = "'Hafs', serif";
-        fit();
       }
+      tx.style.visibility = 'visible';
+      fit();
     });
-    requestAnimationFrame(function(){ fit(); });
   }
   function goto(n){ stopAudio(); closePanel(); renderPage(n); }
   function layout(){
