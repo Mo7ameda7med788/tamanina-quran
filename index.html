@@ -9028,5 +9028,22 @@ html[data-theme="beige"] .edition-row{background:#fff;border-color:#dcd7c4;color
 html[data-theme="beige"] .edition-row:hover,html[data-theme="beige"] .edition-row:focus-visible{background:rgba(97,118,95,.12)}
 html[data-theme="beige"] .edition-cnt{color:#3b3f33;opacity:.85}
 </style>
+
+<script>
+/* v36: the mushaf entry opens the new QCF mushaf page */
+(function(){
+  var mu=document.getElementById('musaf');
+  if(!mu) return;
+  var going=false;
+  function jump(){ if(going) return; going=true; try{ location.href='mushaf.html'; }catch(e){} }
+  try{
+    new MutationObserver(function(){
+      if (mu.classList.contains('on')) jump();
+    }).observe(mu,{attributes:true,attributeFilter:['class']});
+  }catch(e){}
+  window.__musafGo=function(){ jump(); };
+  window.__musafSetPage=function(){ jump(); };
+})();
+</script>
 </body>
 </html>
