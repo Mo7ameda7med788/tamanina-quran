@@ -696,6 +696,7 @@ body{
     el.load();
   }
   function stopAudio(){
+    cancelGapless();
     clearAyahPreload();
     var old=audio; audio=null; activeAyah=null; ayahQueue=null;
     if (old){ try{ old.pause(); }catch(e){} }
@@ -754,7 +755,7 @@ body{
   function startSyn(s,a){
     clearSyn();
     var spans = ayahSpans(s,a), player=audio, run=synRun;
-    if (!spans.length || !audio) return;
+    if (!spans.length || !audio || typeof audio.currentTime!=='number') return;
     var off = ((ayahOffsets()[s+':'+a]) || {})[state.page] || 0;
     timings(s, function(map){
       if (audio !== player || synRun !== run) return;
@@ -777,6 +778,100 @@ body{
   }
   function ayahAudioUrl(s,a){
     return 'https://everyayah.com/data/'+sel.value.slice(2)+'/'+String(s).padStart(3,'0')+String(a).padStart(3,'0')+'.mp3';
+  }
+  var gapCtx=null, gapRun=null;
+  function cancelGapless(){
+    var run=gapRun; gapRun=null;
+    if (!run) return;
+    clearTimeout(run.timeout);
+    if (run.abort) run.abort.abort();
+    [run.current,run.scheduled].forEach(function(t){ if (t) t.pause(); });
+  }
+  function quietEdges(buffer){
+    var w=Math.ceil(buffer.sampleRate*.01), cap=Math.floor(1.5*buffer.sampleRate/w),
+        channels=[], rmsLimit=Math.pow(10,-50/10), peakLimit=Math.pow(10,-39/20), n=buffer.length, start=0, end=n;
+    for (var k=0;k<buffer.numberOfChannels;k++) channels.push(buffer.getChannelData(k));
+    function quiet(a,b){
+      for (var c=0;c<channels.length;c++){
+        var sum=0;
+        for (var j=a;j<b;j++){
+          var sample=channels[c][j];
+          if (Math.abs(sample)>=peakLimit) return false;
+          sum+=sample*sample;
+        }
+        if (sum/(b-a)>=rmsLimit) return false;
+      }
+      return true;
+    }
+    for (var i=0;i<cap && start+w<n && quiet(start,start+w);i++) start+=w;
+    for (var i=0;i<cap && end-w>start && quiet(end-w,end);i++) end-=w;
+    var guard=Math.ceil(.055*buffer.sampleRate), min=Math.ceil(.04*buffer.sampleRate);
+    start=start-guard>=min ? start-guard : 0;
+    end=n-end-guard>=min ? end+guard : n;
+    if (end-start<.12*buffer.sampleRate) return {head:0, tail:0};
+    return {head:start/buffer.sampleRate, tail:(n-end)/buffer.sampleRate};
+  }
+  function loadSegment(run,p){
+    var url=ayahAudioUrl(p[0],p[1]);
+    return fetch(url,run.abort?{signal:run.abort.signal}:undefined).then(function(res){
+      if (!res.ok) throw new Error('audio');
+      return res.arrayBuffer();
+    }).then(function(bytes){
+      if (gapRun!==run) throw new Error('cancelled');
+      return new Promise(function(resolve,reject){run.ctx.decodeAudioData(bytes,resolve,reject);});
+    }).then(function(buffer){return {buffer:buffer, edge:quietEdges(buffer)};});
+  }
+  function gapTrack(run,seg,when,offset){
+    var node=run.ctx.createBufferSource(), stopped=false;
+    node.buffer=seg.buffer; node.connect(run.ctx.destination);
+    var t={node:node, when:when, offset:offset, edge:seg.edge, duration:seg.buffer.duration,
+      pause:function(){ if (stopped) return; stopped=true; try{node.stop();}catch(e){} node.disconnect(); }};
+    Object.defineProperty(t,'currentTime',{get:function(){
+      return Math.min(t.duration,offset+Math.max(0,run.ctx.currentTime-when));
+    }});
+    node.start(when,offset);
+    return t;
+  }
+  function showGapAyah(run,track,p,i){
+    run.current=track;
+    audio=track; activeAyah=p; paintPlaying(); setPlayIcon(true);
+    var next=i>=0?run.queue[i+1]:null;
+    track.node.onended=function(){
+      if (gapRun!==run || run.current!==track) return;
+      track.node.disconnect();
+      if (run.scheduled){
+        var t=run.scheduled; run.scheduled=null; showGapAyah(run,t,next,i+1);
+      } else if (next){
+        playAyah(next[0],next[1],false,run.queue);
+      } else stopAudio();
+    };
+    if (!next) return;
+    loadSegment(run,next).then(function(seg){
+      if (gapRun!==run || run.current!==track) return;
+      var fullEnd=track.when+track.duration-track.offset;
+      // Cut only the measured quiet edge and leave a safety margin around recitation.
+      var seam=Math.max(fullEnd-track.edge.tail,run.ctx.currentTime+.035);
+      if (seam>fullEnd) return;
+      run.scheduled=gapTrack(run,seg,seam,seg.edge.head);
+      track.node.stop(seam);
+    }).catch(function(){});
+  }
+  function beginAyah(s,a,queue){
+    var C=window.AudioContext || window.webkitAudioContext;
+    if (!C || !window.fetch) { playAyah(s,a,false,queue); return; }
+    stopAudio();
+    try { if (!gapCtx || gapCtx.state==='closed') gapCtx=new C(); }
+    catch(e){ playAyah(s,a,false,queue); return; }
+    var p=[s,a], run={ctx:gapCtx,queue:queue || ORDER.slice(), abort:window.AbortController?new AbortController():null};
+    gapRun=run; activeAyah=p; audio={pause:function(){}}; setPlayIcon(true);
+    function fallback(){ if(gapRun===run) playAyah(s,a,false,run.queue); }
+    run.timeout=setTimeout(fallback,2100);
+    Promise.all([gapCtx.resume(),loadSegment(run,p)]).then(function(results){
+      if (gapRun!==run) return;
+      clearTimeout(run.timeout);
+      var i=run.queue.findIndex(function(x){return x[0]===s && x[1]===a;});
+      showGapAyah(run,gapTrack(run,results[1],run.ctx.currentTime+.015,results[1].edge.head),p,i);
+    }).catch(fallback);
   }
   function playAyah(s,a,chain,queue){
     var url=ayahAudioUrl(s,a);
@@ -830,7 +925,7 @@ body{
     if (audio){ stopAudio(); return; }
     if (!state.cur) return;
     var s = state.cur[0], a = state.cur[1];
-    if (reciterMode()==='a') playAyah(s,a,false);
+    if (reciterMode()==='a') beginAyah(s,a);
     else playSurah(s);
   });
   sel.addEventListener('change', function(){
@@ -838,7 +933,7 @@ body{
     if (audio && state.cur){
       if (reciterMode()==='a') {
         var current=activeAyah || state.cur, queue=ayahQueue;
-        playAyah(current[0], current[1], false, queue);
+        beginAyah(current[0], current[1], queue);
       }
       else playSurah(state.cur[0]);
     }

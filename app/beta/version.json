@@ -1,8 +1,8 @@
 {
-  "versionCode": 114,
-  "versionName": "6.24-beta34",
+  "versionCode": 115,
+  "versionName": "6.24-beta35",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
   "size": 8780196,
-  "sha256": "6900c9cde3cc0b46f4fb381bc0071c4eff461ae0cdcc20b4aad24f3e8bd10b67",
-  "notes": "تحميل الآية التالية مسبقًا لتقليل الانتظار بين الآيات من غير تعديل ملفات الصوت."
+  "sha256": "81410df39147688170dd11167f22c562946ebf784b148e61351fd76de5e8e3a0",
+  "notes": "تشغيل الآيات ورا بعض بجدولة الصوت وتجاوز الهامش الهادئ الواضح من غير تغيير ملفات التلاوة."
 }
