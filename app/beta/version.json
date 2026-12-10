@@ -1,8 +1,8 @@
 {
-  "versionCode": 123,
-  "versionName": "6.24-beta43",
-  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
-  "size": 8788388,
-  "sha256": "82cb58e9e044db7bdb85b62579e9c7a19fd31d901eb07327a87d1b1b4715263c",
-  "notes": "قسم «جديد على طمأنينة» اتشال من الرئيسية، والقراء كلهم زي ما هما في القائمة. ونصوص التذكير اليومي بقت متنوعة كل يوم، والجمعة ليها نصها عن سورة الكهف."
+ "versionCode": 124,
+ "versionName": "6.24-beta44",
+ "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
+ "size": 8792484,
+ "sha256": "0d214a7cac67e70098418673141a11e4060f1441e0ed1ca388697fd3375fa308",
+ "notes": "جديد beta124: فواصل بأربع ألوان (أحمر، أصفر، أخضر، أزرق) — تفتح الآية وتختار اللون، الفاصل بيتحفظ وبيظهر في قايمة «الفواصل»، وتقدر تغيّر اسمه، وترجع له بضغطة، وتحذفه لو مش محتاجه. الفواصل محفوظة على الجهاز."
 }
