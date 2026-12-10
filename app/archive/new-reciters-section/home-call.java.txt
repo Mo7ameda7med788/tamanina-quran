@@ -1,0 +1,6 @@
+        View nwView = newRecitersCard();
+        if (nwView != null) {
+            root.addView(section("جديد على طمأنينة", "قرّاء ضفناهم قريب"));
+            root.addView(nwView);
+        }
+

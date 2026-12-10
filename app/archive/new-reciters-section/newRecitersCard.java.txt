@@ -1,0 +1,72 @@
+    private View newRecitersCard() {
+        try {
+            org.json.JSONArray a = new org.json.JSONArray(Store.newReciters(this));
+            long now = System.currentTimeMillis();
+            final java.util.List<String> names = new java.util.ArrayList<String>();
+            final java.util.List<String> riwayas = new java.util.ArrayList<String>();
+            for (int i = 0; i < a.length() && names.size() < 3; i++) {
+                org.json.JSONObject o = a.optJSONObject(i);
+                if (o == null) continue;
+                if (now - o.optLong("t", 0) > 45L * 86400000L) continue;
+                String n = o.optString("n", "");
+                if (n.length() == 0) continue;
+                names.add(n);
+                riwayas.add(o.optString("r", ""));
+            }
+            if (names.isEmpty()) {
+                LinearLayout c0 = Ui.col(this);
+                c0.setBackground(Ui.card(this));
+                Ui.pad(c0, this, 13, 12, 13, 12);
+                LinearLayout r0 = Ui.row(this);
+                r0.setGravity(Gravity.CENTER_VERTICAL);
+                r0.addView(Ui.iconBox(this, R.drawable.ic_star, 34, 16, Ui.MUTED, Ui.HOVER, Ui.BORDER, 11));
+                LinearLayout t0 = Ui.col(this);
+                LinearLayout.LayoutParams tp0 = Ui.lpw(1f);
+                tp0.setMarginStart(Ui.di(this, 11));
+                t0.setLayoutParams(tp0);
+                t0.addView(Ui.tv(this, "لسه مفيش قرّاء جداد", 12, Ui.TEXT, 700));
+                TextView s0 = Ui.tv(this, "أي قارئ جديد نضيفه هيظهر هنا", 9.5f, Ui.MUTED, 600);
+                s0.setPadding(0, Ui.di(this, 2), 0, 0);
+                t0.addView(s0);
+                r0.addView(t0);
+                c0.addView(r0);
+                return c0;
+            }
+
+            LinearLayout c = Ui.col(this);
+            c.setBackground(Ui.card(this));
+            Ui.pad(c, this, 13, 12, 13, 12);
+            for (int i = 0; i < names.size(); i++) {
+                final String nm = names.get(i);
+                LinearLayout row = Ui.row(this);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                if (i > 0) {
+                    LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(MATCH, WRAP);
+                    rp.topMargin = Ui.di(this, 10);
+                    row.setLayoutParams(rp);
+                }
+                row.addView(Ui.iconBox(this, R.drawable.ic_star, 34, 16, Ui.GOLD, Ui.GOLD_SOFT, Ui.GOLD_SOFT, 11));
+                LinearLayout tx = Ui.col(this);
+                LinearLayout.LayoutParams tp = Ui.lpw(1f);
+                tp.setMarginStart(Ui.di(this, 11));
+                tx.setLayoutParams(tp);
+                tx.addView(Ui.tv(this, nm, 12.5f, Ui.TEXT, 800));
+                String rw = riwayas.get(i);
+                if (rw.length() > 0) {
+                    TextView sv = Ui.tv(this, rw, 10, Ui.MUTED, 600);
+                    sv.setPadding(0, Ui.di(this, 2), 0, 0);
+                    tx.addView(sv);
+                }
+                row.addView(tx);
+                row.addView(Ui.tv(this, "اسمع", 10.5f, Ui.GOLD, 800));
+                row.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { playByName(nm); }
+                });
+                c.addView(row);
+            }
+            return c;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
