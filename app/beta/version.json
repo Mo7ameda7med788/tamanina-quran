@@ -1,8 +1,8 @@
 {
-  "versionCode": 103,
-  "versionName": "6.24-beta23",
+  "versionCode": 104,
+  "versionName": "6.24-beta24",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
   "size": 8685989,
-  "sha256": "4bb8a7935271e45b441c418076b2bcae70e8992c886c020ee254bdb3cadc04ef",
-  "notes": "نسخة تشخيص لسبب القفل عند الفتح: بتسجل كل خطوة من خطوات الفتح (بداية ونهاية تهيئة التطبيق، شاشة البداية، الانتقال للرئيسية) وبتكتب أي خطأ بالستاك كامل"
+  "sha256": "a5b931a9a373e9c63c4819f3b39de02231597183d5a7787c2bb9ae29a09a804c",
+  "notes": "نسخة تشخيص: بتسجل كل خطوة من خطوات الفتح في ملف tamanina-trace.txt جوه مجلد التنزيلات، وبتكتب أي خطأ بالستاك كامل"
 }
