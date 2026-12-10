@@ -1,8 +1,8 @@
 {
-  "versionCode": 105,
-  "versionName": "6.24-beta25",
+  "versionCode": 106,
+  "versionName": "6.24-beta26",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
   "size": 8685989,
-  "sha256": "e5a1f44a729a077998d6449979c2a227252060822a61e2998d2a1045e65de294",
-  "notes": "نسخة نظيفة للتجربة: نفس كود البيتا بدون أي تسجيل تشخيص"
+  "sha256": "557e9711f67f6b2e9737afc8f798ef7146155c552c93741f639c5d7da1969a73",
+  "notes": "إصلاح سبب قفل التطبيق: أسماء الشاشات في مانيفست البيتا رجعت كاملة"
 }
