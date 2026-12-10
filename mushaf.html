@@ -105,6 +105,9 @@ body{
 .rrow.on{background:rgba(52,211,153,.10)}
 .rrow.on span.n{color:#bff5df}
 .rempty{padding:20px 6px;color:var(--muted);font-size:13px;font-weight:600;text-align:center}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.srow .snm{font-weight:700}
+.srow .snp{color:var(--muted);font-size:11.5px;font-weight:700;flex:none}
 .playnote{font-size:11.5px;color:var(--muted);margin:8px 0 0;display:none}
 .playnote.on{display:block}
 
@@ -136,6 +139,10 @@ body{
   <button class="chip" id="bJump" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
     <span id="chipTx">السور والأجزاء</span>
+  </button>
+  <button class="chip" id="bSearch" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <span>بحث بالآية</span>
   </button>
 </div>
 
@@ -205,6 +212,15 @@ body{
     <div class="rtitle">اختيار القارئ</div>
     <div class="rsearch"><input id="rSearch" type="search" placeholder="ابحث باسم القارئ…" autocomplete="off"></div>
     <div class="jlist" id="rList"></div>
+  </div>
+</div>
+
+<div class="jump" id="sPick">
+  <div class="jsheet">
+    <div class="grab"></div>
+    <div class="rtitle">بحث بالآية</div>
+    <div class="rsearch"><input id="sInput" type="search" placeholder="اكتب جزء من الآية…" autocomplete="off"></div>
+    <div class="jlist" id="sList"><div class="rempty">اكتب كلمتين أو أكتر من الآية</div></div>
   </div>
 </div>
 
@@ -499,6 +515,76 @@ body{
     }
     return next();
   }
+
+  // ---------- search by ayah ----------
+  var SRCH = null;
+  function arNorm(x){
+    return String(x || '')
+      .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08F0-\u08FF\u0640]/g, '')
+      .replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[\u0671\u0623\u0625\u0622]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A').replace(/\u0626/g, '\u064A')
+      .replace(/\u0624/g, '\u0648').replace(/\u0621/g, '')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function arLoose(x){
+    return arNorm(x).replace(/[\u0627\u0648\u064A\u0649\u0647\u0629\u0621]/g, '');
+  }
+  function buildSrch(){
+    if (SRCH) return SRCH;
+    SRCH = [];
+    var p, P, k, raw, t;
+    for (p=1; p<=604; p++){
+      P = PAGES[p-1]; if (!P || !P.v) continue;
+      for (k in P.v){
+        raw = String(P.v[k]).replace(/[\s\u0660-\u0669\u06F0-\u06F9]+$/, '');
+        t = arNorm(raw);
+        if (t) SRCH.push({k: k, p: p, t: t, l: arLoose(raw)});
+      }
+    }
+    return SRCH;
+  }
+  var sPick=document.getElementById('sPick'), sList=document.getElementById('sList'),
+      sInput=document.getElementById('sInput');
+  function sRun(q){
+    var nq = arNorm(q), list, i, it, out = [], html = '';
+    if (nq.length < 3){ sList.innerHTML = '<div class="rempty">اكتب ٣ حروف على الأقل</div>'; return; }
+    list = buildSrch();
+    for (i=0; i<list.length && out.length<80; i++){
+      if (list[i].t.indexOf(nq) >= 0) out.push(list[i]);
+    }
+    if (!out.length){
+      var nl = arLoose(q);
+      if (nl.length >= 3){
+        for (i=0; i<list.length && out.length<80; i++){
+          if (list[i].l.indexOf(nl) >= 0) out.push(list[i]);
+        }
+      }
+    }
+    if (!out.length){ sList.innerHTML = '<div class="rempty">مفيش آية فيها الكلام ده</div>'; return; }
+    for (i=0; i<out.length; i++){
+      it = out[i];
+      var pr = it.k.split(':');
+      html += '<div class="jrow srow" data-k="'+it.k+'" data-p="'+it.p+'">' +
+              '<span class="snm">'+NAMES[(+pr[0])-1]+' · آية '+arNum(+pr[1])+'</span>' +
+              '<span class="snp">صفحة '+arNum(it.p)+'</span></div>';
+    }
+    sList.innerHTML = html;
+  }
+  function sOpen(){ sInput.value=''; sRun(''); sPick.classList.add('on'); try{ sInput.focus(); }catch(e){} }
+  function sClose(){ sPick.classList.remove('on'); }
+  document.getElementById('bSearch').addEventListener('click', sOpen);
+  sPick.addEventListener('click', function(e){ if (e.target === sPick) sClose(); });
+  sInput.addEventListener('input', function(){ sRun(sInput.value); });
+  sList.addEventListener('click', function(e){
+    var row = e.target.closest ? e.target.closest('.srow') : null;
+    if (!row) return;
+    var pr = row.getAttribute('data-k').split(':'), pg = +row.getAttribute('data-p');
+    sClose(); goto(pg);
+    setTimeout(function(){ openPanel(+pr[0], +pr[1]); }, 400);
+  });
 
   // ---------- panel ----------
   function openPanel(s,a){
