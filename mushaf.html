@@ -47,8 +47,10 @@ body{
 .quran .ay{cursor:pointer;transition:background .15s ease}
 .quran .ay.saved{background:rgba(var(--saved),.92)}
 .quran .ay.playing{background:rgba(var(--glass),.19);border-radius:4px}
-.quran .ay.syn{background:linear-gradient(180deg,rgba(224,240,219,.34),rgba(var(--glass),.27));
-  border-radius:5px;border:0;outline:0;box-shadow:none}
+.quran .ay.syn{position:relative;z-index:0;background:none;border:0;outline:0;box-shadow:none;
+  text-shadow:0 0 9px rgba(186,222,170,.50)}
+.quran .ay.syn::before{content:'';position:absolute;left:-.60em;right:-.84em;top:-.40em;height:2.34em;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side ellipse at 50% 50%, rgba(188,224,174,.66), rgba(188,224,174,.26) 44%, rgba(188,224,174,0) 80%)}
 .e{white-space:nowrap;padding:0 .03em;color:var(--green)}
 .pf{flex:none;text-align:center;color:var(--green);font-size:1em;font-weight:600;letter-spacing:.5px;padding-top:2px}
 
