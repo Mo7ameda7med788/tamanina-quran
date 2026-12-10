@@ -95,6 +95,7 @@ body{
 .rbtn{flex:1;min-width:0;justify-content:space-between;gap:6px}
 .rbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rbtn svg{flex:none;opacity:.7}
+.rtitle{text-align:center;font-size:14px;font-weight:800;color:var(--text);padding:2px 0 10px;flex:none}
 .rsearch{margin:2px 0 8px;flex:none}
 .rsearch input{width:100%;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--card);
   color:var(--text);font-family:inherit;font-size:13px;font-weight:600;padding:0 12px;outline:none}
@@ -109,7 +110,7 @@ body{
 .jump{position:fixed;inset:0;z-index:25;background:rgba(3,10,8,.55);backdrop-filter:blur(3px);
   display:none;align-items:flex-end}
 .jump.on{display:flex}
-.jsheet{width:100%;max-height:78vh;background:rgba(9,21,17,.99);border-radius:24px 24px 0 0;
+.jsheet{width:100%;max-width:520px;margin:0 auto;max-height:78vh;background:rgba(9,21,17,.99);border-radius:24px 24px 0 0;
   border-top:1px solid var(--border);display:flex;flex-direction:column;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
 .jtabs{display:flex;gap:8px;margin:6px 0 10px;flex:none}
 .jtab{flex:1;height:38px;border-radius:12px;border:1px solid var(--border);background:transparent;
@@ -200,7 +201,7 @@ body{
 <div class="jump" id="rPick">
   <div class="jsheet">
     <div class="grab"></div>
-    <div class="jtabs"><div class="jtab on" style="cursor:default">اختيار القارئ</div></div>
+    <div class="rtitle">اختيار القارئ</div>
     <div class="rsearch"><input id="rSearch" type="search" placeholder="ابحث باسم القارئ…" autocomplete="off"></div>
     <div class="jlist" id="rList"></div>
   </div>
