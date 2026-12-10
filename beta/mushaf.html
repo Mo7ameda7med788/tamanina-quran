@@ -47,6 +47,7 @@ body{
 .quran .ay{cursor:pointer;transition:background .15s ease}
 .quran .ay.saved{background:rgba(var(--saved),.92)}
 .quran .ay.playing{background:rgba(var(--playing),.95)}
+.ay.syn{background:rgba(52,211,153,.55);border-radius:5px;box-shadow:0 0 0 1px rgba(52,211,153,.35)}
 .e{white-space:nowrap;padding:0 .03em;color:var(--green)}
 .pf{flex:none;text-align:center;color:var(--green);font-size:1em;font-weight:600;letter-spacing:.5px;padding-top:2px}
 
@@ -530,8 +531,81 @@ body{
   }
   function stopAudio(){
     if (audio){ try{ audio.pause(); }catch(e){} audio=null; }
-    if (playingEl){ playingEl.classList.remove('playing'); playingEl=null; }
+    Array.prototype.forEach.call(tx.querySelectorAll('.ay.playing'), function(x){ x.classList.remove('playing'); });
+    playingEl = null;
+    clearSyn();
     setPlayIcon(false);
+  }
+  // ---------- word-by-word sync (توقيتات quran.com) ----------
+  var QDC_ID = {'Alafasy_128kbps':7, 'Abdurrahmaan_As-Sudais_192kbps':3, 'Husary_128kbps':6,
+                'Minshawy_Murattal_128kbps':9, 'Saood_ash-Shuraym_64kbps':10, 'Hani_Rifai_192kbps':5,
+                'Yasser_Ad-Dussary_128kbps':97};
+  var TM_CACHE = {}, AY_OFF = null, synTimer = null, synCur = null;
+  function qdcId(){ return QDC_ID[sel.value.slice(2)] || 0; }
+  function timings(surah, cb){
+    var id = qdcId(); if (!id) return cb(null);
+    var k = id + ':' + surah;
+    if (TM_CACHE[k]) return cb(TM_CACHE[k]);
+    fetch('https://api.qurancdn.com/api/qdc/audio/reciters/'+id+'/audio_files?chapter='+surah+'&segments=true')
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        var map = {}, af = (j.audio_files||[])[0];
+        if (af && af.verse_timings) af.verse_timings.forEach(function(v){
+          map[v.verse_key] = {from:v.timestamp_from, dur:v.duration, segs:v.segments};
+        });
+        TM_CACHE[k] = map; cb(map);
+      })
+      .catch(function(){ cb(null); });
+  }
+  function ayahOffsets(){
+    if (AY_OFF) return AY_OFF;
+    AY_OFF = {};
+    var cum = {}, p, i, P, e, key, on, off, prev;
+    for (p=1; p<=604; p++){
+      P = PAGES[p-1]; if (!P || !P.e) continue;
+      prev = -1;
+      for (i=0;i<P.e.length;i++){
+        e = P.e[i]; key = e[1]+':'+e[2];
+        on = e[0] - prev;
+        off = (cum[key] === undefined) ? 0 : cum[key];
+        if (!AY_OFF[key]) AY_OFF[key] = {};
+        AY_OFF[key][p] = off;
+        cum[key] = off + on;
+        prev = e[0];
+      }
+    }
+    return AY_OFF;
+  }
+  function ayahSpans(s,a){
+    return Array.prototype.slice.call(tx.querySelectorAll('.ay[data-s="'+s+'"][data-a="'+a+'"]'));
+  }
+  function clearSyn(){
+    if (synTimer){ clearInterval(synTimer); synTimer = null; }
+    if (synCur){ synCur.classList.remove('syn'); synCur = null; }
+  }
+  function startSyn(s,a){
+    clearSyn();
+    var spans = ayahSpans(s,a);
+    if (!spans.length || !audio) return;
+    var off = ((ayahOffsets()[s+':'+a]) || {})[state.page] || 0;
+    timings(s, function(map){
+      if (!audio || !state.cur || state.cur[0]!==s || state.cur[1]!==a) return;
+      var v = map && map[s+':'+a];
+      if (!v || !v.segs || !v.segs.length) return;
+      var scale = (audio.duration ? (audio.duration*1000) / v.dur : 1) || 1;
+      synTimer = setInterval(function(){
+        if (!audio){ clearSyn(); return; }
+        var t = audio.currentTime * 1000 * scale + v.from, idx = -1, i;
+        for (i=0;i<v.segs.length;i++){ if (t >= v.segs[i][1] && t < v.segs[i][2]){ idx = v.segs[i][0]; break; } }
+        if (idx < 0) idx = (t < v.segs[0][1]) ? v.segs[0][0] : v.segs[v.segs.length-1][0];
+        var want = spans[(idx - 1) - off] || null;
+        if (want !== synCur){
+          if (synCur) synCur.classList.remove('syn');
+          if (want) want.classList.add('syn');
+          synCur = want;
+        }
+      }, 90);
+    });
   }
   function playAyah(s,a,chain){
     var folder = sel.value.slice(2);
@@ -540,8 +614,9 @@ body{
     else stopAudio();
     state.cur=[s,a];
     audio = new Audio(url);
-    var el = tx.querySelector('.ay[data-s="'+s+'"][data-a="'+a+'"]');
-    if (el){ el.classList.add('playing'); playingEl=el; }
+    var els = ayahSpans(s,a);
+    if (els.length){ els.forEach(function(x){ x.classList.add('playing'); }); playingEl = els[0]; }
+    startSyn(s,a);
     setPlayIcon(true);
     audio.addEventListener('ended', function(){
       var i = ORDER.findIndex(function(p){ return p[0]===s && p[1]===a; });
