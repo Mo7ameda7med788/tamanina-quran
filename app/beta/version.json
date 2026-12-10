@@ -1,8 +1,8 @@
 {
-  "versionCode": 107,
-  "versionName": "6.24-beta27",
+  "versionCode": 108,
+  "versionName": "6.24-beta28",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
-  "size": 8681893,
-  "sha256": "809b67b587ce01ef2a4318946f1d9bd9f3e58893b64e0b1c79b5766bd6144ccd",
-  "notes": "تلاوات رمضان رجعت مدخل واحد زي الأول · شيل التشخيص وملف اللوج · تثبيت معرّف الجهاز في عدّاد التثبيت"
+  "size": 9206245,
+  "sha256": "c965b7b262f5bad4ca38ca5ca9fed133ea724a4409e36e4e8bd233b39757c284",
+  "notes": "المصحف بقى النسخة الجديدة بخطوط المصحف صفحة بصفحة (٦٠٤ صفحة) · تظليل الكلمة مع صوت القارئ · قائمة القراء بشكل جديد وفيها بحث · إصلاح تشغيل الاستماع"
 }
