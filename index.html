@@ -8799,25 +8799,6 @@ html[data-theme="beige"] .dl-del{border-color:#dcd7c4;color:#b4545a}
     return Promise.resolve(null);
   }
 
-  function probe(tok, status) {
-    try {
-      var c = tok ? jwtClaims(tok) : {};
-      var s = sess() || {};
-      fetch(BASE + "/dev_stats_probe", {
-        method: "POST",
-        headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
-        body: JSON.stringify([{
-          has_token: !!tok,
-          status: status || 0,
-          email: s.email || "",
-          uid: c.sub || null,
-          jwt_has_email: !!c.email,
-          ua: (navigator.userAgent || "").slice(0, 180)
-        }])
-      }).catch(function () {});
-    } catch (e) {}
-  }
-
   function fill(d) {
     if (!d || typeof d.devices !== "number") return false;
     elDev.textContent = num(d.devices);
@@ -8830,13 +8811,13 @@ html[data-theme="beige"] .dl-del{border-color:#dcd7c4;color:#b4545a}
     if (busy) return;
     busy = true;
     authToken().then(function (t) {
-      if (!t) { probe(null, 0); card.hidden = true; busy = false; return null; }
+      if (!t) { card.hidden = true; busy = false; return null; }
       return fetch(BASE + "/rpc/admin_stats", {
         method: "POST",
         headers: { apikey: KEY, Authorization: "Bearer " + t, "Content-Type": "application/json" },
         body: "{}"
       }).then(function (r) {
-        if (!r.ok) { probe(t, r.status); card.hidden = true; return null; }
+        if (!r.ok) { card.hidden = true; return null; }
         return r.json();
       }).catch(function () { card.hidden = true; return null; });
     }).then(function (d) {
