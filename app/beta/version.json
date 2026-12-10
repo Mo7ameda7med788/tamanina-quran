@@ -1,8 +1,8 @@
 {
-  "versionCode": 115,
-  "versionName": "6.24-beta35",
+  "versionCode": 116,
+  "versionName": "6.24-beta36",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
   "size": 8780196,
-  "sha256": "81410df39147688170dd11167f22c562946ebf784b148e61351fd76de5e8e3a0",
-  "notes": "تشغيل الآيات ورا بعض بجدولة الصوت وتجاوز الهامش الهادئ الواضح من غير تغيير ملفات التلاوة."
+  "sha256": "5aead7ea6155fc8736ff278bc5a6185f0cf37b7646fae2a167e6b0af49e1cfe4",
+  "notes": "تظليل زجاجي للكلمة الحالية مع القراء اللي عندهم توقيتات، وتقليب الصفحات تلقائيًا مع التلاوة."
 }
