@@ -105,9 +105,16 @@ body{
 .rrow.on{background:rgba(52,211,153,.10)}
 .rrow.on span.n{color:#bff5df}
 .rempty{padding:20px 6px;color:var(--muted);font-size:13px;font-weight:600;text-align:center}
-.srow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.srow{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:10px 6px}
+.srow .stp{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .srow .snm{font-weight:700}
 .srow .snp{color:var(--muted);font-size:11.5px;font-weight:700;flex:none}
+.srow .stx{font-family:'Hafs',serif;font-size:15.5px;line-height:1.95;color:#b9d4c9;
+  text-align:right;direction:rtl;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden}
+.srow .stx mark{background:rgba(52,211,153,.20);color:#eafff6;border-radius:5px;
+  padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.scnt{padding:8px 6px 2px;font-size:11.5px;font-weight:800;color:var(--emerald);flex:none}
 .playnote{font-size:11.5px;color:var(--muted);margin:8px 0 0;display:none}
 .playnote.on{display:block}
 
@@ -518,19 +525,56 @@ body{
 
   // ---------- search by ayah ----------
   var SRCH = null;
-  function arNorm(x){
-    return String(x || '')
-      .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08F0-\u08FF\u0640]/g, '')
-      .replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
-      .replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); })
-      .replace(/[\u0671\u0623\u0625\u0622]/g, '\u0627')
-      .replace(/\u0649/g, '\u064A').replace(/\u0626/g, '\u064A')
-      .replace(/\u0624/g, '\u0648').replace(/\u0621/g, '')
-      .replace(/\u0629/g, '\u0647')
-      .replace(/\s+/g, ' ').trim();
+  var LOOSE_CH = '\u0627\u0648\u064A\u0649\u0647\u0629\u0621';
+  function normMap(x){
+    var s = String(x || ''), out = '', map = [], i, ch, c, prevSpace = true;
+    for (i = 0; i < s.length; i++){
+      ch = s.charAt(i);
+      if (/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08F0-\u08FF\u0640]/.test(ch)) continue;
+      if (/[\u0660-\u0669]/.test(ch)) c = String(ch.charCodeAt(0) - 0x0660);
+      else if (/[\u06F0-\u06F9]/.test(ch)) c = String(ch.charCodeAt(0) - 0x06F0);
+      else if (ch === '\u0671' || ch === '\u0623' || ch === '\u0625' || ch === '\u0622') c = '\u0627';
+      else if (ch === '\u0649' || ch === '\u0626') c = '\u064A';
+      else if (ch === '\u0624') c = '\u0648';
+      else if (ch === '\u0621') continue;
+      else if (ch === '\u0629') c = '\u0647';
+      else c = ch;
+      if (/\s/.test(c)){ if (prevSpace) continue; c = ' '; prevSpace = true; }
+      else prevSpace = false;
+      out += c; map.push(i);
+    }
+    while (out.charAt(out.length - 1) === ' '){ out = out.slice(0, -1); map.pop(); }
+    while (out.charAt(0) === ' '){ out = out.slice(1); map.shift(); }
+    return {n: out, m: map};
   }
+  function arNorm(x){ return normMap(x).n; }
   function arLoose(x){
     return arNorm(x).replace(/[\u0627\u0648\u064A\u0649\u0647\u0629\u0621]/g, '');
+  }
+  function esc(x){
+    return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  // snippet of the ayah around the match, with the matched words highlighted
+  function snip(x, needle, loose){
+    var nm = normMap(x), hay = nm.n, map = nm.m, i, c, L = '', LM = [], idx, a0, a1, st, en;
+    if (loose){
+      for (i = 0; i < nm.n.length; i++){
+        c = nm.n.charAt(i);
+        if (LOOSE_CH.indexOf(c) >= 0) continue;
+        L += c; LM.push(nm.m[i]);
+      }
+      hay = L; map = LM;
+    }
+    idx = hay.indexOf(needle);
+    if (idx < 0) return esc(x.slice(0, 110)) + (x.length > 110 ? ' …' : '');
+    a0 = map[idx]; a1 = map[idx + needle.length - 1] + 1;
+    while (a0 > 0 && !/\s/.test(x.charAt(a0 - 1))) a0--;
+    while (a1 < x.length && !/\s/.test(x.charAt(a1))) a1++;
+    st = Math.max(0, a0 - 40); en = Math.min(x.length, a1 + 55);
+    if (st > 0) while (st < a0 && !/\s/.test(x.charAt(st))) st++;
+    if (en < x.length) while (en > a1 && !/\s/.test(x.charAt(en))) en++;
+    return (st > 0 ? '… ' : '') + esc(x.slice(st, a0)) + '<mark>' + esc(x.slice(a0, a1)) + '</mark>' +
+           esc(x.slice(a1, en)) + (en < x.length ? ' …' : '');
   }
   function buildSrch(){
     if (SRCH) return SRCH;
@@ -541,7 +585,7 @@ body{
       for (k in P.v){
         raw = String(P.v[k]).replace(/[\s\u0660-\u0669\u06F0-\u06F9]+$/, '');
         t = arNorm(raw);
-        if (t) SRCH.push({k: k, p: p, t: t, l: arLoose(raw)});
+        if (t) SRCH.push({k: k, p: p, t: t, l: arLoose(raw), x: raw});
       }
     }
     return SRCH;
@@ -549,27 +593,31 @@ body{
   var sPick=document.getElementById('sPick'), sList=document.getElementById('sList'),
       sInput=document.getElementById('sInput');
   function sRun(q){
-    var nq = arNorm(q), list, i, it, out = [], html = '';
+    var nq = arNorm(q), list, i, it, out = [], html = '', total = 0, loose = false, nl = '', needle;
     if (nq.length < 3){ sList.innerHTML = '<div class="rempty">اكتب ٣ حروف على الأقل</div>'; return; }
     list = buildSrch();
-    for (i=0; i<list.length && out.length<80; i++){
-      if (list[i].t.indexOf(nq) >= 0) out.push(list[i]);
-    }
-    if (!out.length){
-      var nl = arLoose(q);
+    for (i = 0; i < list.length; i++){ if (list[i].t.indexOf(nq) >= 0) total++; }
+    if (!total){
+      nl = arLoose(q);
       if (nl.length >= 3){
-        for (i=0; i<list.length && out.length<80; i++){
-          if (list[i].l.indexOf(nl) >= 0) out.push(list[i]);
-        }
+        loose = true;
+        for (i = 0; i < list.length; i++){ if (list[i].l.indexOf(nl) >= 0) total++; }
       }
     }
-    if (!out.length){ sList.innerHTML = '<div class="rempty">مفيش آية فيها الكلام ده</div>'; return; }
-    for (i=0; i<out.length; i++){
+    if (!total){ sList.innerHTML = '<div class="rempty">مفيش آية فيها الكلام ده</div>'; return; }
+    needle = loose ? nl : nq;
+    html = '<div class="scnt">' + arNum(total) + (total === 1 ? ' نتيجة' : ' نتيجة') +
+           (total > 80 ? ' · بنعرض أول ٨٠' : '') + '</div>';
+    for (i = 0; i < list.length && out.length < 80; i++){
+      if ((loose ? list[i].l : list[i].t).indexOf(needle) >= 0) out.push(list[i]);
+    }
+    for (i = 0; i < out.length; i++){
       it = out[i];
       var pr = it.k.split(':');
-      html += '<div class="jrow srow" data-k="'+it.k+'" data-p="'+it.p+'">' +
-              '<span class="snm">'+NAMES[(+pr[0])-1]+' · آية '+arNum(+pr[1])+'</span>' +
-              '<span class="snp">صفحة '+arNum(it.p)+'</span></div>';
+      html += '<div class="jrow srow" data-k="' + it.k + '" data-p="' + it.p + '">' +
+              '<div class="stp"><span class="snm">' + NAMES[(+pr[0]) - 1] + ' · آية ' + arNum(+pr[1]) + '</span>' +
+              '<span class="snp">صفحة ' + arNum(it.p) + '</span></div>' +
+              '<div class="stx">' + snip(it.x, needle, loose) + '</div></div>';
     }
     sList.innerHTML = html;
   }
