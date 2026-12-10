@@ -141,16 +141,27 @@ body{
   z-index:30;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (max-height:700px){.quran{font-size:17.5px}}
+
+/* ---------- الشريط العلوي: شرائح متساوية + inset لشريط الحالة ---------- */
+.topbar{position:relative;z-index:3;background:var(--bg);display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;align-items:center;gap:8px;flex:none;
+  padding:calc(9px + var(--sat, env(safe-area-inset-top, 0px))) 12px 10px !important;justify-content:initial !important}
+.topbar .ttl{display:none !important}
+.topbar .tb{width:100% !important;min-width:0;max-width:none;box-sizing:border-box;justify-self:stretch;
+  display:flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 8px;border-radius:13px;
+  border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit;
+  font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden}
+.topbar .tb svg{width:15px;height:15px;flex:none;opacity:.8}
 </style>
 </head>
 <body>
 <div class="topbar">
-  <div class="ttl">المصحف</div>
-  <button class="chip" id="bJump" type="button">
+  
+  <button class="tb" id="bJump" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
     <span id="chipTx">السور والأجزاء</span>
   </button>
-  <button class="chip" id="bSearch" type="button">
+  <button class="tb" id="bSearch" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
     <span>بحث بالآية</span>
   </button>
