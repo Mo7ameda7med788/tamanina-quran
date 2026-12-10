@@ -568,7 +568,7 @@ body{
     a0 = map[idx]; a1 = map[idx + needle.length - 1] + 1;
     while (a0 > 0 && !/\s/.test(x.charAt(a0 - 1))) a0--;
     while (a1 < x.length && !/\s/.test(x.charAt(a1))) a1++;
-    st = Math.max(0, a0 - 40); en = Math.min(x.length, a1 + 55);
+    st = Math.max(0, a0 - 22); en = Math.min(x.length, a1 + 32);
     if (st > 0) while (st < a0 && !/\s/.test(x.charAt(st))) st++;
     if (en < x.length) while (en > a1 && !/\s/.test(x.charAt(en))) en++;
     return (st > 0 ? '… ' : '') + esc(x.slice(st, a0)) + '<mark>' + esc(x.slice(a0, a1)) + '</mark>' +
@@ -606,8 +606,8 @@ body{
     if (!total){ sList.innerHTML = '<div class="rempty">مفيش آية فيها الكلام ده</div>'; return; }
     needle = loose ? nl : nq;
     html = '<div class="scnt">' + arNum(total) + (total === 1 ? ' نتيجة' : ' نتيجة') +
-           (total > 50 ? ' · بنعرض أول ٥٠' : '') + '</div>';
-    for (i = 0; i < list.length && out.length < 50; i++){
+           (total > 25 ? ' · بنعرض أول ٢٥' : '') + '</div>';
+    for (i = 0; i < list.length && out.length < 25; i++){
       if ((loose ? list[i].l : list[i].t).indexOf(needle) >= 0) out.push(list[i]);
     }
     for (i = 0; i < out.length; i++){
