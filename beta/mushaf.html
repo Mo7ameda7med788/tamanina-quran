@@ -231,9 +231,11 @@ body{
   }
   function fit(){
     var H = quran.clientHeight, W = quran.clientWidth;
-    var lh = H/15;
+    var nRows = tx.children.length;
+    var sparse = nRows <= 11;
+    tx.style.paddingTop = '0';
+    var lh = H/15, i, el, maxW = 1;
     tx.style.lineHeight = lh + 'px';
-    var i, el, maxW = 1;
     tx.style.whiteSpace = 'nowrap';
     tx.style.fontSize = '100px';
     for (i=0;i<tx.children.length;i++){
@@ -243,16 +245,56 @@ body{
     }
     tx.style.whiteSpace = 'normal';
     var fs = W * 100 / maxW;
-    if (fs > lh/1.02) fs = lh/1.02;
-    if (!(fs > 4)) fs = 12;
-    tx.style.fontSize = fs + 'px';
+    if (sparse) fs = (W - 4) * 100 / maxW;
+    var rows = [], n, nw, extra, jinfo = '', guard = 0, maxNw = 0, R;
+    while (true){
+      lh = sparse ? Math.min(H/nRows, fs*1.85) : H/15;
+      if (fs > lh/1.02) fs = lh/1.02;
+      if (!(fs > 4)) fs = 12;
+      tx.style.fontSize = fs + 'px';
+      tx.style.lineHeight = lh + 'px';
+      rows = []; maxNw = 0;
+      for (i=0;i<tx.children.length;i++){
+        el = tx.children[i];
+        if (el.className !== 'r') continue;
+        n = el.children.length;
+        if (n < 2){ rows.push(null); continue; }
+        el.style.display = 'inline-block'; el.style.whiteSpace = 'nowrap';
+        nw = el.getBoundingClientRect().width;
+        el.style.display = ''; el.style.whiteSpace = '';
+        rows.push({el: el, n: n, nw: nw});
+        if (nw > maxNw) maxNw = nw;
+      }
+      if (maxNw <= W - 1 || guard++ >= 3) break;
+      fs = fs * (W - 2) / maxNw;
+    }
     var g = 0;
     while (tx.offsetHeight > H+1 && g++ < 6){
       lh = lh*(H-1)/tx.offsetHeight;
       tx.style.lineHeight = lh + 'px';
     }
     if (fs > lh/1.02){ fs = lh/1.02; tx.style.fontSize = fs + 'px'; }
-    document.body.setAttribute('data-fit', fs.toFixed(1)+'/'+Math.round(lh)+'/'+W);
+    for (i=0;i<rows.length;i++){
+      R = rows[i];
+      if (!R){ jinfo += 'x'; continue; }
+      if (sparse){
+        R.el.style.textAlign = 'center'; R.el.style.textAlignLast = 'center';
+        R.el.style.whiteSpace = 'nowrap'; jinfo += 'c'; continue;
+      }
+      extra = (W - R.nw) / (R.n - 1);
+      if (extra > fs * 0.7){
+        R.el.style.textAlign = 'right'; R.el.style.textAlignLast = 'right';
+        R.el.style.whiteSpace = 'nowrap'; jinfo += 'n';
+      } else {
+        R.el.style.textAlign = ''; R.el.style.textAlignLast = '';
+        R.el.style.whiteSpace = ''; jinfo += 'j';
+      }
+    }
+    var pad = (H - tx.offsetHeight) / 2;
+    if (pad > 1) tx.style.paddingTop = pad + 'px';
+    window.__rowinfo = rows.map(function(R2){ return R2 ? [R2.n, Math.round(R2.nw), Math.round((W-R2.nw)/(R2.n-1))] : null; });
+    window.__fs = fs; window.__W = W; window.__sparse = sparse; window.__nRows = nRows;
+    document.body.setAttribute('data-fit', fs.toFixed(1)+'/'+Math.round(lh)+'/'+W+'/'+(sparse?'S':'F')+'/'+jinfo);
   }
   function renderPage(n){
     n = Math.max(1, Math.min(604, n));
@@ -268,8 +310,16 @@ body{
     }
     var endAt = {};
     for (i=0;i<ends.length;i++) endAt[ends[i][0]] = ends[i];
-    var html = '', wi = 0;
-    for (var row=1; row<=15; row++){
+    var html = '', wi = 0, lastRow = 0, firstRow = 16, rr, hasSname = false;
+    for (rr=1; rr<=15; rr++){ if (hd[rr] && hd[rr][0] === 'n') hasSname = true; }
+    if (!hasSname && P.e.length && P.e[0][1] === P.s && P.e[0][2] === 1){
+      html += '<div class="sname">سورة ' + NAMES[P.s-1] + '</div>';
+    }
+    for (rr=1; rr<=15; rr++){
+      if (hd[rr] || (lens[rr-1] || 0) > 0){ if (rr < firstRow) firstRow = rr; lastRow = rr; }
+    }
+    if (!lastRow){ firstRow = 1; lastRow = 1; }
+    for (var row=firstRow; row<=lastRow; row++){
       var h = hd[row];
       if (h){
         html += (h[0]==='n') ? '<div class="sname">سورة '+NAMES[h[1]-1]+'</div>'
