@@ -1,8 +1,8 @@
 {
-  "versionCode": 118,
-  "versionName": "6.24-beta38",
+  "versionCode": 119,
+  "versionName": "6.24-beta39",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
   "size": 8780196,
-  "sha256": "45f1e48e44f930907c01e1b89ef94a1aed12315988a77bfe2b2c32793d3a1c4c",
-  "notes": "تظليل الكلمة الحالية بنور أخضر ناعم ورا الكلمة من غير مستطيل، مع تقليب الصفحات تلقائيًا أثناء التلاوة."
+  "sha256": "53961c64aae2af6831bb504f1e43b17b0e2a06e9be126739081b2b278761b39b",
+  "notes": "نفس تحديث 6.38 بس للبيتا: تظليل الكلمة بنور أخضر ناعم جوه التطبيق كمان، مش على الموقع بس."
 }
