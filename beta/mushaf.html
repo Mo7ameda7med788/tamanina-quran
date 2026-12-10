@@ -39,6 +39,7 @@ body{
 .tx{width:100%;font-family:'Hafs','Amiri Quran',serif;font-size:19.5px;line-height:2.05;color:var(--ink);
   text-align:justify;text-align-last:center}
 .ssp{text-align:center;color:var(--green);font-family:'Cairo',sans-serif;font-size:.6em;font-weight:700;line-height:1.7;margin:.28em 0 .1em;padding:.1em 0;border-top:1px solid var(--green-line);border-bottom:1px solid var(--green-line);letter-spacing:0}
+.nw{white-space:nowrap}
 .bsm{text-align:center;font-family:'Hafs',serif;font-size:.86em;color:#1d2a12;margin:0 0 .35em}
 .quran .ay{cursor:pointer;border-radius:7px;padding:0 .12em;margin:0 -.12em;
   transition:background .18s ease, box-shadow .18s ease}
@@ -222,6 +223,18 @@ body{
   }
 
   // ---------- page rendering ----------
+  function orphanLast(){
+    var list = tx.querySelectorAll('.nw');
+    if (!list.length) return false;
+    var nw = list[list.length-1], prev = nw.previousSibling;
+    if (!prev || prev.nodeType !== 3 || !prev.length) return false;
+    try{
+      var rng = document.createRange();
+      rng.setStart(prev, prev.length-1); rng.setEnd(prev, prev.length);
+      var a = rng.getBoundingClientRect(), b = nw.getBoundingClientRect();
+      return (b.top - a.top) > 6;
+    }catch(e){ return false; }
+  }
   function over(){ return tx.offsetHeight > quran.clientHeight - 4; }
   function fit(){
     var fs = 19.5;
@@ -233,6 +246,8 @@ body{
       while (!over() && fs < 26 && guard++ < 90){ fs += 0.3; tx.style.fontSize = fs + 'px'; }
       fs -= 0.3; tx.style.fontSize = fs + 'px';
     }
+    var g2 = 0;
+    while (orphanLast() && g2++ < 12 && fs > 12){ fs -= 0.4; tx.style.fontSize = fs + 'px'; }
     quran.style.alignItems = (tx.offsetHeight < quran.clientHeight*0.8) ? 'center' : 'flex-start';
     document.body.setAttribute('data-fit', fs.toFixed(1) + '/' + tx.offsetHeight + '/' + quran.clientHeight);
   }
@@ -253,7 +268,11 @@ body{
         html += '<div class="ssp">سورة '+NAMES[x[0]-1]+'</div>';
         if (x[0] !== 9) html += '<div class="bsm">'+BASM+'</div>';
       }
-      html += '<span class="ay" data-s="'+x[0]+'" data-a="'+x[1]+'">'+x[3]+'<span class="mk">'+arNum(x[1])+'</span></span>';
+      var body = String(x[3]).replace(/\s+$/,'');
+      var cut = body.lastIndexOf(' ');
+      var head = cut > 0 ? body.slice(0, cut+1) : '';
+      var lastw = cut > 0 ? body.slice(cut+1) : body;
+      html += '<span class="ay" data-s="'+x[0]+'" data-a="'+x[1]+'">'+head+'<span class="nw">'+lastw+'<span class="mk">'+arNum(x[1])+'</span></span></span>';
     }
     tx.innerHTML = html;
     pf.textContent = arNum(n);
