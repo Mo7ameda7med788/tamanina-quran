@@ -257,7 +257,7 @@ body{
       note=document.getElementById('pNote'), toastEl=document.getElementById('toast');
 
   var state = { page: 286, cur: null };
-  var audio = null, activeAyah = null, ayahQueue = null, tafCache = {}, ORDER = [], VTEXT = {};
+  var audio = null, activeAyah = null, ayahQueue = null, nextAyahAudio = null, tafCache = {}, ORDER = [], VTEXT = {};
 
   // ---------- favourites ----------
   function favs(){ try{ return JSON.parse(localStorage.getItem(FAV_KEY)||'[]'); }catch(e){ return []; } }
@@ -688,7 +688,15 @@ body{
     ayahSpans(s,a).forEach(function(x){ x.classList.add('playing'); });
     startSyn(s,a);
   }
+  function clearAyahPreload(){
+    if (!nextAyahAudio) return;
+    var el=nextAyahAudio.player;
+    nextAyahAudio=null;
+    el.removeAttribute('src');
+    el.load();
+  }
   function stopAudio(){
+    clearAyahPreload();
     var old=audio; audio=null; activeAyah=null; ayahQueue=null;
     if (old){ try{ old.pause(); }catch(e){} }
     clearPlaying();
@@ -767,24 +775,44 @@ body{
       }, 90);
     });
   }
-  function playAyah(s,a,chain){
-    var folder = sel.value.slice(2);
-    var url = 'https://everyayah.com/data/'+folder+'/'+String(s).padStart(3,'0')+String(a).padStart(3,'0')+'.mp3';
-    if (!chain){ stopAudio(); ayahQueue=ORDER.slice(); }
-    var player = new Audio(url);
+  function ayahAudioUrl(s,a){
+    return 'https://everyayah.com/data/'+sel.value.slice(2)+'/'+String(s).padStart(3,'0')+String(a).padStart(3,'0')+'.mp3';
+  }
+  function playAyah(s,a,chain,queue){
+    var url=ayahAudioUrl(s,a);
+    if (!chain){ stopAudio(); ayahQueue=queue || ORDER.slice(); }
+    var player;
+    if (nextAyahAudio && nextAyahAudio.url===url && !nextAyahAudio.player.error){
+      player=nextAyahAudio.player;
+      nextAyahAudio=null;
+    } else {
+      clearAyahPreload();
+      player=new Audio(url);
+    }
+    var i=ayahQueue.findIndex(function(p){ return p[0]===s && p[1]===a; });
+    var next=i>=0 ? ayahQueue[i+1] : null;
     audio = player;
     activeAyah=[s,a];
     paintPlaying();
     setPlayIcon(true);
     player.addEventListener('ended', function(){
       if (audio !== player) return;
-      var i = ayahQueue.findIndex(function(p){ return p[0]===s && p[1]===a; });
-      if (i>=0 && i<ayahQueue.length-1){ playAyah(ayahQueue[i+1][0], ayahQueue[i+1][1], true); }
+      if (next){ playAyah(next[0], next[1], true); }
       else { stopAudio(); }
     });
     function fail(msg){ if (audio===player){ stopAudio(); toast(msg); } }
     player.addEventListener('error', function(){ fail('الصوت مش متاح للقارئ ده، جرّب قارئ تاني'); });
     player.play().catch(function(){ fail('مش قادر يشغّل الصوت'); });
+    if (next){
+      player.addEventListener('playing', function(){
+        if (audio!==player || nextAyahAudio) return;
+        var nextUrl=ayahAudioUrl(next[0],next[1]), preload=new Audio();
+        preload.preload='auto';
+        nextAyahAudio={url:nextUrl,player:preload};
+        preload.src=nextUrl;
+        preload.load();
+      }, {once:true});
+    }
   }
   function playSurah(s){
     var r = SR[+sel.value.slice(2)];
@@ -810,8 +838,7 @@ body{
     if (audio && state.cur){
       if (reciterMode()==='a') {
         var current=activeAyah || state.cur, queue=ayahQueue;
-        playAyah(current[0], current[1], false);
-        if (queue) ayahQueue=queue;
+        playAyah(current[0], current[1], false, queue);
       }
       else playSurah(state.cur[0]);
     }

@@ -1,8 +1,8 @@
 {
-  "versionCode": 113,
-  "versionName": "6.24-beta33",
+  "versionCode": 114,
+  "versionName": "6.24-beta34",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
   "size": 8780196,
-  "sha256": "0f257e19dc60eaec83bb07666779a44f85744fe9acb79f8b5033182c43ddbf5f",
-  "notes": "التلاوة بتكمّل لما تقفل لوحة الآية أو تقلّب الصفحة، وزر الإيقاف جنب الأسهم. إزالة صورة المصحف القديمة."
+  "sha256": "6900c9cde3cc0b46f4fb381bc0071c4eff461ae0cdcc20b4aad24f3e8bd10b67",
+  "notes": "تحميل الآية التالية مسبقًا لتقليل الانتظار بين الآيات من غير تعديل ملفات الصوت."
 }
