@@ -1,8 +1,8 @@
 {
-  "versionCode": 105,
-  "versionName": "6.24-beta25",
+  "versionCode": 104,
+  "versionName": "6.24-beta24",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
   "size": 8685989,
-  "sha256": "e5a1f44a729a077998d6449979c2a227252060822a61e2998d2a1045e65de294",
-  "notes": "نسخة نظيفة للتجربة: نفس كود البيتا بدون أي تسجيل تشخيص"
+  "sha256": "30bc4a141e83ccc8a0360d02b4aad7448615c5d7de86d4d9322f82be7c105e06",
+  "notes": "نسخة تشخيص: بتسجل كل خطوة من خطوات الفتح في ملف tamanina-trace.txt جوه مجلد التنزيلات وفي إشعار، وبتكتب أي خطأ بالستاك كامل"
 }
