@@ -671,10 +671,13 @@ body{
       ? '<rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'
       : '<path d="M8 5.5v13a1 1 0 0 0 1.5.87l10-6.5a1 1 0 0 0 0-1.74l-10-6.5A1 1 0 0 0 8 5.5Z"/>';
   }
-  function stopAudio(){
-    if (audio){ try{ audio.pause(); }catch(e){} audio=null; }
+  function clearPlaying(){
     Array.prototype.forEach.call(tx.querySelectorAll('.ay.playing'), function(x){ x.classList.remove('playing'); });
     playingEl = null;
+  }
+  function stopAudio(){
+    if (audio){ try{ audio.pause(); }catch(e){} audio=null; }
+    clearPlaying();
     clearSyn();
     setPlayIcon(false);
   }
@@ -752,7 +755,7 @@ body{
   function playAyah(s,a,chain){
     var folder = sel.value.slice(2);
     var url = 'https://everyayah.com/data/'+folder+'/'+String(s).padStart(3,'0')+String(a).padStart(3,'0')+'.mp3';
-    if (chain){ if (audio){ try{audio.pause();}catch(e){} } if (playingEl) playingEl.classList.remove('playing'); }
+    if (chain){ if (audio){ try{audio.pause();}catch(e){} } clearPlaying(); }
     else stopAudio();
     state.cur=[s,a];
     audio = new Audio(url);
