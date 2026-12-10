@@ -5434,9 +5434,7 @@ function hasSurah(r,n){
 function build(){
   if(typeof allReciters==='undefined'||!allReciters.length) return false;
   var order=CANDS.slice();
-  /* خلط ثابت مربوط بتاريخ اليوم — نفس الخلط بالحرف اللي في التطبيق (xorshift32) */
-  var st=(function(){var d=new Date();var v=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();return v||1;})();
-  for(var j=order.length-1;j>0;j--){st^=st<<13;st^=st>>>17;st^=st<<5;var q=(st>>>1)%(j+1);var t=order[j];order[j]=order[q];order[q]=t;}
+  for(var j=order.length-1;j>0;j--){var q=Math.floor(Math.random()*(j+1));var t=order[j];order[j]=order[q];order[q]=t;}
   var out=[], seen={}, seenS={};
   for(var k=0;k<order.length && out.length<3;k++){
     var c=order[k]; if(seenS[c[1]]) continue;
