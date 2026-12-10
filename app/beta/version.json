@@ -1,8 +1,8 @@
 {
-  "versionCode": 106,
-  "versionName": "6.24-beta26",
+  "versionCode": 107,
+  "versionName": "6.24-beta27",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
-  "size": 8685989,
-  "sha256": "557e9711f67f6b2e9737afc8f798ef7146155c552c93741f639c5d7da1969a73",
-  "notes": "إصلاح سبب قفل التطبيق: أسماء الشاشات في مانيفست البيتا رجعت كاملة"
+  "size": 8681893,
+  "sha256": "809b67b587ce01ef2a4318946f1d9bd9f3e58893b64e0b1c79b5766bd6144ccd",
+  "notes": "تلاوات رمضان رجعت مدخل واحد زي الأول · شيل التشخيص وملف اللوج · تثبيت معرّف الجهاز في عدّاد التثبيت"
 }
