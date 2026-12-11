@@ -1,8 +1,8 @@
 {
- "versionCode": 149,
- "versionName": "6.24-beta69",
+ "versionCode": 150,
+ "versionName": "6.24-beta70",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
- "size": 9112101,
- "sha256": "ed2de568ded34895ffed2f66a84099f173aa8154577a84a48da922eaafd739f2",
- "notes": "جديد beta69: تذكير الصلاة بقى ٢٠ نص مختلف (٥ صلوات × ٤ مراحل) بكلام مصري ووقت-مناسب لكل صلاة، وبعد الرابع يقف. وكمان إصلاح تعليق أول فتح بعد التحديث (نقل شغل الإقلاع التقيل بره الـmain thread)."
+ "size": 9116197,
+ "sha256": "bb26639571ad8cf487b6d9748ffc2ee221ac085df2610a6ca09efea92ee4efa9",
+ "notes": "جديد beta70: نظام الصلوات الفائتة — كل صلاة عدّى وقتها ومتعلّمتش بتتسجل فائتة، قايمة بالفوائت (اليوم + الصلاة) وزرار «قضيتها»، والتعليم مسموح بس للصلاة الجارية."
 }
