@@ -1,8 +1,8 @@
 {
- "versionCode": 147,
- "versionName": "6.24-beta67",
+ "versionCode": 148,
+ "versionName": "6.24-beta68",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
  "size": 9112101,
- "sha256": "4a5ca523bbb75c66180187e3af1728fc2116fd51473872d0005fb88265e5f299",
- "notes": "جديد beta67: تذكير الصلاة بقى صامت بالكامل — الصوت الوحيد هو الأذان في وقته، وأي تذكير بعده إشعار من غير صوت."
+ "sha256": "4b9d54eb9a4c4edc6701652b1ad9903bf19964c07742ea3611d8b415870db665",
+ "notes": "جديد beta68: تذكير الصلاة بقى بصوت زي أي إشعار مهم، والصلاة على النبي بتصوّت عادي — وبتسكت بس لو صادفت وقت الأذان."
 }
