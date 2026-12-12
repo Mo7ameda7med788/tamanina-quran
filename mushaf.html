@@ -1320,7 +1320,15 @@ body{
     if (tStart===null) return;
     var dx = e.changedTouches[0].clientX - tStart; tStart=null;
     if (Math.abs(dx) < 55) return;
-    if (dx > 0) goto(state.page-1); else goto(state.page+1);
+    /* الاتجاه بيتحدد من مكان سهم «التالي» على الشاشة نفسها */
+    var towardNext = true;
+    try {
+      var nr = document.getElementById('bNext').getBoundingClientRect();
+      var pr = document.getElementById('bPrev').getBoundingClientRect();
+      var nextOnRight = (nr.left + nr.width / 2) > (pr.left + pr.width / 2);
+      towardNext = nextOnRight ? (dx > 0) : (dx < 0);
+    } catch (err) { towardNext = (dx < 0); }
+    if (towardNext) goto(state.page+1); else goto(state.page-1);
   }, {passive:true});
 
   // ---------- jump sheet ----------
