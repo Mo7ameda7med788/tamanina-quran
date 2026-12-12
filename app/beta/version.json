@@ -1,8 +1,8 @@
 {
- "versionCode": 152,
- "versionName": "6.43-beta152",
+ "versionCode": 153,
+ "versionName": "6.43-beta153",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
  "size": 9120293,
- "sha256": "9e660317ff9cdde7042d08041b1cbb3d1958d39ca6dbed4709e08352e0ed9b5c",
- "notes": "جديد beta152: المصحف في التطبيق بقى زي الموقع بالحرف — السحب لليمين = الصفحة التالية (الصفحة الشمال تفتح)، ونفس ماركر التلاوة الأخضر، ونفس قائمة القراء (أحمد نعينع مجود + مرتل)."
+ "sha256": "b56dbbd9e002072500fa1d200f0aca7fef90f050625864c0f8b9cbc51d2f2d6a",
+ "notes": "جديد beta153: هيدر الشاشة الرئيسية — التاريخ الهجري بقى «٤ رجب ١٤٤٨ هـ من الأشهر الحُرُم» من غير النقطة الفاصلة."
 }
