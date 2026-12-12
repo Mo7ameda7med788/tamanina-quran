@@ -1,8 +1,8 @@
 {
- "versionCode": 150,
- "versionName": "6.24-beta70",
+ "versionCode": 151,
+ "versionName": "6.43-beta151",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
- "size": 9116197,
- "sha256": "bb26639571ad8cf487b6d9748ffc2ee221ac085df2610a6ca09efea92ee4efa9",
- "notes": "جديد beta70: نظام الصلوات الفائتة — كل صلاة عدّى وقتها ومتعلّمتش بتتسجل فائتة، قايمة بالفوائت (اليوم + الصلاة) وزرار «قضيتها»، والتعليم مسموح بس للصلاة الجارية."
+ "size": 9120293,
+ "sha256": "49daafdf145a9a031c5d0d4285a3b071eb3335c2ff3da42db5d57abde7c791a5",
+ "notes": "جديد beta151: الأذان بقى setAlarmClock (أعلى أولوية، بيحترم Doze)، وشبكة أمان JobScheduler كل ٦ ساعات بتعيد الجدولة لو المنبهات ضاعت، وإشعار هادي لو إذن المنبه الدقيق مقفول (بيتشال لوحده أول ما يتفتح)، وأي فشل في تشغيل خدمة الأذان بقى يبان للمستخدم بدل ما يتسجل بصمت."
 }
