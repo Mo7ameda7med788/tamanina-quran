@@ -518,7 +518,7 @@ body{
       fit();
     });
   }
-  function goto(n,following){ closePanel(); clearSyn(); renderPage(n); if (!following) paintPlaying(); }
+  function goto(n,following){ closePanel(); clearSyn(); renderPage(n); paintPlaying(); }
   function layout(){
     var st = document.querySelector('.stage'), sh = document.querySelector('.sheet');
     var availH = Math.max(200, st.clientHeight), availW = Math.max(160, st.clientWidth);
