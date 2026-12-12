@@ -1326,8 +1326,9 @@ body{
       var nr = document.getElementById('bNext').getBoundingClientRect();
       var pr = document.getElementById('bPrev').getBoundingClientRect();
       var nextOnRight = (nr.left + nr.width / 2) > (pr.left + pr.width / 2);
-      towardNext = nextOnRight ? (dx > 0) : (dx < 0);
-    } catch (err) { towardNext = (dx < 0); }
+      /* المصحف الورقي: الصفحة الشمال هي اللي بعدها، فالسحب لليمين = الصفحة التالية */
+      towardNext = nextOnRight ? (dx < 0) : (dx > 0);
+    } catch (err) { towardNext = (dx > 0); }
     if (towardNext) goto(state.page+1); else goto(state.page-1);
   }, {passive:true});
 
