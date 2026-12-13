@@ -1,8 +1,8 @@
 {
- "versionCode": 166,
- "versionName": "6.43-beta166",
- "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
- "size": 9132581,
- "sha256": "afd11a0078e5c83a9e8d9ae3a841c6a08f995e70d0f66014c623c43d797b108b",
- "notes": "جديد beta166: المصحف جوه التطبيق بقى يقيس الصفحة بعد ما خط حفص يتحمّل، فالصفحة بتدخل كاملة من غير قص في أول سطر، واسم السورة والجزء في رأس الصفحة مايطلعوش بره الورقة. ومعاها فتح المصحف على الآية اللي بتتسمع (165) وإصلاح سرعة قسم القراء (164)."
+  "versionCode": 167,
+  "versionName": "6.43-beta167",
+  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
+  "size": 9132581,
+  "sha256": "e346f72be5f17a94dc28b9192340ad6f8063e5fa26a743c6de0f65248ebf767f",
+  "notes": "إصلاح الصوت: التلاوة تكمل وانت داخل المصحف، والاستماع لآية يشتغل على طول"
 }
