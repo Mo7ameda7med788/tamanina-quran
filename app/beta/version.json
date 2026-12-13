@@ -1,8 +1,8 @@
 {
- "versionCode": 156,
- "versionName": "6.43-beta156",
+ "versionCode": 157,
+ "versionName": "6.43-beta157",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
  "size": 9124389,
- "sha256": "17fccd53134aaa81fbe67d395c1c46e14750c026830fa252ccdff82c8d467406",
- "notes": "جديد beta156: سطر «خلي التطبيق يشتغل في الخلفية» بقى عربي بالكامل حسب نوع الجهاز."
+ "sha256": "c434c0713f5d345e635b4176a70a3161360dfddee09dc2df90ea9eca06ff7d47",
+ "notes": "جديد beta157: الأذان بيشتغل على الوضع الصامت — بيرفع صوت المنبه ويرجّعه زي ما كان، وقناة إشعار الأذان بقت من نوع المنبه، وزودنا سطر «الأذان على الوضع الصامت» في الإعدادات."
 }
