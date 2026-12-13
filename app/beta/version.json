@@ -1,8 +1,8 @@
 {
- "versionCode": 155,
- "versionName": "6.43-beta155",
+ "versionCode": 156,
+ "versionName": "6.43-beta156",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
  "size": 9124389,
- "sha256": "737b39a2dbf16dfb6f1d085f2c771aa35003a9cbdff05cdc8eb918b834fc8fb1",
- "notes": "جديد beta155: سطر «خلي التطبيق يشتغل في الخلفية» في الإعدادات بيفتح شاشة التشغيل التلقائي المناسبة لنوع الجهاز (Vivo/iQOO, Xiaomi/Redmi/POCO, Oppo/Realme/OnePlus, Huawei/Honor, Samsung, Infinix/Tecno, Meizu) وبيرجع لصفحة التطبيق لو مش موجودة، وبيتحول للأخضر لما التطبيق يبقى مستثنى من تحسين البطارية."
+ "sha256": "17fccd53134aaa81fbe67d395c1c46e14750c026830fa252ccdff82c8d467406",
+ "notes": "جديد beta156: سطر «خلي التطبيق يشتغل في الخلفية» بقى عربي بالكامل حسب نوع الجهاز."
 }
