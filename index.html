@@ -8664,6 +8664,11 @@ html[data-theme="beige"] .top-app-header[data-p="home"]{background:#f4f3ea;borde
 .tam-foot{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 16px 96px;opacity:.8}
 .tam-foot-ic{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--text-sub);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .tam-foot-ic svg{width:18px;height:18px}
+
+/* v37b: الهيدر يطول بحريته ومايقصّش أول صف من الشبكة (خط القاهرة بيغيّر الارتفاعات) */
+.top-app-header[data-p="home"]{height:auto !important;min-height:0 !important;max-height:none !important;overflow:visible !important}
+.tam-grid{display:grid !important;grid-template-columns:1fr 1fr !important;grid-auto-rows:auto !important;overflow:visible !important}
+.tam-grid > .tam-tile{display:flex !important;visibility:visible !important;opacity:1 !important;height:auto !important}
 </style>
 
 <script>
