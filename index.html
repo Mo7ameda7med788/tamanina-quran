@@ -5567,7 +5567,7 @@ function ptCalc(y,m,d,lat,lng,tz){
 if(typeof module!=='undefined')module.exports=ptCalc;
 
 (function(){
-var card=document.getElementById('ptCard'),pt=document.getElementById('pt');if(!card||!pt)return;
+var card=document.getElementById('ptCard')||document.getElementById('ptTile'),pt=document.getElementById('pt');if(!card||!pt)return;
 var CITIES=[['القاهرة',30.0444,31.2357],['الجيزة',30.0131,31.2089],['الإسكندرية',31.2001,29.9187],['المنصورة',31.0409,31.3785],['طنطا',30.7865,31.0004],['الزقازيق',30.5877,31.5020],['دمنهور',31.0409,30.4717],['بنها',30.4660,31.1848],['شبين الكوم',30.5972,30.9876],['كفر الشيخ',31.1107,30.9388],['دمياط',31.4165,31.8133],['بورسعيد',31.2653,32.3019],['الإسماعيلية',30.5965,32.2715],['السويس',29.9668,32.5498],['العريش',31.1316,33.7984],['الفيوم',29.3084,30.8428],['بني سويف',29.0661,31.0994],['المنيا',28.1099,30.7503],['أسيوط',27.1783,31.1859],['سوهاج',26.5591,31.6948],['قنا',26.1551,32.7160],['الأقصر',25.6872,32.6396],['أسوان',24.0889,32.8998],['الغردقة',27.2579,33.8116],['شرم الشيخ',27.9158,34.3300],['الطور',28.2410,33.6222],['مرسى مطروح',31.3543,27.2373],['الخارجة',25.4390,30.5586]];
 var NAMES=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
 var PR=['fajr','dhuhr','asr','maghrib','isha'];
@@ -5603,9 +5603,14 @@ var cur=null;
 function cd(ms){var s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return two(h)+':'+two(m)+':'+two(s%60)}
 function renderCard(){
  var now=Date.now(),pl=place();cur=next(now,pl);
- $('ptName').textContent=(cur.tomorrow?'فجر الغد':nm(cur.k));$('ptTime').textContent=fmt(cur.at,pl.tz);
- $('ptCity').textContent=pl.label+(!st.chosen&&!pl.gps?' (افتراضية)':'');tick()}
-function tick(){if(!cur)return;var d=cur.at-Date.now();if(d<=0){renderCard();if(pt.classList.contains('on'))renderPanel();return}$('ptLeft').textContent='باقي '+cd(d)}
+ var n=$('ptName'),t=$('ptTime'),c=$('ptCity');
+ if(n)n.textContent=(cur.tomorrow?'فجر الغد':nm(cur.k));
+ if(t)t.textContent=fmt(cur.at,pl.tz);
+ if(c)c.textContent=pl.label+(!st.chosen&&!pl.gps?' (افتراضية)':'');
+ tick()}
+function tick(){if(!cur)return;var d=cur.at-Date.now();
+ if(d<=0){renderCard();if(pt.classList.contains('on'))renderPanel();return}
+ var l=$('ptLeft');if(l)l.textContent='باقي '+cd(d)}
 function renderPanel(){
  var now=Date.now(),pl=place(),T=dayTimes(now,0,pl),T2=dayTimes(now,1,pl),n=next(now,pl),box=$('ptList');
  var df=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:pl.tz});
