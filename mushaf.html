@@ -994,7 +994,8 @@ body{
     bmAddOpen=false; bmEditIdx=-1; bmMenuIdx=-1; bmSlotRender();
     syncReciterNote();
     panel.classList.add('on'); scrim.classList.add('on');
-    if (audio) stopAudio();
+    /* ملاحظة: مش بنوقف التلاوة اللي شغالة لما تفتح آية — الصوت بيكمل،
+       وبيتغيّر بس لما تدوس «استماع». */
   }
   function closePanel(){ panel.classList.remove('on'); scrim.classList.remove('on'); }
   function syncSave(){
@@ -1212,22 +1213,12 @@ body{
       track.node.stop(seam);
     }).catch(function(){});
   }
+  /* تشغيل الآية فورًا بعنصر صوت عادي.
+     قبل كده كان بيمسح الصوت القديم وبعدين يستنى AudioContext + تحميل + فك ترميز،
+     ولو أي خطوة منهم علّقت كان بيفضل ساكت خالص وهو مبيّن إنه بيشغّل.
+     بقى التشغيل المباشر هو الأساس، والمسار السلس احتياطي للآية اللي بعدها بس. */
   function beginAyah(s,a,queue){
-    var C=window.AudioContext || window.webkitAudioContext;
-    if (!C || !window.fetch) { playAyah(s,a,false,queue); return; }
-    stopAudio();
-    try { if (!gapCtx || gapCtx.state==='closed') gapCtx=new C(); }
-    catch(e){ playAyah(s,a,false,queue); return; }
-    var p=[s,a], run={ctx:gapCtx,queue:queue || fullAyahQueue(), abort:window.AbortController?new AbortController():null};
-    gapRun=run; activeAyah=p; audio={pause:function(){}}; setPlayIcon(true);
-    function fallback(){ if(gapRun===run) playAyah(s,a,false,run.queue); }
-    run.timeout=setTimeout(fallback,2100);
-    Promise.all([gapCtx.resume(),loadSegment(run,p)]).then(function(results){
-      if (gapRun!==run) return;
-      clearTimeout(run.timeout);
-      var i=run.queue.findIndex(function(x){return x[0]===s && x[1]===a;});
-      showGapAyah(run,gapTrack(run,results[1],run.ctx.currentTime+.015,results[1].edge.head),run.queue[i]||p,i);
-    }).catch(fallback);
+    playAyah(s,a,false,queue);
   }
   function playAyah(s,a,chain,queue){
     var url=ayahAudioUrl(s,a);
@@ -1252,7 +1243,27 @@ body{
       else { stopAudio(); }
     });
     function fail(msg){ if (audio===player){ stopAudio(); toast(msg); } }
-    player.addEventListener('error', function(){ fail('الصوت مش متاح للقارئ ده، جرّب قارئ تاني'); });
+    player.addEventListener('error', function(){
+      if (audio !== player) return;
+      var cur = sel.value.slice(2);
+      if (cur !== 'Alafasy_128kbps'){
+        /* ملف القارئ ده مش موجود للآية دي — بنشغّلها بالقارئ الافتراضي بدل ما تفضل ساكتة */
+        try{ sel.value = 'a:Alafasy_128kbps'; if (typeof rSync === 'function') rSync(); }catch(e){}
+        try{ toast('القارئ ده مش متاح للآية دي — شغّلناها بالقارئ الافتراضي'); }catch(e){}
+        playAyah(s,a,chain);
+        return;
+      }
+      fail('الصوت مش متاح دلوقتي، جرّب تاني');
+    });
+    /* لو مفيش صوت خرج خلال ٦ ثواني: نحاول تاني مرة واحدة قبل ما نسيبه ساكت */
+    (function(){
+      var started=false;
+      player.addEventListener('playing', function(){ started=true; });
+      setTimeout(function(){
+        if (audio !== player || started) return;
+        try{ player.play().catch(function(){}); }catch(e){}
+      }, 6000);
+    })();
     player.play().catch(function(){ fail('مش قادر يشغّل الصوت'); });
     if (next){
       player.addEventListener('playing', function(){
@@ -1454,6 +1465,24 @@ body{
   try{
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(function(){ try{ fit(); }catch(e){} }, 80); });
   }catch(e){}
+  /* ===== الصوت: مايبقاش فيه صوتين شغالين في نفس الوقت =====
+     جوه الموقع (embed): المصحف بيتفتح في إطار فوق الصفحة فالصوت بتاع الموقع بيكمل؛
+     فلو شغّلت آية هنا نوقف صوت الموقع. وجوه التطبيق بنقول له يوقف تلاوته الشغالة.
+     ولما صوت الموقع يرجع يشتغل بنوقف صوت المصحف. */
+  function notifyOtherPlayer(){
+    try{ if (window.parent && window.parent !== window) window.parent.postMessage({t:'tam-mushaf-play'},'*'); }catch(e){}
+    try{ if (window.TamaninaApp && window.TamaninaApp.audioStarted) window.TamaninaApp.audioStarted(); }catch(e){}
+  }
+  (function(){
+    var f = playAyah;  playAyah  = function(){ notifyOtherPlayer(); return f.apply(null, arguments); };
+    var g = playSurah; playSurah = function(){ notifyOtherPlayer(); return g.apply(null, arguments); };
+    var h = beginAyah; beginAyah = function(){ notifyOtherPlayer(); return h.apply(null, arguments); };
+  })();
+  window.addEventListener('message', function(e){
+    var d = e.data || {}; if (!d || typeof d !== 'object') return;
+    if (d.t === 'tam-index-play'){ try{ stopAudio(); }catch(err){} }
+    if (d.t === 'tam-follow' && d.s >= 1){ try{ window.__followAt(+d.s, +d.ms || 0, d.r || ''); }catch(err){} }
+  });
   window.__goto = goto;
   window.__openPanel = openPanel;
 })();

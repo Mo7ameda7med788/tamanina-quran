@@ -8673,6 +8673,56 @@ html[data-theme="beige"] .top-app-header[data-p="home"]{background:#f4f3ea;borde
 
 <script>
 (function(){
+  /* المصحف بيتفتح في إطار فوق الصفحة نفسها بدل ما نغيّر الصفحة —
+     عشان التلاوة اللي شغالة تفضل شغالة وانت داخل المصحف وخارج منه. */
+  var musWrap=null, musFrame=null, musPushed=false;
+  function musEnsure(){
+    if (musWrap) return;
+    var st=document.createElement('style');
+    st.textContent =
+      '#musWrap{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;background:#07110E}'+
+      '#musWrap.on{display:flex}'+
+      '#musBar{flex:none;display:flex;align-items:center;gap:8px;padding:calc(7px + env(safe-area-inset-top,0px)) 12px 7px;background:#07110E;color:#dbe8dd;direction:rtl}'+
+      '#musBack{display:inline-flex;align-items:center;gap:5px;height:33px;padding:0 11px;border-radius:999px;border:1px solid rgba(120,170,140,.35);background:rgba(255,255,255,.07);color:inherit;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}'+
+      '#musBar .mb-ttl{font-size:12px;font-weight:700;opacity:.7}'+
+      '#musFrame{flex:1;width:100%;border:0;display:block;background:#07110E}';
+    document.head.appendChild(st);
+    musWrap=document.createElement('div'); musWrap.id='musWrap';
+    var bar=document.createElement('div'); bar.id='musBar';
+    var b=document.createElement('button'); b.type='button'; b.id='musBack';
+    b.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span>رجوع</span>';
+    b.addEventListener('click', function(){ musExit(); });
+    var ttl=document.createElement('span'); ttl.className='mb-ttl'; ttl.textContent='المصحف';
+    bar.appendChild(b); bar.appendChild(ttl);
+    musFrame=document.createElement('iframe'); musFrame.id='musFrame'; musFrame.setAttribute('allow','autoplay');
+    musWrap.appendChild(bar); musWrap.appendChild(musFrame);
+    document.body.appendChild(musWrap);
+    window.addEventListener('popstate', function(){
+      musPushed=false;
+      if (musWrap.classList.contains('on')) musClose();
+    });
+    window.addEventListener('message', function(e){
+      var d=e.data||{}; if (!d || typeof d!=='object') return;
+      if (d.t==='tam-mushaf-close'){ musExit(); return; }
+      if (d.t==='tam-mushaf-play'){
+        try{ var a=document.getElementById('audioPlayer'); if (a && !a.paused) a.pause(); }catch(err){}
+      }
+    });
+    try{
+      var au=document.getElementById('audioPlayer');
+      if (au) au.addEventListener('play', function(){
+        try{ if (musFrame && musFrame.contentWindow) musFrame.contentWindow.postMessage({t:'tam-index-play'},'*'); }catch(e){}
+      });
+    }catch(e){}
+  }
+  function musClose(){ if (!musWrap) return; musWrap.classList.remove('on'); try{ musFrame.src='about:blank'; }catch(e){} }
+  function musExit(){ if (musPushed){ musPushed=false; try{ history.back(); return; }catch(e){} } musClose(); }
+  function openFrame(src){
+    musEnsure();
+    if (musFrame.getAttribute('src') !== src) musFrame.setAttribute('src', src);
+    musWrap.classList.add('on');
+    if (!musPushed){ musPushed=true; try{ history.pushState({tamMus:1},'',location.href); }catch(e){ musPushed=false; } }
+  }
   function openMushaf(page){
     var n=Number(page), extra='';
     /* لو فيه تلاوة شغالة وإحنا مش رايحين لصفحة محددة: نمرر السورة والتوقيت والقارئ
@@ -8686,7 +8736,7 @@ html[data-theme="beige"] .top-app-header[data-p="home"]{background:#f4f3ea;borde
         }
       } catch(e) {}
     }
-    location.href='mushaf.html?v=20261212-217'+extra+(Number.isInteger(n)&&n>=1&&n<=604?'&p='+n:'');
+    openFrame('mushaf.html?v=20261214-1&embed=1'+extra+(Number.isInteger(n)&&n>=1&&n<=604?'&p='+n:''));
   }
   document.getElementById('musOpen').addEventListener('click',function(){openMushaf();});
   window.__musafGo=openMushaf;
