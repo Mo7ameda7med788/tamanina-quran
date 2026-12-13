@@ -1,8 +1,8 @@
 {
- "versionCode": 154,
- "versionName": "6.43-beta154",
+ "versionCode": 155,
+ "versionName": "6.43-beta155",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
- "size": 9120293,
- "sha256": "0468ed24ca8f8fccec7dcf66994279d65f04a34f63453070fed29a0fadbe7222",
- "notes": "جديد beta154: تسجيل إشعارات تلقائي (عند تغيّر التوكن + بعد الريستارت + إعادة محاولة كل ٦ ساعات)، وسطور تشخيص في الإعدادات: آخر مرة المنبه ضرب، آخر خطأ، المنبه القادم، حالة الإشعارات، وزرار «جرّب المنبه دلوقتي» (٢٠ ثانية). ولو setAlarmClock اترفض بيرجع لمنبه دقيق قبل غير الدقيق."
+ "size": 9124389,
+ "sha256": "737b39a2dbf16dfb6f1d085f2c771aa35003a9cbdff05cdc8eb918b834fc8fb1",
+ "notes": "جديد beta155: سطر «خلي التطبيق يشتغل في الخلفية» في الإعدادات بيفتح شاشة التشغيل التلقائي المناسبة لنوع الجهاز (Vivo/iQOO, Xiaomi/Redmi/POCO, Oppo/Realme/OnePlus, Huawei/Honor, Samsung, Infinix/Tecno, Meizu) وبيرجع لصفحة التطبيق لو مش موجودة، وبيتحول للأخضر لما التطبيق يبقى مستثنى من تحسين البطارية."
 }
