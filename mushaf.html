@@ -194,6 +194,10 @@ body{
   border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit;
   font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden}
 .topbar .tb svg{width:15px;height:15px;flex:none;opacity:.8}
+
+/* v37: صف رأس الصفحة ما يطلعش بره الورقة على الموبايل */
+.mh{max-width:100%;box-sizing:border-box;overflow:hidden;gap:6px;padding:0 2px}
+.mh span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -429,6 +433,14 @@ body{
         R.el.style.textAlign = ''; R.el.style.textAlignLast = '';
         R.el.style.whiteSpace = ''; jinfo += 'j';
       }
+    }
+    /* لو النص لسه أطول من الصفحة (بيحصل لما خط حفص يتحمّل بعد أول قياس) نصغّره لحد ما يدخل كامل */
+    var g3 = 0;
+    while (quran.scrollHeight > quran.clientHeight + 1 && g3++ < 12){
+      fs = fs * 0.97;
+      tx.style.fontSize = fs + 'px';
+      tx.style.lineHeight = Math.max(6, (H - 2) / 15) + 'px';
+      tx.style.paddingTop = '0';
     }
     var pad = (H - tx.offsetHeight) / 2;
     if (pad > 1) tx.style.paddingTop = pad + 'px';
@@ -1391,6 +1403,57 @@ body{
   }
   if (q.get('demo')==='panel'){ var c0 = ORDER[Math.min(1, ORDER.length-1)]; openPanel(c0[0], c0[1]); }
   if (q.get('demo')==='jump'){ openJump(); }
+
+  /* يفتح المصحف على الآية اللي بتتسمع دلوقتي: رقم السورة + التوقيت بالمللي + اسم القارئ */
+  window.__followAt = function(surah, ms, recName){
+    try{
+      surah = +surah; ms = +ms; if (!(surah>=1 && surah<=114)) return false;
+      var all = fullAyahQueue(), firstPage = 0, i;
+      for (i=0;i<all.length;i++){ if (all[i][0]===surah && (!firstPage || all[i][2]<firstPage)) firstPage = all[i][2]; }
+      function pageOf(ayah){
+        for (var j=0;j<all.length;j++){ if (all[j][0]===surah && all[j][1]===ayah) return all[j][2]; }
+        return firstPage;
+      }
+      function jump(ayah){
+        var pg = pageOf(ayah) || firstPage;
+        if (!pg) return;
+        goto(pg, true);
+        setTimeout(function(){
+          try{
+            var sp = ayahSpans(surah, ayah);
+            if (sp.length){ sp.forEach(function(x){ x.classList.add('playing'); }); sp[0].scrollIntoView({block:'center'}); }
+          }catch(e){}
+        }, 300);
+      }
+      var pick = null, nn = rNorm(String(recName||''));
+      if (nn) for (i=0;i<AR.length;i++){ if (rNorm(AR[i].n) === nn){ pick = AR[i]; break; } }
+      if (pick && ms >= 0){
+        try{ sel.value = 'a:' + pick.f; rSync(); }catch(e){}
+        timings(surah, function(map){
+          var best = 0;
+          if (map){ for (var k in map){ var p = k.split(':'), v = map[k];
+            if (+p[0] !== surah) continue;
+            if (v.from <= ms && ms < v.from + v.dur){ best = +p[1]; break; }
+          } }
+          jump(best || 1);
+        });
+      } else {
+        jump(1);
+      }
+      return true;
+    }catch(e){ return false; }
+  };
+  /* جه من الموقع ومعاه تلاوة شغالة: نفتح على الآية اللي بتتسمع */
+  (function(){
+    try{
+      var q = new URLSearchParams(location.search);
+      var s = +q.get('s'), t = +q.get('t'), r = q.get('r') || '';
+      if (s >= 1 && s <= 114) setTimeout(function(){ try{ window.__followAt(s, (t||0)*1000, r); }catch(e){} }, 450);
+    }catch(e){}
+  })();
+  try{
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(function(){ try{ fit(); }catch(e){} }, 80); });
+  }catch(e){}
   window.__goto = goto;
   window.__openPanel = openPanel;
 })();
