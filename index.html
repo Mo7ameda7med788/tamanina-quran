@@ -4097,6 +4097,15 @@ window.setMuteIcon = function (muted) {
           for (const k in RIWAYA_OVERRIDE) { if ((server || "").indexOf(k) >= 0) return RIWAYA_OVERRIDE[k]; }
           return def;
         };
+        /* الطبعة ١٩٦٧ ناقصة ٥ سور فعليًا: الملفات دي مش موجودة والـCDN بيحوّلها للنسخة القديمة (r1).
+           فبنشيلها من الطبعة دي بس عشان مايتسمعش تسجيل تاني تحت اسم ١٩٦٧. */
+        const SURAH_HIDE = { "muhammad-minshawi/r4": [16, 23, 24, 34, 35] };
+        const surahsFor = (server, arr) => {
+          for (const k in SURAH_HIDE) {
+            if ((server || "").indexOf(k) >= 0) return arr.filter(n => SURAH_HIDE[k].indexOf(n) < 0);
+          }
+          return arr;
+        };
 
         (data.reciters || []).forEach(r => {
           (r.moshaf || []).forEach(m => {
@@ -4107,7 +4116,7 @@ window.setMuteIcon = function (muted) {
                 riwaya: riwayaFor(m.server, m.name || "حفص عن عاصم"),
                 server: m.server,
                 fallbackServers: [],
-                surahs: surahArr
+                surahs: surahsFor(m.server, surahArr)
               });
             }
           });
