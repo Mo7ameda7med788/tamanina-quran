@@ -4100,6 +4100,13 @@ window.setMuteIcon = function (muted) {
         /* الطبعة ١٩٦٧ ناقصة ٥ سور فعليًا: الملفات دي مش موجودة والـCDN بيحوّلها للنسخة القديمة (r1).
            فبنشيلها من الطبعة دي بس عشان مايتسمعش تسجيل تاني تحت اسم ١٩٦٧. */
         const SURAH_HIDE = { "muhammad-minshawi/r4": [16, 23, 24, 34, 35] };
+        /* الفاتحة في تسجيل ١٩٦٧: هيدر المدة خربان في المصدر (29:37 بدل ٥٠ ثانية).
+           بنستخدم نسخة بنفس الصوت بالظبط بهيدر سليم، مستضافة عندنا. */
+        const FIXED_URLS = { "muhammad-minshawi/r4": { 1: "https://mo7ameda7med788.github.io/tamanina-quran/assets/minshawi1967/001.mp3" } };
+        const urlMapFor = (server) => {
+          for (const k in FIXED_URLS) { if ((server || "").indexOf(k) >= 0) return FIXED_URLS[k]; }
+          return undefined;
+        };
         const surahsFor = (server, arr) => {
           for (const k in SURAH_HIDE) {
             if ((server || "").indexOf(k) >= 0) return arr.filter(n => SURAH_HIDE[k].indexOf(n) < 0);
@@ -4116,7 +4123,8 @@ window.setMuteIcon = function (muted) {
                 riwaya: riwayaFor(m.server, m.name || "حفص عن عاصم"),
                 server: m.server,
                 fallbackServers: [],
-                surahs: surahsFor(m.server, surahArr)
+                surahs: surahsFor(m.server, surahArr),
+                urlMap: urlMapFor(m.server)
               });
             }
           });
