@@ -2158,6 +2158,50 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
       </div>
     </div>
 
+    <style>
+    .mn-banner{position:relative;display:flex;align-items:center;gap:12px;margin:12px 14px 0;padding:14px 16px;border-radius:18px;border:1px solid var(--border);background:var(--bg-card);cursor:pointer;text-align:right}
+    .mn-banner:active{transform:scale(.995)}
+    .mn-banner::before{content:"";position:absolute;top:10px;bottom:10px;inset-inline-start:0;width:3px;border-radius:3px;background:var(--emerald)}
+    .mn-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-right:2px;padding-left:26px}
+    .mn-kick{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--emerald);letter-spacing:.2px}
+    .mn-em{font-size:11.5px;line-height:1;opacity:.9}
+    .mn-title{font-size:13.5px;font-weight:800;color:var(--text-main);line-height:1.45}
+    .mn-sub{font-size:11.5px;font-weight:600;color:var(--text-muted);line-height:1.6}
+    .mn-go{flex:none;font-size:17px;font-weight:700;color:var(--emerald);opacity:.75;padding-inline-start:2px}
+    .mn-x{position:absolute;top:6px;left:6px;width:24px;height:24px;border:0;background:none;color:var(--text-muted);font-size:15px;line-height:1;cursor:pointer;opacity:.5;padding:0;z-index:2}
+    </style>
+    <div class="mn-banner" id="mnBanner" role="button" tabindex="0" aria-label="بشرى سارة: المصحف المرتل الجديد للشيخ المنشاوي">
+      <button type="button" class="mn-x" id="mnBannerX" aria-label="إخفاء">×</button>
+      <span class="mn-txt">
+        <span class="mn-kick">بشرى سارة</span>
+        <b class="mn-title">المصحف المرتل الجديد للشيخ المنشاوي (تسجيل ١٩٦٧)</b>
+        <span class="mn-sub">بقى متاح في طمأنينة — اضغط لتسمعه</span>
+      </span>
+      <span class="mn-go" aria-hidden="true">‹</span>
+    </div>
+    <script>
+    (function(){
+      var KEY='tam_mn_banner_v1', box=document.getElementById('mnBanner'), x=document.getElementById('mnBannerX');
+      if(!box) return;
+      try{ if(localStorage.getItem(KEY)==='1'){ box.style.display='none'; return; } }catch(e){}
+      function openIt(){
+        try{
+          var p=new URLSearchParams(location.search);
+          p.set('reciter','محمد صديق المنشاوي');
+          p.set('riwaya','حفص عن عاصم - تسجيل عام ١٣٨٧هـ - ١٩٦٧م (المصحف المرتل التاني)');
+          history.replaceState(null,'',location.pathname+'?'+p.toString());
+          if(typeof applySharedLinkFromUrl==='function'){ applySharedLinkFromUrl(); }
+          else { location.href=location.pathname+'?'+p.toString(); return; }
+          var pl=document.getElementById('cpPlayBtn'); var box2=document.getElementById('playerCard')||document.querySelector('.cp-card');
+          if(box2&&box2.scrollIntoView) box2.scrollIntoView({behavior:'smooth',block:'center'});
+        }catch(e){}
+      }
+      box.addEventListener('click',function(e){ if(e.target===x) return; openIt(); });
+      box.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openIt(); } });
+      if(x) x.addEventListener('click',function(e){ e.stopPropagation(); box.style.display='none'; try{ localStorage.setItem(KEY,'1'); }catch(err){} });
+    })();
+    </script>
+
     <div data-p="home" class="header-sub-actions">
       <div class="user-status">
         <span id="userGreeting">زائر كريم</span>
@@ -4046,6 +4090,13 @@ window.setMuteIcon = function (muted) {
         if (!res.ok) throw new Error("Network error");
         const data = await res.json();
         const list = [];
+        /* اسم العرض لطبعة المنشاوي ١٩٦٧: بيوضّح إنها المصحف المرتل التاني.
+           مابيغيّرش أي قارئ تاني — المقارنة بالسيرفر بتاع الطبعة نفسها. */
+        const RIWAYA_OVERRIDE = { "muhammad-minshawi/r4": "حفص عن عاصم - تسجيل عام ١٣٨٧هـ - ١٩٦٧م (المصحف المرتل التاني)" };
+        const riwayaFor = (server, def) => {
+          for (const k in RIWAYA_OVERRIDE) { if ((server || "").indexOf(k) >= 0) return RIWAYA_OVERRIDE[k]; }
+          return def;
+        };
 
         (data.reciters || []).forEach(r => {
           (r.moshaf || []).forEach(m => {
@@ -4053,7 +4104,7 @@ window.setMuteIcon = function (muted) {
               const surahArr = m.surah_list ? m.surah_list.split(",").map(Number).filter(Boolean) : [];
               list.push({
                 name: r.name,
-                riwaya: m.name || "حفص عن عاصم",
+                riwaya: riwayaFor(m.server, m.name || "حفص عن عاصم"),
                 server: m.server,
                 fallbackServers: [],
                 surahs: surahArr
