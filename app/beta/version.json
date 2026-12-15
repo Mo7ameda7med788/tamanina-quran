@@ -1,8 +1,8 @@
 {
-  "versionCode": 167,
-  "versionName": "6.43-beta167",
+  "versionCode": 168,
+  "versionName": "6.48-beta168",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
-  "size": 9132581,
-  "sha256": "e346f72be5f17a94dc28b9192340ad6f8063e5fa26a743c6de0f65248ebf767f",
-  "notes": "إصلاح الصوت: التلاوة تكمل وانت داخل المصحف، والاستماع لآية يشتغل على طول"
+  "size": 9136677,
+  "sha256": "4dc40617d425b971e248251ba42ebe6560d8eee1b420b63dcab6ee74a5545589",
+  "notes": "بيتا 168: إصلاح الخروج عند الدوس على شاشة البداية (كان بيقفل التطبيق لو دُست قبل ما الصوت يجهز)، والرئيسية بتفتح بسرعة بدل ما الـmain thread يتقفل ٥ ثواني، وآية الجمعة بقت ثابتة على الأحزاب ٥٦."
 }
