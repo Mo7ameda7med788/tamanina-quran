@@ -7336,6 +7336,11 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     {"s": 67, "a": 2, "t": "ٱلَّذِى خَلَقَ ٱلْمَوْتَ وَٱلْحَيَوٰةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا وَهُوَ ٱلْعَزِيزُ ٱلْغَفُورُ", "f": "الذي خلق الموت والحياة؛ ليختبركم -أيها الناس-: أيكم خيرٌ عملًا وأخلصه؟ وهو العزيز الذي لا يعجزه شيء، الغفور لمن تاب من عباده. وفي الآية ترغيب في فعل الطاعات، وزجر عن اقتراف المعاصي."},
     {"s": 76, "a": 9, "t": "إِنَّمَا نُطْعِمُكُمْ لِوَجْهِ ٱللَّهِ لَا نُرِيدُ مِنكُمْ جَزَآءً وَلَا شُكُورًا", "f": "هذا الشراب الذي مزج من الكافور هو عين يشرب منها عباد الله، يتصرفون فيها، ويُجْرونها حيث شاؤوا إجراءً سهلًا. هؤلاء كانوا في الدنيا يوفون بما أوجبوا على أنفسهم من طاعة الله، ويخافون عقاب الله في يوم القيامة الذي يكون ضرره خطيرًا، وشره فاشيًا منتشرًا على الناس، إلا مَن رحم الله، ويُطْعِمون الطعام مع حبهم له وحاجتهم إليه، فقيرًا عاجزًا عن الكسب لا يملك ما يكفيه ويسدُّ حاجته، وطفلًا مات أبوه وهو دون سن البلوغ ولا مال له، وأسيرًا أُسر في الحرب من المشركين وغيرهم، ويقولون في أنفسهم: إنما نحسن إليكم ابتغاء مرضاة الله، وطلب ثوابه، لا نبتغي عوضًا ولا نقصد حمدًا ولا ثناء منكم. إنا نخاف من ربنا يومًا شديدًا تَعْبِس فيه الوجوه، وتتقطَّبُ الجباه مِن فظاعة أمره وشدة هوله."}
   ];
+  /* يوم الجمعة في القاهرة — كارت آية اليوم يبقى ثابت على الأحزاب ٥٦ */
+  function isCairoFriday() {
+    try { return new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "Africa/Cairo" }).format(new Date()) === "Fri"; }
+    catch (e) { return new Date().getDay() === 5; }
+  }
   function dayPick() {
     if (!DAYAYAHS.length) return { s: 2, a: 152, t: "", f: "" };
     /* نفس التطبيق: (int)((System.currentTimeMillis() / 86400000L) % arr.length()) */
@@ -7380,7 +7385,12 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
       '<span style="display:flex;gap:6px"><button type="button" class="tm-btn" id="tmDayShare">مشاركة الآية</button>' +
       '<button type="button" class="tm-btn sec" id="tmDayOpen">افتح في المصحف</button></span></div>';
     anchor.parentNode.insertBefore(c, anchor.nextSibling);
-    var pk = dayPick(), s = pk.s, a = pk.a, ptxt = pk.t || ayahText(pk.s, pk.a);
+    var pk = dayPick(), s = pk.s, a = pk.a, ptxt = pk.t || ayahText(pk.s, pk.a), bundled = pk.f || "";
+    if (isCairoFriday()) {
+      /* الجمعة: آية ثابتة — الأحزاب ٥٦، ونصها من بيانات القرآن المدمجة في الصفحة نفسها */
+      var qt = ayahText(33, 56);
+      s = 33; a = 56; ptxt = qt || ptxt; bundled = "";
+    }
     $("tmDayRef").textContent = sName(s) + " · آية " + a;
     $("tmDayTxt").textContent = "﴿ " + ptxt + "\u00A0﴾";
     $("tmDayMore").addEventListener("click", safe(function () {
@@ -7398,11 +7408,11 @@ else window.addEventListener('load',function(){setTimeout(run,80)});
     if (cached && cached.d === today() && cached.s === s && cached.a === a && cached.t) {
       $("tmDayTaf").textContent = cached.t;
     } else {
-      if (pk.f) $("tmDayTaf").textContent = pk.f;
+      if (bundled) $("tmDayTaf").textContent = bundled;
       tafsir(s, a, safe(function (t) {
         if (!$("tmDayTaf")) return;
         if (t) { $("tmDayTaf").textContent = t; lsS(LS_DAY, { d: today(), s: s, a: a, t: t }); }
-        else if (!pk.f) $("tmDayTaf").textContent = "تعذر تحميل التفسير الآن. تأكد من الاتصال ثم أعد المحاولة.";
+        else if (!bundled) $("tmDayTaf").textContent = "تعذر تحميل التفسير الآن. تأكد من الاتصال ثم أعد المحاولة.";
       }));
     }
     dayAfterPicks(c);
