@@ -1,8 +1,8 @@
 {
- "versionCode": 123,
- "versionName": "6.49",
+ "versionCode": 125,
+ "versionName": "6.50",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk",
- "size": 9136677,
- "sha256": "56034cdbeb5c9e5e3fcfe96f87dc9a144d5afa7b153677f76b90b4341d351ab7",
- "notes": "جديد 6.49: التطبيق مبقاش يخرج لما تدوس على شاشة البداية، والرئيسية بتفتح أسرع بكتير، وآية اليوم يوم الجمعة بقت ثابتة على «الأحزاب ٥٦»."
+ "size": 9140843,
+ "sha256": "1d93639d01abe7fe6dd987ee9a0bac03734a6d6f0d8ce43f0952a8fcc83e32f4",
+ "notes": "جديد 6.50: شريط تنقل جديد، بلال سيف (١١ سورة) وصلاة التراويح (٨ مقاطع)، وجامع الدخيل — ياسر الدوسري (١١٤ سورة كاملة)."
 }
