@@ -1,8 +1,8 @@
 {
-  "versionCode": 168,
-  "versionName": "6.48-beta168",
+  "versionCode": 169,
+  "versionName": "6.49-beta169",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
   "size": 9136677,
-  "sha256": "4dc40617d425b971e248251ba42ebe6560d8eee1b420b63dcab6ee74a5545589",
-  "notes": "بيتا 168: إصلاح الخروج عند الدوس على شاشة البداية (كان بيقفل التطبيق لو دُست قبل ما الصوت يجهز)، والرئيسية بتفتح بسرعة بدل ما الـmain thread يتقفل ٥ ثواني، وآية الجمعة بقت ثابتة على الأحزاب ٥٦."
+  "sha256": "dbc3aa44b112bfec19822dbacb8fbe8a85625625ada4fefb6a48d55456bf1eed",
+  "notes": "بيتا 169: إضافة القارئ بلال سيف (حفص عن عاصم) — ١١ سورة كاملة من مصدر way2quran. القارئ في البيتا بس، مش الرسمي."
 }
