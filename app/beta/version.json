@@ -1,8 +1,8 @@
 {
-  "versionCode": 169,
-  "versionName": "6.49-beta169",
+  "versionCode": 170,
+  "versionName": "6.49-beta170",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
   "size": 9136677,
-  "sha256": "dbc3aa44b112bfec19822dbacb8fbe8a85625625ada4fefb6a48d55456bf1eed",
-  "notes": "بيتا 169: إضافة القارئ بلال سيف (حفص عن عاصم) — ١١ سورة كاملة من مصدر way2quran. القارئ في البيتا بس، مش الرسمي."
+  "sha256": "d0401051d83bffe93fbf837db13ba002dbd6a65ffe4d3ec6d136909d5138f458",
+  "notes": "بيتا 170: قسم «صلاة التراويح — بلال سيف» (٨ مقاطع) + مدخل القارئ ب١١ سورة. البيتا بس."
 }
