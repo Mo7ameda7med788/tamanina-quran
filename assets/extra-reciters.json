@@ -1,0 +1,528 @@
+[
+ {
+  "name": "بلال سيف",
+  "riwaya": "حفص عن عاصم",
+  "server": "https://media.way2quran.com/bilal-saif/hafs-an-asim/",
+  "fallbackServers": [],
+  "surahs": [
+   12,
+   15,
+   45,
+   49,
+   53,
+   67,
+   69,
+   71,
+   75,
+   76,
+   87
+  ],
+  "tracks": []
+ },
+ {
+  "name": "صلاة التراويح — بلال سيف",
+  "riwaya": "8 مقاطع",
+  "server": "",
+  "fallbackServers": [],
+  "surahs": [],
+  "tracks": [
+   {
+    "name": "الإسراء — جامع عمرو بن العاص — ٣٠:٢٣",
+    "url": "https://media.way2quran.com/bilal-saif/hafs-an-asim/017-001-t60.mp3"
+   },
+   {
+    "name": "الكهف — جامع عمرو بن العاص — ١٢:٤٨",
+    "url": "https://media.way2quran.com/bilal-saif/hafs-an-asim/018-001.mp3"
+   },
+   {
+    "name": "النساء — صلاة التراويح، مسجد السيدة زينب — ١٢:٥٩",
+    "url": "https://media.way2quran.com/bilal-saif/hafs-an-asim/004-001.mp3"
+   },
+   {
+    "name": "هود — تراويح ٢٠٢٥ — ٥:٠٢",
+    "url": "https://media.way2quran.com/bilal-saif/hafs-an-asim/011-001.mp3"
+   },
+   {
+    "name": "الأنبياء والحج — تراويح ٢٠٢٥ — ٢٤:٤١",
+    "url": "https://media.way2quran.com/bilal-saif/hafs-an-asim/021-001.mp3"
+   },
+   {
+    "name": "آل عمران — قرآن الجمعة — ٢٤:٠٠",
+    "url": "https://media.way2quran.com/bilal-saif/hafs-an-asim/003-001.mp3"
+   },
+   {
+    "name": "غافر — ٨:٤٥",
+    "url": "https://media.way2quran.com/bilal-saif/hafs-an-asim/040-002.mp3"
+   },
+   {
+    "name": "فصلت — ١٣:٠٥",
+    "url": "https://media.way2quran.com/bilal-saif/hafs-an-asim/041-001.mp3"
+   }
+  ]
+ },
+ {
+  "name": "جامع الدخيل — ياسر الدوسري",
+  "riwaya": "١١٤ سورة كاملة",
+  "server": "",
+  "fallbackServers": [],
+  "surahs": [],
+  "tracks": [
+   {
+    "name": "سورة الفاتحه — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-3104.mp3"
+   },
+   {
+    "name": "سورة البقرة — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2954.mp3"
+   },
+   {
+    "name": "سورة آل عمران — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2955.mp3"
+   },
+   {
+    "name": "سورة النساء — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2956.mp3"
+   },
+   {
+    "name": "سورة المائدة — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-632.mp3"
+   },
+   {
+    "name": "سورة الأنعام — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2957.mp3"
+   },
+   {
+    "name": "سورة الأعراف — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-643.mp3"
+   },
+   {
+    "name": "سورة الأنفال — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-644.mp3"
+   },
+   {
+    "name": "سورة التوبة — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-647.mp3"
+   },
+   {
+    "name": "سورة يونس — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-651.mp3"
+   },
+   {
+    "name": "سورة هود — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-659.mp3"
+   },
+   {
+    "name": "سورة يوسف — 1433هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-205.mp3"
+   },
+   {
+    "name": "سورة الرعد — 1433هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-206.mp3"
+   },
+   {
+    "name": "سورة إبراهيم — 1433هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-207.mp3"
+   },
+   {
+    "name": "سورة الحجر — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-112.mp3"
+   },
+   {
+    "name": "سورة النحل — 1433هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-208.mp3"
+   },
+   {
+    "name": "سورة الإسراء — 1433هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-209.mp3"
+   },
+   {
+    "name": "سورة الكهف — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2961.mp3"
+   },
+   {
+    "name": "سورة مريم — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-691.mp3"
+   },
+   {
+    "name": "سورة طه — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-692.mp3"
+   },
+   {
+    "name": "سورة الأنبياء — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-693.mp3"
+   },
+   {
+    "name": "سورة الحج — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-694.mp3"
+   },
+   {
+    "name": "سورة المؤمنون — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2962.mp3"
+   },
+   {
+    "name": "سورة النور — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-699.mp3"
+   },
+   {
+    "name": "سورة الفرقان — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-700.mp3"
+   },
+   {
+    "name": "سورة الشعراء — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-701.mp3"
+   },
+   {
+    "name": "سورة النمل — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-702.mp3"
+   },
+   {
+    "name": "سورة القصص — 1432هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-364.mp3"
+   },
+   {
+    "name": "سورة العنكبوت — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-757.mp3"
+   },
+   {
+    "name": "سورة الروم — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-803.mp3"
+   },
+   {
+    "name": "سورة لقمان — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-3105.mp3"
+   },
+   {
+    "name": "سورة السجدة — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-716.mp3"
+   },
+   {
+    "name": "سورة الأحزاب — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2959.mp3"
+   },
+   {
+    "name": "سورة سبأ — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-805.mp3"
+   },
+   {
+    "name": "سورة فاطر — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-750.mp3"
+   },
+   {
+    "name": "سورة يس — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2958.mp3"
+   },
+   {
+    "name": "سورة الصافات — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-758.mp3"
+   },
+   {
+    "name": "سورة ص — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-742.mp3"
+   },
+   {
+    "name": "سورة الزمر — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-743.mp3"
+   },
+   {
+    "name": "سورة غافر — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-747.mp3"
+   },
+   {
+    "name": "سورة فصلت — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-130.mp3"
+   },
+   {
+    "name": "سورة الشورى - بيات ونهايتها صبا — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-131.mp3"
+   },
+   {
+    "name": "سورة الزخرف — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-161.mp3"
+   },
+   {
+    "name": "سورة الدخان — 1432هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-348.mp3"
+   },
+   {
+    "name": "سورة الجاثية — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2963.mp3"
+   },
+   {
+    "name": "سورة الأحقاف — 1426هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-972.mp3"
+   },
+   {
+    "name": "سورة محمد — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-1810.mp3"
+   },
+   {
+    "name": "سورة الفتح — 1426هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2922.mp3"
+   },
+   {
+    "name": "سورة الحجرات — 1432هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-344.mp3"
+   },
+   {
+    "name": "سورة ق — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-753.mp3"
+   },
+   {
+    "name": "سورة الذاريات — 1433هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-227.mp3"
+   },
+   {
+    "name": "سورة الطور — 1433هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-228.mp3"
+   },
+   {
+    "name": "سورة النجم — 1433هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-229.mp3"
+   },
+   {
+    "name": "سورة القمر - خاشعة — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-140.mp3"
+   },
+   {
+    "name": "سورة الرحمن — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-754.mp3"
+   },
+   {
+    "name": "سورة الواقعة — 1432هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-337.mp3"
+   },
+   {
+    "name": "سورة الحديد — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-132.mp3"
+   },
+   {
+    "name": "سورة المجادلة — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-133.mp3"
+   },
+   {
+    "name": "سورة الحشر — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-134.mp3"
+   },
+   {
+    "name": "سورة الممتحنة - بمقام الرست — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-23.mp3"
+   },
+   {
+    "name": "سورة الصف — 1432هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-332.mp3"
+   },
+   {
+    "name": "سورة الجمعة - بمقام الرست البديع — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-20.mp3"
+   },
+   {
+    "name": "سورة المنافقون - بمقام الرست — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-19.mp3"
+   },
+   {
+    "name": "سورة التغابن — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-18.mp3"
+   },
+   {
+    "name": "سورة الطلاق — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-17.mp3"
+   },
+   {
+    "name": "سورة التحريم — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-804.mp3"
+   },
+   {
+    "name": "سورة الملك — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-14.mp3"
+   },
+   {
+    "name": "سورة القلم — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-13.mp3"
+   },
+   {
+    "name": "سورة الحاقة — 1432هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-325.mp3"
+   },
+   {
+    "name": "سورة المعارج — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-11.mp3"
+   },
+   {
+    "name": "سورة نوح - بمقام الرست البديع — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-10.mp3"
+   },
+   {
+    "name": "سورة الجن — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2997.mp3"
+   },
+   {
+    "name": "سورة المزمل — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2998.mp3"
+   },
+   {
+    "name": "سورة المدثر — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2999.mp3"
+   },
+   {
+    "name": "سورة القيامة — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2969.mp3"
+   },
+   {
+    "name": "سورة الإنسان — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2970.mp3"
+   },
+   {
+    "name": "سورة المرسلات — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2971.mp3"
+   },
+   {
+    "name": "جزء النبأ — 1435هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-3106.mp3"
+   },
+   {
+    "name": "سورة النازعات — 1432هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-321.mp3"
+   },
+   {
+    "name": "سورة عبس — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-3001.mp3"
+   },
+   {
+    "name": "سورة التكوير — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2975.mp3"
+   },
+   {
+    "name": "سورة الإنفطار — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-3004.mp3"
+   },
+   {
+    "name": "سورة المطففين — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2977.mp3"
+   },
+   {
+    "name": "سورة الإنشقاق — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2978.mp3"
+   },
+   {
+    "name": "سورة البروج — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-3002.mp3"
+   },
+   {
+    "name": "سورة الطارق — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-3003.mp3"
+   },
+   {
+    "name": "سورة الأعلى حتى المسد - الختمة — 1433هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-237.mp3"
+   },
+   {
+    "name": "سورة الغاشية — 1426هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-930.mp3"
+   },
+   {
+    "name": "سورة الفجر — 1426هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2941.mp3"
+   },
+   {
+    "name": "سورة البلد — 1426هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-928.mp3"
+   },
+   {
+    "name": "سورة الشمس — 1426هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-927.mp3"
+   },
+   {
+    "name": "سورة الليل — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-3005.mp3"
+   },
+   {
+    "name": "سورة الضحى — 1426هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-925.mp3"
+   },
+   {
+    "name": "سورة الشرح — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-3006.mp3"
+   },
+   {
+    "name": "سورة التين — 1426هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-923.mp3"
+   },
+   {
+    "name": "سورة العلق — 1426هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2942.mp3"
+   },
+   {
+    "name": "سورة القدر — 1426هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-921.mp3"
+   },
+   {
+    "name": "سورة البينة — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2979.mp3"
+   },
+   {
+    "name": "سورة الزلزلة — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2980.mp3"
+   },
+   {
+    "name": "سورة العاديات — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2981.mp3"
+   },
+   {
+    "name": "سورة القارعة — 1426هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2950.mp3"
+   },
+   {
+    "name": "سورة التكاثر — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2982.mp3"
+   },
+   {
+    "name": "سورة العصر — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2983.mp3"
+   },
+   {
+    "name": "سورة الهمزة — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2984.mp3"
+   },
+   {
+    "name": "سورة الفيل — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2986.mp3"
+   },
+   {
+    "name": "سورة قريش — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2987.mp3"
+   },
+   {
+    "name": "سورة الماعون — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2988.mp3"
+   },
+   {
+    "name": "سورة الكوثر — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2989.mp3"
+   },
+   {
+    "name": "سورة الكافرون — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2990.mp3"
+   },
+   {
+    "name": "سورة النصر — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2991.mp3"
+   },
+   {
+    "name": "سورة المسد — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2992.mp3"
+   },
+   {
+    "name": "سورة الاخلاص — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2993.mp3"
+   },
+   {
+    "name": "سورة الفلق — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2994.mp3"
+   },
+   {
+    "name": "سورة الناس — 1434هـ",
+    "url": "https://media.altilawat.com/yaldosry-taraweeh-2996.mp3"
+   }
+  ]
+ }
+]

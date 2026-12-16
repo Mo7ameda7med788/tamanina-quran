@@ -3105,6 +3105,36 @@ window.setMuteIcon = function (muted) {
           try { if (window.__tamSharePending) applySharedLinkFromUrl(); } catch (e) {}
         });
     })();
+    // مداخل إضافية: بلال سيف + قسم صلاة التراويح + جامع الدخيل — من ملف مستقل
+    (function extraReciters() {
+      let done = false;
+      fetch("assets/extra-reciters.json", { cache: "force-cache" })
+        .then(r => r.json())
+        .then(list => {
+          if (!Array.isArray(list) || !list.length) return;
+          const apply = () => {
+            if (done) return;
+            if (!allReciters.length) { setTimeout(apply, 150); return; }
+            done = true;
+            list.forEach(x => {
+              if (!x || !x.name) return;
+              if (allReciters.some(r => r.name === x.name && (r.riwaya || "") === (x.riwaya || ""))) return;
+              allReciters.push({
+                name: x.name, riwaya: x.riwaya || "", server: x.server || "",
+                fallbackServers: x.fallbackServers || [], surahs: x.surahs || [],
+                tracks: x.tracks || []
+              });
+            });
+            allReciters = sortRecitersAlphabetically(allReciters);
+            applyFiltersAndSearch();
+            window.__tamExtraReady = true;
+            try { if (window.__tamSharePending) applySharedLinkFromUrl(); } catch (e) {}
+          };
+          apply();
+        })
+        .catch(() => { window.__tamExtraReady = true; });
+    })();
+
     let filteredReciters = [];
     let activeReciter = null;
     let currentUrl = "";
@@ -8689,9 +8719,15 @@ window.__suraPages=[0,1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,
 </script>
 
 <script>
-/* قراء انضموا إلى طمأنينة — بتتغذّى من نفس مصفوفة extraCuratedReciters،
-   فأي قارئ يتضاف هناك بيظهر هنا لوحده من غير أي تعديل تاني */
+/* قراء انضموا إلى طمأنينة — قائمة ثابتة بقرار محمد (١٦ ديسمبر ٢٠٢٦):
+   بس الأربعة دول، ومفيش سحب تلقائي من extraCuratedReciters */
 (function () {
+  var JOINED_FIXED = [
+    { name: "محمد صديق المنشاوي", riwaya: "حفص عن عاصم - تسجيل عام ١٣٨٧هـ - ١٩٦٧م (المصحف المرتل التاني)", sub: "المصحف المرتل التاني — تسجيل ١٩٦٧" },
+    { name: "ياسر الدوسري", riwaya: "", sub: "حفص عن عاصم — مرتل" },
+    { name: "جامع الدخيل — ياسر الدوسري", riwaya: "١١٤ سورة كاملة", sub: "١١٤ سورة كاملة" },
+    { name: "بلال سيف", riwaya: "حفص عن عاصم", sub: "حفص عن عاصم — ١١ سورة" }
+  ];
   function pick(r) {
     try {
       var p = new URLSearchParams(location.search);
@@ -8706,10 +8742,8 @@ window.__suraPages=[0,1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,
     var list = document.getElementById("joinedList");
     var cnt = document.getElementById("joinedCount");
     if (!wrap || !list) return;
-    var src = [];
-    try { src = (typeof extraCuratedReciters !== "undefined" && extraCuratedReciters) || []; } catch (e) { src = []; }
-    if (!src.length) { wrap.hidden = true; return; }
-    var items = src.filter(function (r) { return (r.name || "").indexOf("—") < 0; }).slice(0, 8);
+    var items = JOINED_FIXED;
+    if (!items.length) { wrap.hidden = true; return; }
     list.textContent = "";
     items.forEach(function (r) {
       var b = document.createElement("button");
@@ -8720,9 +8754,9 @@ window.__suraPages=[0,1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,
       nm.textContent = r.name || "";
       var rw = document.createElement("span");
       rw.className = "joined-rw";
-      rw.textContent = r.riwaya || "";
+      rw.textContent = r.sub || r.riwaya || "";
       b.appendChild(nm);
-      if (r.riwaya) b.appendChild(rw);
+      if (r.riwaya || r.sub) b.appendChild(rw);
       b.addEventListener("click", function () { pick(r); });
       list.appendChild(b);
     });
