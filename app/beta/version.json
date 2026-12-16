@@ -1,8 +1,8 @@
 {
-  "versionCode": 170,
-  "versionName": "6.49-beta170",
+  "versionCode": 171,
+  "versionName": "6.49-beta171",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
-  "size": 9136677,
-  "sha256": "d0401051d83bffe93fbf837db13ba002dbd6a65ffe4d3ec6d136909d5138f458",
-  "notes": "بيتا 170: قسم «صلاة التراويح — بلال سيف» (٨ مقاطع) + مدخل القارئ ب١١ سورة. البيتا بس."
+  "size": 9140773,
+  "sha256": "766e29cee10aad77e99cde0538cb9436d9fc4cedc43124e920b36fa252a81b6e",
+  "notes": "بيتا 171: قسم «جامع الدخيل — ياسر الدوسري» (١١٤ سورة كاملة) + ٦٩ تسجيل ناقص على سنينهم. البيتا بس."
 }
