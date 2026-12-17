@@ -4190,6 +4190,21 @@ window.setMuteIcon = function (muted) {
             }
           });
 
+          /* عبد الباسط المرتل: mp3quran بيقدّمه 32kbps، بنحوّله لنسخة quranicaudio 192kbps
+             ونسيب الأصل كاحتياطي. المجود مابنلمسوش. */
+          const basitSwap = (s) => {
+            const v = s || "";
+            if (v.indexOf("abdulbasit-abdulsamad/r3") >= 0) return "https://download.quranicaudio.com/quran/abdul_basit_murattal/";
+            if (v.indexOf("server7.mp3quran.net/basit") >= 0 && v.indexOf("Almusshaf-Al-Mojawwad") < 0) return "https://download.quranicaudio.com/quran/abdul_basit_murattal/";
+            return null;
+          };
+          list.forEach(it => {
+            const sw = basitSwap(it.server);
+            if (!sw || it.server === sw) return;
+            const old = it.server;
+            it.server = sw;
+            it.fallbackServers = Array.from(new Set([old, ...(it.fallbackServers || [])].filter(u => u && u !== sw)));
+          });
           dedupeReciters(list);
           allReciters = sortRecitersAlphabetically(list);
           statusText.textContent = `✅ تم تحميل ${allReciters.length} مصحف وقارئ مرتبين أبجدياً.`;
