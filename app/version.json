@@ -1,8 +1,8 @@
 {
- "versionCode": 125,
- "versionName": "6.50",
+ "versionCode": 126,
+ "versionName": "6.51",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk",
- "size": 9140843,
- "sha256": "1d93639d01abe7fe6dd987ee9a0bac03734a6d6f0d8ce43f0952a8fcc83e32f4",
- "notes": "جديد 6.50: شريط تنقل جديد، بلال سيف (١١ سورة) وصلاة التراويح (٨ مقاطع)، وجامع الدخيل — ياسر الدوسري (١١٤ سورة كاملة)."
+ "size": 9222693,
+ "sha256": "96d5d8a3cd456c87bcd5c18f935010816af57c83bc549ca704e1b18291c71908",
+ "notes": "جديد 6.51: عبد الباسط المرتل بجودة 192k، وإضافة القارئ أحمد العبيد (١١٤ سورة)."
 }
