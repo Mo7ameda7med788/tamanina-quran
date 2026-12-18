@@ -1,8 +1,8 @@
 {
- "versionCode": 181,
- "versionName": "6.53-beta181",
- "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
- "size": 17865459,
- "sha256": "bedb13ba81175156eafcdac5a5e80341d7ef30ac6e12de2fba8dd3a7c886b3a6",
- "notes": "بيتا 181: الرئيسية اتنضفت (الصلاة القادمة · آية اليوم · الورد اليومي)، وكل اللي اتشال اتنقل لـ«المزيد». الشريط: الرئيسية · القراء · المصحف · الذكر · المزيد."
+  "versionCode": 182,
+  "versionName": "6.53-beta182",
+  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
+  "size": 17865459,
+  "sha256": "dd40db3a0cecf5711a3de17e5ac4c8e529f3a61879b56d60a49e3765fca8a147",
+  "notes": "بيتا 182: بانر علوي جديد وشريط «الختمة الجماعية (قريبًا)» يفتح شرح الفكرة من غير أرقام أو تذكير."
 }
