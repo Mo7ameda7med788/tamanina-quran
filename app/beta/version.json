@@ -1,8 +1,8 @@
 {
- "versionCode": 178,
- "versionName": "6.53-beta178",
+ "versionCode": 179,
+ "versionName": "6.53-beta179",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
  "size": 17861363,
- "sha256": "fffe08d4cee06a474edd183f8babd9bb79756b3a59b430235f258ca36b754f98",
- "notes": "بيتا 178: زرار تشغيل صغير جنب «صوت أذان الفجر (ثابت)» يسمّعك أذان الفجر (القصاص) في أي وقت، وتاب «المزيد» بدل «أصدقاء»."
+ "sha256": "0d89a889c553b5dcd8ffbd41a3fd46dfff22fa0e2d1be9dcacb0c0abcb08fdc8",
+ "notes": "بيتا 179: «المزيد» بقت بوابة كل أقسام التطبيق في مجموعات مقفولة (المحتوى · حسابك · التطبيق)، وزرار تشغيل صغير جنب «صوت أذان الفجر (ثابت)»."
 }
