@@ -1,8 +1,8 @@
 {
-  "versionCode": 182,
-  "versionName": "6.53-beta182",
+  "versionCode": 184,
+  "versionName": "6.53-beta184",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
-  "size": 17865459,
-  "sha256": "dd40db3a0cecf5711a3de17e5ac4c8e529f3a61879b56d60a49e3765fca8a147",
-  "notes": "بيتا 182: بانر علوي جديد وشريط «الختمة الجماعية (قريبًا)» يفتح شرح الفكرة من غير أرقام أو تذكير."
+  "size": 17869555,
+  "sha256": "08cc68484764714d9a1abc63cf1483f8ab6beb1bfb2de712e6c8d2385a104c0d",
+  "notes": "بيتا 184: إضافة قراء جدد — عز الدين العوامي (١١٤ سورة)، أحمد العربي (٣١ سورة)، أحمد عبد الرازق نصر (١١٠ سور)، أحمد السعيد مندور (٦٦ سورة)، مع دعم رابط لكل سورة."
 }
