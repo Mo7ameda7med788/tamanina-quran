@@ -1,8 +1,8 @@
 {
- "versionCode": 130,
- "versionName": "6.55",
- "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk",
- "size": 17865459,
- "sha256": "236bbf1540236ba8cedb1a92db753272765ab29e548441117a50400f8cfed9ee",
- "notes": "جديد 6.55: شريط «الختمة الجماعية (قريبًا)» في الرئيسية."
+  "versionCode": 131,
+  "versionName": "6.56",
+  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk",
+  "size": 17869555,
+  "sha256": "ce209d557b88bc79949c6e5403c613212658ec729e1f391619b0fa55bda2f200",
+  "notes": "تحديث 131: قراء جدد (عز الدين العوامي، أحمد العربي، أحمد عبد الرازق نصر، أحمد السعيد مندور)، بانر رئيسية جديد، وشريط «الختمة الجماعية (Event · قريبًا في رمضان)»، وأذان فجر مخصص."
 }
