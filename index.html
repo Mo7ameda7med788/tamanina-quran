@@ -1356,7 +1356,7 @@
 .lay1 #favoritesSection{order:7}
 .lay1 .top-listened-card{order:8}
 .lay1 .daily-spotlight{order:9}
-.lay1 .journey-note{order:10}
+.lay1 .journey-note,.lay1 .khatma-soon{order:10}
 .lay1 .honor-board{order:11}
 .lay1 .ajr-box{order:12}
 .lay1 .support-box{order:13}
@@ -1754,6 +1754,32 @@ html,body{overflow-x:clip;max-width:100%}
 html[data-theme="beige"] #tcGoogle{background:#fff!important;border-color:#dfe1e6!important;color:#222!important}
 html[data-theme="beige"] #tcGoogle:active{background:#f4f3ea!important}
 
+/* v44: hero banner (dark, rounded top) + khatma-soon row */
+.tam-hero .tam-hero-txt{min-width:0}
+.tam-hero .app-title{color:#fff;font-size:23px;font-weight:800;letter-spacing:-.3px;line-height:1.15;margin:0}
+.tam-hero .brand-subtitle{color:#8E9499;font-size:11.5px;font-weight:600;margin:4px 0 0;line-height:1.4}
+.tam-hero-tools{display:flex;align-items:center;gap:8px;flex:none;flex-wrap:nowrap;width:auto;grid-template-columns:none}
+.hero-btn{width:48px;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#A9AEB3;display:grid;place-items:center;padding:0;cursor:pointer;text-decoration:none;transition:background .15s,color .15s;flex:none}
+.hero-btn svg{width:20px;height:20px;display:block}
+@media (min-width:430px){.hero-btn{width:56px;height:56px;border-radius:16px}.hero-btn svg{width:22px;height:22px}}
+.hero-btn:hover,.hero-btn:focus-visible{color:#fff;background:rgba(255,255,255,.06)}
+.hero-btn:active{background:rgba(255,255,255,.10)}
+@media (max-width:360px){.hero-btn{width:48px;height:48px;border-radius:14px}.tam-hero .app-title{font-size:23px}}
+.hd-extra{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hd-pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text-sub);font-family:inherit;font-size:11.5px;font-weight:600;text-decoration:none;cursor:pointer}
+.hd-pill svg{width:15px;height:15px;flex:none}
+.hd-pill:active{background:var(--bg-hover)}
+.khatma-soon{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:12px 14px;min-height:54px;border-radius:20px;border:1px solid var(--border);background:var(--bg-card);cursor:pointer;text-align:right}
+.khatma-soon:active{transform:scale(.995)}
+.ks-ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;background:rgba(233,199,123,.18);color:var(--gold)}
+.ks-ic svg{width:15px;height:15px;display:block}
+.ks-txt{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px}
+.ks-txt b{font-size:11px;font-weight:800;color:var(--text-main)}
+.ks-txt em{font-size:9px;font-style:normal;font-weight:700;color:var(--gold)}
+.ks-go{font-size:17px;font-weight:700;color:var(--text-muted);opacity:.75}
+html[data-theme="beige"] .khatma-soon{background:#f4f3ea;border-color:#e3dfc6}
+html[data-theme="beige"] .hd-pill{border-color:#dfe1e6;color:#46504a}
+
 /* v43: floating frosted bottom nav */
 .bottom-nav{left:10px!important;right:10px!important;bottom:10px!important;border-radius:20px!important;
  background:rgba(8,20,16,.72)!important;backdrop-filter:blur(20px) saturate(1.35)!important;-webkit-backdrop-filter:blur(20px) saturate(1.35)!important;
@@ -2133,29 +2159,20 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
       </div>
       <button type="button" class="ab-x" id="appBannerX" aria-label="إخفاء">×</button>
     </div>
-    <div class="top-app-header" data-p="home">
-      <div class="tam-top">
+    <div class="top-app-header tam-hero-shell" data-p="home">
+      <div class="tam-hero">
+      <div class="tam-hero-txt">
         <h1 class="app-title">طمأنينة</h1>
-        <button type="button" id="themeToggleBtn" class="icon-circle-btn" title="تبديل الوضع الليلي / الفاتح">☀️</button>
+        <p class="brand-subtitle">مكتبة التلاوات القرآنية الشاملة</p>
       </div>
-      <div class="tam-grid">
-        <button type="button" id="ptTile" class="tam-tile" aria-label="مواقيت الصلاة" title="مواقيت الصلاة">
-          <span class="tam-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6.2c0-2.6 3.1-4.4 7-4.4s7 1.8 7 4.4V20"/><path d="M3 20h18"/><path d="M12 9.4V7.2"/><path d="M12 5.6a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2z"/><path d="M8.2 20v-3.1"/><path d="M15.8 20v-3.1"/></svg></span>
-          <span class="tam-tile-lb">مواقيت الصلاة</span>
-        </button>
-        <button type="button" id="toggleLoginBtn" class="tam-tile" aria-label="الحساب" title="الحساب">
-          <span class="tam-tile-ic">👤</span>
-          <span class="tam-tile-lb">الحساب</span>
-        </button>
-        <a id="tiktokLink" class="tam-tile" href="https://www.tiktok.com/@mo79pshl3" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" title="تيك توك">
-          <span class="tam-tile-ic"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span>
-          <span class="tam-tile-lb">تيك توك</span>
-        </a>
-        <a id="facebookLink" class="tam-tile" href="https://www.facebook.com/tamanina.quran1" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك">
-          <span class="tam-tile-ic"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M13.6 22v-8.1h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.7-1.6h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.5H7.5v3.2h2.9V22z"/></svg></span>
-          <span class="tam-tile-lb">فيسبوك</span>
-        </a>
+      <div class="tam-hero-tools" data-tools="1">
+        <button type="button" id="toggleLoginBtn" class="hero-btn" aria-label="الحساب" title="الحساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c0-3.6 3.2-6 7.2-6s7.2 2.4 7.2 6"/></svg></button>
+        <button type="button" id="themeToggleBtn" class="hero-btn" aria-label="تبديل الوضع الليلي / الفاتح" title="تبديل الوضع الليلي / الفاتح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.4A8.2 8.2 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4z"/></svg></button>
+        <a id="tiktokLink" class="hero-btn" href="https://www.tiktok.com/@mo79pshl3" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" title="تيك توك"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+        <button type="button" id="heroSearchBtn" class="hero-btn" aria-label="البحث" title="البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8L20.5 20.5"/></svg></button>
       </div>
+    </div>
+      <div class="tam-grid" style="display:none!important" aria-hidden="true"></div>
     </div>
 
     <style>
@@ -2203,6 +2220,16 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
     </script>
 
     <div data-p="home" class="header-sub-actions">
+      <div class="hd-extra">
+        <button type="button" id="ptTile" class="hd-pill" aria-label="مواقيت الصلاة" title="مواقيت الصلاة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6.2c0-2.6 3.1-4.4 7-4.4s7 1.8 7 4.4V20"/><path d="M3 20h18"/><path d="M12 9.4V7.2"/><path d="M12 5.6a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2z"/><path d="M8.2 20v-3.1"/><path d="M15.8 20v-3.1"/></svg>
+          <span>مواقيت الصلاة</span>
+        </button>
+        <a id="facebookLink" class="hd-pill" href="https://www.facebook.com/tamanina.quran1" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M13.6 22v-8.1h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.7-1.6h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.5H7.5v3.2h2.9V22z"/></svg>
+          <span>فيسبوك</span>
+        </a>
+      </div>
       <div class="user-status">
         <span id="userGreeting">زائر كريم</span>
       </div>
@@ -2222,8 +2249,10 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
     </button>
     </div>
 
-    <div data-p="home" class="journey-note">
-      <strong>🌱 رحلة وتعب سنين:</strong> الفكرة دي كانت حلم استنيته وتعبت عشانه سنين، وحرصت أن تكون التلاوات مختارة ومرتبة بعناية لتجربة استماع مريحة ومميزة في مكان واحد، مع تشغيل التلاوات مباشرة من مصادرها المعروفة في مكتبات التلاوة القرآنية.
+    <div data-p="home" class="khatma-soon" id="khatmaSoon" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="khatmaSheet" aria-label="الختمة الجماعية — قريبًا">
+      <span class="ks-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c2.6-1.1 5.2-1.1 8 .6 2.8-1.7 5.4-1.7 8-.6v13c-2.6-1.1-5.2-1.1-8 .6-2.8-1.7-5.4-1.7-8-.6z"/><path d="M12 6.1v13"/></svg></span>
+      <span class="ks-txt"><b>الختمة الجماعية</b><em>(قريبًا)</em></span>
+      <span class="ks-go" aria-hidden="true">‹</span>
     </div>
 
     <div data-p="home" class="install-guide" id="installGuide">
@@ -4966,7 +4995,9 @@ ${shareUrl}`);
     if (t === "beige") { document.documentElement.setAttribute("data-theme", "beige"); }
     else { document.documentElement.removeAttribute("data-theme"); }
     if (meta) meta.setAttribute("content", t === "beige" ? "#eef0f3" : "#07110e");
-    if (btn) btn.textContent = t === "beige" ? "🌙" : "☀️";
+    if (btn) btn.innerHTML = t === "beige"
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.4A8.2 8.2 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4z"/></svg>';
   }
   var saved = null;
   try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
@@ -8906,6 +8937,64 @@ html[data-theme="beige"] .top-app-header[data-p="home"]{background:#f4f3ea;borde
 (function(){
   var t=document.getElementById('ptTile');
   if(t) t.addEventListener('click',function(){ var c=document.getElementById('ptCard'); if(c) c.click(); });
+})();
+</script>
+
+<style>
+.ks-sheet{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--bg-card);border:1px solid var(--border);border-bottom:0;border-radius:22px 22px 0 0;padding:18px 18px 22px;text-align:right}
+.ks-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.ks-sheet-title{font-size:17px;font-weight:800;color:var(--text-main);margin:0}
+.ks-soon-pill{font-size:10px;font-weight:800;color:var(--gold);border:1px solid var(--gold-line,rgba(233,199,123,.35));border-radius:999px;padding:3px 9px}
+.ks-lead{font-size:12px;color:var(--text-sub);font-weight:600;line-height:1.9;margin:8px 0 14px}
+.ks-steps{display:flex;flex-direction:column;gap:10px;margin:0 0 16px;padding:0;list-style:none}
+.ks-steps li{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--text-main);font-weight:600;line-height:1.8}
+.ks-num{flex:none;width:22px;height:22px;border-radius:8px;display:grid;place-items:center;background:rgba(233,199,123,.18);color:var(--gold);font-size:11px;font-weight:800;margin-top:2px}
+.ks-promise{border:1px solid var(--border);background:rgba(233,199,123,.07);border-radius:14px;padding:12px 13px;font-size:12px;font-weight:700;line-height:1.95;color:var(--text-main);margin:0 0 16px}
+html[data-theme="beige"] .ks-promise{background:#f4f3ea;border-color:#e3dfc6}
+html[data-theme="beige"] html[data-theme="beige"] </style>
+<dialog class="ks-backdrop" id="khatmaSheet" aria-labelledby="ksTitle" closedby="any">
+  <div class="ks-sheet">
+    <div class="ks-sheet-head">
+      <h2 class="ks-sheet-title" id="ksTitle">الختمة الجماعية</h2>
+      <span class="ks-soon-pill">قريبًا</span>
+          </div>
+    <p class="ks-lead">فكرة بسيطة: نقرأ كلنا مع بعض، وكل صفحة تقراها بتقربنا من ختمة كاملة؛ والموقع والتطبيق هيشاركوا نفس الحساب ونفس التقدم.</p>
+    <ul class="ks-steps">
+      <li><span class="ks-num">١</span><span>تدخل بحسابك وتضغط «شارك في الختمة» عشان تبدأ جلسة قراءة خاصة بالختمة.</span></li>
+      <li><span class="ks-num">٢</span><span>تقرأ صفحاتك عادي. الصفحة بتتحسب لما تفضل مفتوحة دقيقتين على الأقل والشاشة شغالة.</span></li>
+      <li><span class="ks-num">٣</span><span>الصفحات اللي تقراها في «الورد اليومي» بتتحسب في وردك بس، ومش بتدخل في الختمة الجماعية.</span></li>
+      <li><span class="ks-num">٤</span><span>الختمة بتكتمل لما كل صفحات المصحف تتقرأ فعلًا.</span></li>
+    </ul>
+    <p class="ks-promise">كل ختمة تخلص كاملة أتبرع بمبلغ صدقة جارية لمستشفى من المستشفيات عنا كلنا وعن كل من ساهم وقرأ وشارك في الختمة الجماعية.</p>
+  </div>
+</dialog>
+<style>
+html .top-app-header.tam-hero-shell[data-p="home"]{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;margin:8px 0 0;background:transparent;border:0;box-shadow:none}
+.tam-hero{box-sizing:border-box;background:#0e1513;border-radius:20px 20px 0 0;padding:14px clamp(10px,2.8vw,24px);min-height:clamp(84px,15vw,110px);display:flex;align-items:center;justify-content:space-between;gap:8px;direction:rtl}
+.tam-hero .app-title{font-size:clamp(21px,5.7vw,46px)!important;line-height:1.14!important;text-align:right!important;color:#f6f7f6}
+.tam-hero .brand-subtitle{font-size:clamp(10px,2.2vw,16px)!important;line-height:1.4!important;text-align:right!important;color:#a8afac}
+.tam-hero .tam-hero-tools{direction:ltr;gap:clamp(4px,1.3vw,12px)}
+.tam-hero .hero-btn{box-sizing:border-box;width:clamp(34px,9.9vw,56px);height:clamp(34px,9.9vw,56px);border-radius:clamp(10px,2.5vw,16px);border-color:#35403c;background:#141d1a;color:#b8c1bd}
+.tam-hero .hero-btn svg{width:clamp(16px,4.4vw,23px);height:clamp(16px,4.4vw,23px)}
+#khatmaSheet{position:fixed;inset:auto 0 0;margin:0 auto;box-sizing:border-box;width:min(100%,560px);max-width:100%;max-height:88dvh;padding:0;background:transparent;color:var(--text-main);border:0;overflow:auto}
+#khatmaSheet::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(6px)}
+#khatmaSheet .ks-sheet{box-sizing:border-box;max-width:100%;width:100%;max-height:none}
+</style>
+<script>
+(function(){
+  var hs = document.getElementById('heroSearchBtn');
+  hs.addEventListener('click', function(){
+    var nav = document.querySelector('.bottom-nav-btn[data-nav="reciters"]');
+    if (nav) nav.click();
+    var input = document.getElementById('unifiedSearchInput');
+    if (input) { input.focus(); input.scrollIntoView({block:'center'}); }
+  });
+  var ks = document.getElementById('khatmaSoon');
+  var sheet = document.getElementById('khatmaSheet');
+  function openSheet(){ if (!sheet.open) sheet.showModal(); }
+  ks.addEventListener('click', openSheet);
+  ks.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet(); } });
+  sheet.addEventListener('click', function(e){ if (e.target === sheet) sheet.close(); });
 })();
 </script>
 </body>
