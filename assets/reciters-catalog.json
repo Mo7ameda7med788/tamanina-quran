@@ -404,7 +404,7 @@
  {
   "name": "عبد الباسط عبد الصمد — ورش",
   "riwaya": "ورش عن نافع",
-  "server": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r2/",
+  "server": "https://download.quranicaudio.com/quran/abdulbaset_warsh/",
   "fallbackServers": [],
   "surahs": [
    1,
@@ -1287,14 +1287,6 @@
   ]
  },
  {
-  "name": "كدو عبد الباسط",
-  "riwaya": "حفص عن عاصم",
-  "server": "https://server7.mp3quran.net/basit/",
-  "fallbackServers": [
-   "https://download.quranicaudio.com/quran/abdul_basit_murattal/"
-  ]
- },
- {
   "name": "محمود علي البنا",
   "riwaya": "حفص عن عاصم - مرتل",
   "server": "https://server8.mp3quran.net/bna/",
@@ -1385,10 +1377,8 @@
  {
   "name": "عبد الباسط عبد الصمد",
   "riwaya": "حفص عن عاصم - مرتل",
-  "server": "https://server7.mp3quran.net/basit/",
-  "fallbackServers": [
-   "https://download.quranicaudio.com/quran/abdul_basit_murattal/"
-  ]
+  "server": "https://download.quranicaudio.com/quran/abdul_basit_murattal/",
+  "fallbackServers": []
  },
  {
   "name": "محمد صديق المنشاوي",
@@ -1441,10 +1431,8 @@
  {
   "name": "عبد الله كامل",
   "riwaya": "حفص عن عاصم",
-  "server": "https://server16.mp3quran.net/kamel/Rewayat-Hafs-A-n-Assem/",
-  "fallbackServers": [
-   "https://download.quranicaudio.com/quran/abdullah_kamel/"
-  ]
+  "server": "https://media.way2quran.com/abdullah-kamel/hafs-an-asim/",
+  "fallbackServers": []
  },
  {
   "name": "معاذ صيام",

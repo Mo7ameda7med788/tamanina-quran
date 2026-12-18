@@ -2845,13 +2845,6 @@ window.setMuteIcon = function (muted) {
         surahs: []
       },
       {
-        name: "كدو عبد الباسط",
-        riwaya: "حفص عن عاصم",
-        server: "https://server7.mp3quran.net/basit/",
-        fallbackServers: ["https://download.quranicaudio.com/quran/abdul_basit_murattal/"],
-        surahs: []
-      },
-      {
         name: "محمود علي البنا",
         riwaya: "حفص عن عاصم - مرتل",
         server: "https://server8.mp3quran.net/bna/",
@@ -2917,7 +2910,7 @@ window.setMuteIcon = function (muted) {
       {
         name: "عبد الباسط عبد الصمد",
         riwaya: "حفص عن عاصم - مرتل",
-        server: "https://server7.mp3quran.net/basit/",
+        server: "https://download.quranicaudio.com/quran/abdul_basit_murattal/",
         fallbackServers: ["https://download.quranicaudio.com/quran/abdul_basit_murattal/"],
         surahs: []
       },
@@ -4190,20 +4183,19 @@ window.setMuteIcon = function (muted) {
             }
           });
 
-          /* عبد الباسط المرتل: mp3quran بيقدّمه 32kbps، بنحوّله لنسخة quranicaudio 192kbps
-             ونسيب الأصل كاحتياطي. المجود مابنلمسوش. */
-          const basitSwap = (s) => {
+          /* ترقيات الجودة: نسخة واحدة بس لكل قارئ، القديم بيتشال مش بيتسيب احتياطي */
+          const QUALITY_SWAP = {"abdulbasit-abdulsamad/r3":"https://download.quranicaudio.com/quran/abdul_basit_murattal/","abdulbasit-abdulsamad/r2":"https://download.quranicaudio.com/quran/abdulbaset_warsh/","ali-hudhaifi/r1":"https://download.quranicaudio.com/quran/huthayfi/","abdullah-kamel/r1":"https://media.way2quran.com/abdullah-kamel/hafs-an-asim/","server7.mp3quran.net/basit":"https://download.quranicaudio.com/quran/abdul_basit_murattal/","server16.mp3quran.net/kamel":"https://media.way2quran.com/abdullah-kamel/hafs-an-asim/"};
+          const qualitySwap = (s) => {
             const v = s || "";
-            if (v.indexOf("abdulbasit-abdulsamad/r3") >= 0) return "https://download.quranicaudio.com/quran/abdul_basit_murattal/";
-            if (v.indexOf("server7.mp3quran.net/basit") >= 0 && v.indexOf("Almusshaf-Al-Mojawwad") < 0) return "https://download.quranicaudio.com/quran/abdul_basit_murattal/";
+            if (v.indexOf("Almusshaf-Al-Mojawwad") >= 0) return null;
+            for (const k in QUALITY_SWAP) { if (v.indexOf(k) >= 0) return QUALITY_SWAP[k]; }
             return null;
           };
           list.forEach(it => {
-            const sw = basitSwap(it.server);
+            const sw = qualitySwap(it.server);
             if (!sw || it.server === sw) return;
-            const old = it.server;
             it.server = sw;
-            it.fallbackServers = Array.from(new Set([old, ...(it.fallbackServers || [])].filter(u => u && u !== sw)));
+            it.fallbackServers = (it.fallbackServers || []).filter(u => !qualitySwap(u) && u !== sw);
           });
           dedupeReciters(list);
           allReciters = sortRecitersAlphabetically(list);
