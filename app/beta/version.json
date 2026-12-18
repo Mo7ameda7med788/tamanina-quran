@@ -1,8 +1,8 @@
 {
-  "versionCode": 184,
-  "versionName": "6.53-beta184",
+  "versionCode": 185,
+  "versionName": "6.53-beta185",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
   "size": 17869555,
-  "sha256": "08cc68484764714d9a1abc63cf1483f8ab6beb1bfb2de712e6c8d2385a104c0d",
-  "notes": "بيتا 184: إضافة قراء جدد — عز الدين العوامي (١١٤ سورة)، أحمد العربي (٣١ سورة)، أحمد عبد الرازق نصر (١١٠ سور)، أحمد السعيد مندور (٦٦ سورة)، مع دعم رابط لكل سورة."
+  "sha256": "5eda4abf5d447aef847a779541530a0017980a4cff7ebfd7f84545bd90e1763e",
+  "notes": "بيتا 185: بانر «قراء جدد انضموا إلى طمأنينة» في الرئيسية (العوامي، العربي، عبد الرازق نصر، مندور)."
 }
