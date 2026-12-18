@@ -1,8 +1,8 @@
 {
-  "versionCode": 132,
-  "versionName": "6.57",
+  "versionCode": 133,
+  "versionName": "6.58",
   "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk",
   "size": 17869555,
-  "sha256": "71838a2c97ad47e383748652a1ee924fa0e223459b8acef9f78717ff552b0636",
-  "notes": "تحديث 132: بانر «قراء جدد انضموا إلى طمأنينة» في الرئيسية — العوامي، أحمد العربي، أحمد عبد الرازق نصر، أحمد السعيد مندور."
+  "sha256": "ffb41ea335f5b5402dabb01c7f4eb6e3f61a66f843f78d461f08632cbe699bf2",
+  "notes": "تحديث 133: بانر «قراء جدد انضموا إلى طمأنينة» اتنقل لآخر الرئيسية تحت كارت الورد اليومي."
 }
