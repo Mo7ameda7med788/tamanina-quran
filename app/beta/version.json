@@ -1,8 +1,8 @@
 {
- "versionCode": 179,
- "versionName": "6.53-beta179",
+ "versionCode": 180,
+ "versionName": "6.53-beta180",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
  "size": 17861363,
- "sha256": "0d89a889c553b5dcd8ffbd41a3fd46dfff22fa0e2d1be9dcacb0c0abcb08fdc8",
- "notes": "بيتا 179: «المزيد» بقت بوابة كل أقسام التطبيق في مجموعات مقفولة (المحتوى · حسابك · التطبيق)، وزرار تشغيل صغير جنب «صوت أذان الفجر (ثابت)»."
+ "sha256": "db2b7d7c1b7efd7414f8e088724e8c3265f47bda8b450b1aa18a01ce52066c08",
+ "notes": "بيتا 180: الشريط بقى الرئيسية · القراء · المصحف · الذكر · المزيد، والمفضلة دخلت «المزيد»، و«المزيد» بقت مجموعات مطوية فيها كل أقسام التطبيق، وزرار تشغيل صغير جنب صوت أذان الفجر."
 }
