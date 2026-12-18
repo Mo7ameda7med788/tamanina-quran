@@ -2220,23 +2220,7 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
     </script>
 
     <div data-p="home" class="header-sub-actions">
-      <div class="hd-extra">
-        <button type="button" id="ptTile" class="hd-pill" aria-label="مواقيت الصلاة" title="مواقيت الصلاة">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6.2c0-2.6 3.1-4.4 7-4.4s7 1.8 7 4.4V20"/><path d="M3 20h18"/><path d="M12 9.4V7.2"/><path d="M12 5.6a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2z"/><path d="M8.2 20v-3.1"/><path d="M15.8 20v-3.1"/></svg>
-          <span>مواقيت الصلاة</span>
-        </button>
-        <a id="facebookLink" class="hd-pill" href="https://www.facebook.com/tamanina.quran1" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك">
-          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M13.6 22v-8.1h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.7-1.6h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.5H7.5v3.2h2.9V22z"/></svg>
-          <span>فيسبوك</span>
-        </a>
-      </div>
-      <div class="user-status">
-        <span id="userGreeting">زائر كريم</span>
-      </div>
-      <div class="account-actions">
-        <button type="button" id="installAppBtn" class="install-btn" title="إضافة الموقع للشاشة الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7"/><path d="M9 11.5l3 3 3-3"/></svg><span>إضافة للشاشة الرئيسية</span></button>
-        <button type="button" id="logoutBtn" class="mini-btn secondary" style="display:none;">خروج</button>
-      </div>
+      <div class="account-actions"><button type="button" id="installAppBtn" class="install-btn" title="إضافة الموقع للشاشة الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7"/><path d="M9 11.5l3 3 3-3"/></svg><span>إضافة للشاشة الرئيسية</span></button></div>
 
     <button type="button" class="dl-card" id="dlCard" hidden>
       <span class="dlc-ic" data-ico="download"></span>
@@ -2249,9 +2233,9 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
     </button>
     </div>
 
-    <div data-p="home" class="khatma-soon" id="khatmaSoon" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="khatmaSheet" aria-label="الختمة الجماعية — قريبًا">
+    <div data-p="home" class="khatma-soon" id="khatmaSoon" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="khatmaSheet" aria-label="الختمة الجماعية (Event · قريبًا في رمضان)">
       <span class="ks-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c2.6-1.1 5.2-1.1 8 .6 2.8-1.7 5.4-1.7 8-.6v13c-2.6-1.1-5.2-1.1-8 .6-2.8-1.7-5.4-1.7-8-.6z"/><path d="M12 6.1v13"/></svg></span>
-      <span class="ks-txt"><b>الختمة الجماعية</b><em>(قريبًا)</em></span>
+      <span class="ks-txt"><b>الختمة الجماعية</b><em dir="ltr">(Event · قريبًا في رمضان)</em></span>
       <span class="ks-go" aria-hidden="true">‹</span>
     </div>
 
@@ -2557,6 +2541,62 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
       Developed by <strong>Mohamed Ahmed</strong> ⚡
     </div>
     <!-- ===== إحصائيات الاستماع (إضافة جديدة) ===== -->
+    <section id="morePage" data-p="more" aria-labelledby="moreTitle">
+<header class="more-title"><h1 id="moreTitle">المزيد</h1><p>كل أقسام ومميزات طمأنينة</p></header>
+<p id="moreStatus" role="status" hidden></p>
+<details class="more-group" open><summary><span>المحتوى</span><span aria-hidden="true" class="more-chevron"></span></summary><div class="more-body">
+<button type="button" class="more-link" data-go="nav:reciters"><span>القراء والتلاوات</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="click:heroSearchBtn"><span>البحث عن قارئ أو صديق</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="nav:friends"><span>أصدقاء المنصة</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="click:musOpen"><span>المصحف والتدبر</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="home:#tmDay"><span>آية اليوم والتفسير</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="home:#tmKh"><span>الورد والختمة الشخصية</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="click:khatmaSoon"><span>الختمة الجماعية <bdi dir="ltr">(Event · قريبًا في رمضان)</bdi></span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="dh:d:#dhikr"><span>الأذكار اليومية</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="dh:d:#adhkar"><span>الأدعية والأحاديث</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="dh:t:#dkT"><span>التسابيح والعدّاد</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="home:#dailyPicks"><span>تلاوات مختارة لليوم</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="home:#tmKahf"><span>سورة الكهف يوم الجمعة</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="home:.top-listened-card"><span>الأكثر استماعًا</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="spotlight"><span>رسالة اليوم</span><span aria-hidden="true">‹</span></button>
+</div></details>
+<details class="more-group"><summary><span>حسابك</span><span aria-hidden="true" class="more-chevron"></span></summary><div class="more-body">
+<div class="more-account"><div class="user-status">
+        <span id="userGreeting">زائر كريم</span>
+      </div><button type="button" id="logoutBtn" class="mini-btn secondary" style="display:none;">خروج</button></div>
+<button type="button" class="more-link" data-go="account"><span>الحساب والمزامنة</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="nav:favs"><span>المفضلة</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="fav:#tmPl"><span>قوائم الاستماع</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="fav:#tmHist"><span>سجل الاستماع</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="home:.resume-banner.visible"><span>استكمال آخر تلاوة</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="click:statsBtn"><span>إحصائيات الاستماع</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="downloads"><span>السور المحمّلة</span><span aria-hidden="true">‹</span></button>
+</div></details>
+<details class="more-group"><summary><span>التطبيق</span><span aria-hidden="true" class="more-chevron"></span></summary><div class="more-body">
+<button type="button" id="ptTile" class="more-link" aria-label="مواقيت الصلاة" title="مواقيت الصلاة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6.2c0-2.6 3.1-4.4 7-4.4s7 1.8 7 4.4V20"/><path d="M3 20h18"/><path d="M12 9.4V7.2"/><path d="M12 5.6a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2z"/><path d="M8.2 20v-3.1"/><path d="M15.8 20v-3.1"/></svg>
+          <span>مواقيت الصلاة</span><span aria-hidden="true" style="flex:none">‹</span>
+        </button><a id="facebookLink" class="more-link" href="https://www.facebook.com/tamanina.quran1" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M13.6 22v-8.1h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.7-1.6h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.5H7.5v3.2h2.9V22z"/></svg>
+          <span>فيسبوك</span><span aria-hidden="true" style="flex:none">‹</span>
+        </a>
+<button type="button" class="more-link" data-go="prayer"><span>الأذان والتنبيهات والقبلة</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="home:#tmRemOn"><span>تذكير الورد</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="click:themeToggleBtn"><span>تبديل المظهر</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="player"><span>المشغل وإعدادات التشغيل</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="click:shareSiteBtn"><span>مشاركة الموقع</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="click:tmDayShare"><span>مشاركة آية اليوم</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="home:#tmPushBtn"><span>إشعارات الموقع</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="home:#honorBoard"><span>لوحة الشرف</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="home:.ajr-box"><span>عن الموقع</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="install"><span>إضافة للشاشة الرئيسية</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="click:appBanner"><span>تحميل تطبيق أندرويد</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="click:tiktokLink"><span>تيك توك</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="click:.telegram-btn"><span>تواصل معنا على تيليجرام</span><span aria-hidden="true">‹</span></button>
+<button type="button" class="more-link" data-go="privacy"><span>سياسة الخصوصية</span><span aria-hidden="true">‹</span></button>
+</div></details>
+</section>
+
     <section data-p="stats" id="statsPage" class="st-page" aria-labelledby="stTitle">
       <div class="st-head">
         <button type="button" class="icon-circle-btn st-back" id="statsBack" aria-label="رجوع" title="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.6 5.5 16 12l-6.4 6.5"/></svg></button>
@@ -2676,9 +2716,13 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
       <span class="bottom-nav-ic" data-ico="heart"></span>
       <span>المفضلة</span>
     </button>
-    <button type="button" class="bottom-nav-btn" data-nav="friends">
+    <button type="button" class="bottom-nav-btn" data-nav="friends" hidden>
       <span class="bottom-nav-ic" data-ico="users"></span>
       <span>أصدقاء المنصة</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-nav="more" aria-controls="morePage">
+      <span class="bottom-nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>
+      <span>المزيد</span>
     </button>
   </nav>
 
@@ -5464,8 +5508,8 @@ document.getElementById("shareTrackBtn").addEventListener("click", async functio
       var btn = e.target.closest(".bottom-nav-btn");
       if (!btn) return;
       var tab = btn.dataset.nav;
-      bnav.querySelectorAll(".bottom-nav-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
-      var PGMAP = { home: "home", reciters: "rec", dhikr: "dh", favs: "fav", friends: "fr" };
+      bnav.querySelectorAll(".bottom-nav-btn").forEach(function (b) { b.classList.toggle("active", tab === "friends" ? b.dataset.nav === "more" : b === btn); });
+      var PGMAP = { home: "home", reciters: "rec", dhikr: "dh", favs: "fav", friends: "fr", more: "more" };
       document.body.setAttribute("data-pg", PGMAP[tab] || "home");
       if (tab === "friends") { setActiveFilterChip("friends"); setMode("friends"); }
       else if (tab === "favs") { setActiveFilterChip("favs"); setMode("favs"); }
@@ -5983,7 +6027,7 @@ window.addEventListener('popstate',function(){
  if(depth>0)depth--;
  if(ptp&&ptp.classList.contains('on')){ptp.classList.remove('on');document.body.style.overflow='';}
  else if(document.body.classList.contains('x1-open')){document.body.classList.remove('x1-open');}
- else if(document.body.getAttribute('data-pg')!=='home'){var h=document.querySelector('.bottom-nav-btn[data-nav=home]');if(h)h.click();}
+ else if(document.body.getAttribute('data-pg')!=='home'){var tab=document.body.getAttribute('data-pg')==='fr'?'more':'home';var h=document.querySelector('.bottom-nav-btn[data-nav='+tab+']');if(h)h.click();}
  var n=layers();if(depth>n)depth=n;
  if(depth<n){/* a layer is still open but no entry left: keep it consistent */depth=n;}
 });
@@ -8976,6 +9020,22 @@ html .top-app-header.tam-hero-shell[data-p="home"]{display:flex;flex-direction:c
 .tam-hero .tam-hero-tools{direction:ltr;gap:clamp(4px,1.3vw,12px)}
 .tam-hero .hero-btn{box-sizing:border-box;width:clamp(34px,9.9vw,56px);height:clamp(34px,9.9vw,56px);border-radius:clamp(10px,2.5vw,16px);border-color:#35403c;background:#141d1a;color:#b8c1bd}
 .tam-hero .hero-btn svg{width:clamp(16px,4.4vw,23px);height:clamp(16px,4.4vw,23px)}
+/* Keep only the install button inline with the homepage cards. */
+.tam-hero-shell .header-sub-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:8px}
+.tam-hero-shell .header-sub-actions .account-actions{display:block;min-width:0}
+.tam-hero-shell .header-sub-actions #installAppBtn{box-sizing:border-box;width:100%;min-height:38px;justify-content:center;margin:0}
+#bottomNav [hidden]{display:none!important}
+body[data-pg="more"] [data-p]:not([data-p~="more"]),body[data-pg="more"] .mn-banner{display:none!important}
+#morePage{padding:6px 0 8px;min-width:0}
+.more-title{padding:4px 2px 12px}.more-title h1{font-size:23px;margin:0;color:var(--text-main)}.more-title p{margin:3px 0 0;font-size:12px;color:var(--text-muted)}
+.more-group{margin:0 0 10px;border:1px solid var(--border);border-radius:17px;background:var(--bg-card);color:var(--text-main)}
+.more-group summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 13px;cursor:pointer;list-style:none;font-weight:800;font-size:13px;color:var(--text-main)}
+.more-group summary::-webkit-details-marker{display:none}.more-chevron{width:8px;height:8px;border:solid var(--text-muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 4px 5px}.more-group[open] .more-chevron{transform:rotate(225deg);margin-bottom:0}
+.more-body{padding:0 8px 5px}.more-body .more-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;text-align:start;font:inherit;font-size:12px;font-weight:650;padding:6px 8px;color:var(--text-sub);border:0;border-top:1px solid var(--border);border-radius:0;background:transparent;box-shadow:none;text-decoration:none;cursor:pointer}
+.more-link svg{width:16px;height:16px;flex:none}.more-body :is(#ptTile,#facebookLink)>span{flex:1}.more-link span:last-child[aria-hidden]{color:var(--text-muted)}
+.more-account{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:5px 8px 7px}.more-account #logoutBtn{width:auto;margin:0}
+.more-spotlight{width:min(90%,440px);border:1px solid var(--border);border-radius:18px;padding:16px;background:var(--bg-card);color:var(--text-main)}.more-spotlight::backdrop{background:rgba(0,0,0,.6)}.more-spotlight h2{margin:0 0 8px;font-size:17px}.more-spotlight-text{line-height:1.8;margin-bottom:14px}
+#moreStatus{font-size:12px;color:var(--text-muted);margin:0 0 8px}
 #khatmaSheet{position:fixed;inset:auto 0 0;margin:0 auto;box-sizing:border-box;width:min(100%,560px);max-width:100%;max-height:88dvh;padding:0;background:transparent;color:var(--text-main);border:0;overflow:auto}
 #khatmaSheet::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(6px)}
 #khatmaSheet .ks-sheet{box-sizing:border-box;max-width:100%;width:100%;max-height:none}
@@ -8995,6 +9055,53 @@ html .top-app-header.tam-hero-shell[data-p="home"]{display:flex;flex-direction:c
   ks.addEventListener('click', openSheet);
   ks.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet(); } });
   sheet.addEventListener('click', function(e){ if (e.target === sheet) sheet.close(); });
+})();
+</script>
+<script>
+(function(){
+  var menu=document.getElementById('morePage'), status=document.getElementById('moreStatus');
+  var spotlight=document.createElement('dialog');
+  spotlight.className='more-spotlight'; spotlight.setAttribute('aria-label','رسالة اليوم'); spotlight.setAttribute('closedby','any');
+  spotlight.innerHTML='<h2>رسالة اليوم</h2><div class="more-spotlight-text"></div><button type="button" class="more-link">رسالة جديدة</button><form method="dialog"><button type="submit" class="more-link">إغلاق</button></form>';
+  document.body.append(spotlight);
+  function updateSpotlight(){spotlight.querySelector('.more-spotlight-text').textContent=document.getElementById('spotlightText').textContent;}
+  spotlight.querySelector('button').addEventListener('click',function(){click('#refreshSpotlightBtn');updateSpotlight();});
+
+  function nav(key){document.querySelector('#bottomNav [data-nav="'+key+'"]').click();}
+  function click(sel){var el=document.querySelector(sel);if(el){el.click();return true;}return false;}
+  function scrollToPart(tab,sel){
+    var el=document.querySelector(sel);
+    if (!el || el.hidden || getComputedStyle(el).display==='none' && !el.closest('[data-p]')) return false;
+    nav(tab);
+    if (el.id==='tmRemOn' || el.id==='tmPushBtn') {
+      var fold=el.closest('.pl-fold'); if(fold && !fold.classList.contains('on')) click('#plRemHead');
+    }
+    if (!el.getClientRects().length) {nav('more');return false;}
+    el.scrollIntoView({block:'center'}); return true;
+  }
+  menu.addEventListener('click',function(e){
+    var row=e.target.closest('[data-go]');if(!row)return;
+    var go=row.dataset.go,pieces=go.split(':'),ok=true;
+    status.hidden=true;
+    switch(pieces[0]){
+      case 'nav': nav(pieces[1]);break;
+      case 'home': ok=scrollToPart('home',pieces[1]);break;
+      case 'fav': ok=scrollToPart('favs',pieces[1]);break;
+      case 'dh': nav('dhikr'); click('#dhTabs [data-dt="'+pieces[1]+'"]'); document.querySelector(pieces[2]).scrollIntoView({block:'start'});break;
+      case 'account': nav('home'); if (!document.getElementById('loginPanel').classList.contains('open')) click('#toggleLoginBtn');break;
+      case 'prayer': click('#ptTile'); document.getElementById('adhOn')?.scrollIntoView({block:'nearest'}); break;
+      case 'downloads':
+        if (document.getElementById('dlCard').hidden) { status.textContent='مفيش سور محمّلة على الجهاز ده لسه.'; status.hidden=false; status.scrollIntoView({block:'nearest'}); }
+        else click('#dlCard');
+        break;
+      case 'install': nav('home'); click('#installAppBtn'); if(document.getElementById('installGuide').classList.contains('open')) document.getElementById('installGuide').scrollIntoView({block:'start'});break;
+      case 'privacy': window.location.href='privacy.html'; break;
+      case 'spotlight': updateSpotlight(); spotlight.showModal(); break;
+      case 'player': nav('reciters'); if(document.body.classList.contains('pl-on'))document.body.classList.add('x1-open'); break;
+      case 'click': ok=click(/^[.#]/.test(pieces[1])?pieces[1]:'#'+pieces[1]);break;
+    }
+    if(!ok){status.textContent='القسم ده مش متاح دلوقتي.';status.hidden=false;status.scrollIntoView({block:'nearest'});}
+  });
 })();
 </script>
 </body>
