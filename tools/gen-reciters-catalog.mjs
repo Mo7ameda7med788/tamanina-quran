@@ -19,6 +19,7 @@ for (const r of curated) {
   const e = { name: r.name, riwaya: r.riwaya || "", server: r.server || "", fallbackServers: r.fallbackServers || [] };
   if (r.surahs && r.surahs.length) e.surahs = r.surahs;
   if (r.tracks && r.tracks.length) e.tracks = r.tracks.map(t => ({ name: t.name, url: t.url }));
+  if (r.urlMap && Object.keys(r.urlMap).length) e.urlMap = r.urlMap;
   if (r.editionLabel) e.editionLabel = r.editionLabel;
   if (r.browser) e.browser = true;
   out.push(e);
