@@ -1,8 +1,8 @@
 {
-  "versionCode": 176,
-  "versionName": "6.51-beta176",
-  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
-  "size": 9222693,
-  "sha256": "ab0d4d447d52fc0e53635b03b8b39587fcb0132a23be9aed77243289fc16d0fc",
-  "notes": "بيتا 176: إضافة القارئ أحمد العبيد (حفص عن عاصم — ١١٤ سورة كاملة)."
+ "versionCode": 177,
+ "versionName": "6.53-beta177",
+ "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
+ "size": 17861363,
+ "sha256": "b6520776d6566f8daa03127f9191552ed474819a78c675d1319dc8d53f46325b",
+ "notes": "بيتا 177: تاب «المزيد» بدل «أصدقاء» — جواه أصدقاء + الإعدادات + إحصائيات الاستماع. وكمان أذان الشيخ محمد رفعت وأذان الفجر (القصاص) وزرار تجربة أذان الفجر."
 }
