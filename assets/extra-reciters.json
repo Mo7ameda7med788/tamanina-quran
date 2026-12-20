@@ -646,5 +646,30 @@
    113,
    114
   ]
+ },
+ {
+  "name": "عبد الله سعيد",
+  "riwaya": "حفص عن عاصم",
+  "server": "https://archive.org/download/abdullah-saeed/",
+  "fallbackServers": [],
+  "surahs": [
+   2,
+   11,
+   15,
+   18,
+   19,
+   20,
+   39,
+   51,
+   55,
+   59,
+   62,
+   67,
+   69,
+   79,
+   83,
+   85
+  ],
+  "tracks": []
  }
 ]
