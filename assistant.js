@@ -271,7 +271,7 @@
           b.innerHTML = GO_IC + "<span>" + label + "</span>";
           b.addEventListener("click", function () {
             var el = document.querySelector('[data-go="' + o.g + '"]');
-            close();
+            closeSheet();
             if (el) setTimeout(function () { el.click(); }, 120);
           });
         }
