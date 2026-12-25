@@ -2192,7 +2192,7 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
     .lr-badge svg{width:19px;height:19px}
     .lr-dot{width:6px;height:6px;border-radius:50%;background:#e0483d;display:inline-block;animation:lrPulse 1.7s ease-in-out infinite}
     @keyframes lrPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.75)}}
-    body[data-pg="more"] .lr-banner{display:none!important}
+    body:not([data-pg="home"]) .lr-banner{display:none!important}
     </style>
     <div class="mn-banner" id="mnBanner" role="button" tabindex="0" aria-label="بشرى سارة: المصحف المرتل الجديد للشيخ المنشاوي">
       <button type="button" class="mn-x" id="mnBannerX" aria-label="إخفاء">×</button>
