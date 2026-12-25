@@ -1,8 +1,8 @@
 {
- "versionCode": 135,
- "versionName": "6.60",
+ "versionCode": 136,
+ "versionName": "6.61",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk",
- "size": 17873651,
- "sha256": "a39d96e042ab0c5f9b38510a2621fc6558d71f415f7a39ea359b8531d3953935",
- "notes": "تحديث 135: القارئ هادي آل عسكر اتضاف (٩٥ سورة — حفص عن عاصم)، وبقى ظاهر من أول تثبيت."
+ "size": 17877818,
+ "sha256": "2dbd7f39f41c47c8e68e7281c9e7be308eb5c2088823c1b41c696b81a6b556eb",
+ "notes": "تحديث 136: البث المباشر لإذاعة القرآن الكريم من القاهرة — بث حي جوه التطبيق، مع بانر تعريفي بيظهر مرة واحدة بس."
 }
