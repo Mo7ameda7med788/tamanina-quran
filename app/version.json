@@ -1,8 +1,8 @@
 {
- "versionCode": 136,
- "versionName": "6.61",
+ "versionCode": 137,
+ "versionName": "6.62",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk",
- "size": 17877818,
- "sha256": "2dbd7f39f41c47c8e68e7281c9e7be308eb5c2088823c1b41c696b81a6b556eb",
- "notes": "تحديث 136: البث المباشر لإذاعة القرآن الكريم من القاهرة — بث حي جوه التطبيق، مع بانر تعريفي بيظهر مرة واحدة بس."
+ "size": 17877899,
+ "sha256": "6589d03f71a2dbec2a1462155341a60798b23a8ef934443bd7dd837cbedc3e83",
+ "notes": "تحديث 137: البث المباشر بقى شغال في التطبيق، وبانر البث ظهر شكله أحسن وبقى في الرئيسية بس."
 }
