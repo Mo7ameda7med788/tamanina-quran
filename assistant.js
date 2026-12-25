@@ -412,7 +412,7 @@
     b.className = "more-link ai-more";
     b.setAttribute("data-ai", "open");
     b.innerHTML =
-      '<span class="ai-more-tx"><b>' + TITLE + '</b><small>' + MORE_SUB + '</small></span>' +
+      '<span class="ml-grp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.4A2.4 2.4 0 0 1 6.4 5h11.2A2.4 2.4 0 0 1 20 7.4v7A2.4 2.4 0 0 1 17.6 16.8H9.4L5.2 20v-3.2A2.4 2.4 0 0 1 4 14.4z"/></svg><span class="ai-more-tx"><b>' + TITLE + '</b><small>' + MORE_SUB + '</small></span></span>' +
       '<span aria-hidden="true">\u2039</span>';
     b.addEventListener("click", function () { api.open(); });
     body.insertBefore(b, body.firstChild);
