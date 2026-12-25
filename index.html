@@ -2186,6 +2186,13 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
     .mn-sub{font-size:11.5px;font-weight:600;color:var(--text-muted);line-height:1.6}
     .mn-go{flex:none;font-size:17px;font-weight:700;color:var(--emerald);opacity:.75;padding-inline-start:2px}
     .mn-x{position:absolute;top:6px;left:6px;width:24px;height:24px;border:0;background:none;color:var(--text-muted);font-size:15px;line-height:1;cursor:pointer;opacity:.5;padding:0;z-index:2}
+    .lr-banner::before{background:var(--gold);inset-inline-start:6px;top:12px;bottom:12px;border-radius:99px;opacity:.85}
+    .lr-banner .mn-kick{color:var(--gold)}
+    .lr-badge{flex:none;width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line,rgba(234,179,8,.22))}
+    .lr-badge svg{width:19px;height:19px}
+    .lr-dot{width:6px;height:6px;border-radius:50%;background:#e0483d;display:inline-block;animation:lrPulse 1.7s ease-in-out infinite}
+    @keyframes lrPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.75)}}
+    body[data-pg="more"] .lr-banner{display:none!important}
     </style>
     <div class="mn-banner" id="mnBanner" role="button" tabindex="0" aria-label="بشرى سارة: المصحف المرتل الجديد للشيخ المنشاوي">
       <button type="button" class="mn-x" id="mnBannerX" aria-label="إخفاء">×</button>
@@ -2216,6 +2223,39 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
       box.addEventListener('click',function(e){ if(e.target===x) return; openIt(); });
       box.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openIt(); } });
       if(x) x.addEventListener('click',function(e){ e.stopPropagation(); box.style.display='none'; try{ localStorage.setItem(KEY,'1'); }catch(err){} });
+    })();
+    </script>
+
+    <div class="mn-banner lr-banner" id="lrBanner" role="button" tabindex="0" style="display:none" aria-label="جديد: البث المباشر لإذاعة القرآن الكريم من القاهرة">
+      <button type="button" class="mn-x" id="lrBannerX" aria-label="إخفاء">×</button>
+      <span class="lr-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 8 10.6 4"/><rect x="2.8" y="8" width="18.4" height="12" rx="2.6"/><circle cx="16.2" cy="14" r="2.9"/><path d="M6.6 12h3.2M6.6 16h3.2"/></svg></span>
+      <span class="mn-txt">
+        <span class="mn-kick"><span class="lr-dot" aria-hidden="true"></span> بث مباشر</span>
+        <b class="mn-title">إذاعة القرآن الكريم</b>
+        <span class="mn-sub">من القاهرة — بدون تحميل</span>
+      </span>
+      <span class="mn-go" aria-hidden="true">‹</span>
+    </div>
+    <script>
+    (function(){
+      var KEY='tam_lr_banner_v1', box=document.getElementById('lrBanner'), x=document.getElementById('lrBannerX'), mn=document.getElementById('mnBanner');
+      if(!box) return;
+      var seen=false; try{ seen = localStorage.getItem(KEY)==='1'; }catch(e){}
+      if(seen) return;
+      box.style.display='flex';
+      if(mn){ mn.style.display='none'; mn.setAttribute('data-lr-muted','1'); }
+      function openIt(){ var row=document.querySelector('[data-go="radio"]'); if(row) row.click(); }
+      box.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#lrBannerX')) return; openIt(); });
+      box.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openIt(); } });
+      if(x) x.addEventListener('click',function(e){
+        e.stopPropagation(); e.preventDefault();
+        box.style.display='none';
+        try{ localStorage.setItem(KEY,'1'); }catch(err){}
+        if(mn && mn.getAttribute('data-lr-muted')==='1'){
+          mn.removeAttribute('data-lr-muted');
+          try{ if(localStorage.getItem('tam_mn_banner_v1')!=='1') mn.style.display='flex'; }catch(e2){}
+        }
+      });
     })();
     </script>
 
@@ -2545,6 +2585,7 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
 <header class="more-title"><h1 id="moreTitle">المزيد</h1><p>كل أقسام ومميزات طمأنينة</p></header>
 <p id="moreStatus" role="status" hidden></p>
 <details class="more-group" open><summary><span>المحتوى</span><span aria-hidden="true" class="more-chevron"></span></summary><div class="more-body">
+<button type="button" class="more-link" data-go="radio"><span class="ml-grp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 8 10.6 4"/><rect x="2.8" y="8" width="18.4" height="12" rx="2.6"/><circle cx="16.2" cy="14" r="2.9"/><path d="M6.6 12h3.2M6.6 16h3.2"/></svg><b>البث المباشر</b></span><span aria-hidden="true">‹</span></button>
 <button type="button" class="more-link" data-go="nav:reciters"><span>القراء والتلاوات</span><span aria-hidden="true">‹</span></button>
 <button type="button" class="more-link" data-go="click:heroSearchBtn"><span>البحث عن قارئ أو صديق</span><span aria-hidden="true">‹</span></button>
 <button type="button" class="more-link" data-go="nav:friends"><span>أصدقاء المنصة</span><span aria-hidden="true">‹</span></button>
@@ -9097,7 +9138,28 @@ body[data-pg="more"] [data-p]:not([data-p~="more"]),body[data-pg="more"] .mn-ban
 .more-group summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 13px;cursor:pointer;list-style:none;font-weight:800;font-size:13px;color:var(--text-main)}
 .more-group summary::-webkit-details-marker{display:none}.more-chevron{width:8px;height:8px;border:solid var(--text-muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 4px 5px}.more-group[open] .more-chevron{transform:rotate(225deg);margin-bottom:0}
 .more-body{padding:0 8px 5px}.more-body .more-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;text-align:start;font:inherit;font-size:12px;font-weight:650;padding:6px 8px;color:var(--text-sub);border:0;border-top:1px solid var(--border);border-radius:0;background:transparent;box-shadow:none;text-decoration:none;cursor:pointer}
-.more-link svg{width:16px;height:16px;flex:none}.more-body :is(#ptTile,#facebookLink)>span{flex:1}.more-link span:last-child[aria-hidden]{color:var(--text-muted)}
+.more-link svg{width:16px;height:16px;flex:none}
+.more-link .ml-grp{display:flex;align-items:center;gap:10px;min-width:0}
+.more-link .ml-grp svg{width:17px;height:17px;flex:none;color:var(--gold)}
+.more-link .ml-grp b{font-weight:650}
+.lr-dlg{position:fixed;inset-inline:0;bottom:0;top:auto;margin:0 auto;width:min(100%,480px);max-width:480px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border);border-bottom:0;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.55)}
+.lr-dlg::backdrop{background:rgba(3,9,7,.62)}
+.lr-dlg:not([open]){display:none}
+.lr-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.lr-emblem{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(234,179,8,.10);border:1px solid rgba(234,179,8,.34);color:var(--gold);flex:none}
+.lr-emblem svg{width:22px;height:22px}
+.lr-t{flex:1;min-width:0}
+.lr-t h2{margin:0;font-size:15px;font-weight:800;color:var(--text-main);line-height:1.4}
+.lr-t p{margin:3px 0 0}
+.lr-live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:#f87171}
+.lr-live i{width:7px;height:7px;border-radius:50%;background:#ef4444;display:inline-block;animation:lrPulse 1.4s infinite}
+@keyframes lrPulse{0%,100%{opacity:1}50%{opacity:.25}}
+.lr-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border-radius:16px;border:0;background:linear-gradient(180deg,#10b981,#059669);color:#04120d;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.lr-btn svg{width:17px;height:17px}
+.lr-btn.stop{background:var(--bg-surface);color:var(--text-main);border:1px solid var(--border)}
+.lr-close{width:32px;height:32px;border-radius:50%;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-muted);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.lr-close svg{width:14px;height:14px}
+.lr-note{margin:10px 0 0;font-size:11px;line-height:1.7;color:var(--text-muted);text-align:center}.more-body :is(#ptTile,#facebookLink)>span{flex:1}.more-link span:last-child[aria-hidden]{color:var(--text-muted)}
 .more-account{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:5px 8px 7px}.more-account #logoutBtn{width:auto;margin:0}
 .more-spotlight{width:min(90%,440px);border:1px solid var(--border);border-radius:18px;padding:16px;background:var(--bg-card);color:var(--text-main)}.more-spotlight::backdrop{background:rgba(0,0,0,.6)}.more-spotlight h2{margin:0 0 8px;font-size:17px}.more-spotlight-text{line-height:1.8;margin-bottom:14px}
 #moreStatus{font-size:12px;color:var(--text-muted);margin:0 0 8px}
@@ -9167,6 +9229,72 @@ body[data-pg="more"] [data-p]:not([data-p~="more"]),body[data-pg="more"] .mn-ban
     }
     if(!ok){status.textContent='القسم ده مش متاح دلوقتي.';status.hidden=false;status.scrollIntoView({block:'nearest'});}
   });
+})();
+</script>
+
+<dialog class="lr-dlg" id="lrDlg" aria-labelledby="lrTitle">
+  <div class="lr-head">
+    <span class="lr-emblem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 8 10.6 4"/><rect x="2.8" y="8" width="18.4" height="12" rx="2.6"/><circle cx="16.2" cy="14" r="2.9"/><path d="M6.6 12h3.2M6.6 16h3.2"/></svg></span>
+    <div class="lr-t"><h2 id="lrTitle">إذاعة القرآن الكريم من القاهرة</h2><p><span class="lr-live"><i></i>بث مباشر</span></p></div>
+    <button type="button" class="lr-close" id="lrClose" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <button type="button" class="lr-btn" id="lrPlay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>تشغيل البث</span></button>
+  <p class="lr-note" id="lrNote" hidden></p>
+</dialog>
+<script>
+(function(){
+  var SRC='https://stream.radiojar.com/8s5u5tpdtwzuv';
+  var dlg=document.getElementById('lrDlg'),btn=document.getElementById('lrPlay'),
+      note=document.getElementById('lrNote'),closeBtn=document.getElementById('lrClose');
+  if(!dlg||!btn)return;
+  var audio=null,playing=false;
+  function setNote(t){ if(!t){note.hidden=true;note.textContent='';return;} note.textContent=t;note.hidden=false; }
+  function label(){
+    btn.classList.toggle('stop',playing);
+    btn.innerHTML=(playing
+      ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>إيقاف البث</span>'
+      : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>تشغيل البث</span>');
+  }
+  function open(){ try{ dlg.showModal(); }catch(e){ dlg.setAttribute('open',''); } }
+  function close(){
+    if(audio){ try{audio.pause();audio.src='';}catch(e){} audio=null; }
+    playing=false; label(); setNote('');
+    try{ dlg.close(); }catch(e){ dlg.removeAttribute('open'); }
+  }
+  function play(){
+    try{
+      if(!audio){ audio=new Audio(); audio.preload='none'; audio.src=SRC; }
+      setNote('بنجهّز البث…');
+      audio.play().then(function(){
+        playing=true; label(); setNote('');
+        if('mediaSession' in navigator){
+          try{
+            navigator.mediaSession.metadata=new MediaMetadata({
+              title:'إذاعة القرآن الكريم من القاهرة',
+              artist:'بث مباشر — طمأنينة',
+              album:'طمأنينة'
+            });
+            navigator.mediaSession.playbackState='playing';
+          }catch(e){}
+        }
+      }).catch(function(){
+        playing=false; label();
+        setNote('البث مش راضي يشتغل دلوقتي. جرّب تاني، أو افتحه من متصفح تاني.');
+      });
+      audio.onerror=function(){ playing=false; label(); setNote('انقطع البث. دوس تشغيل تاني.'); };
+      audio.onplaying=function(){ playing=true; label(); setNote(''); };
+      audio.onpause=function(){ playing=false; label(); };
+    }catch(e){ setNote('المتصفح مش سامح بالتشغيل.'); }
+  }
+  btn.addEventListener('click',function(){ if(playing){ close(); } else { play(); } });
+  closeBtn.addEventListener('click',close);
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) close(); });
+  document.addEventListener('click',function(e){
+    var row=e.target.closest('[data-go="radio"]');
+    if(!row)return;
+    e.preventDefault(); e.stopPropagation(); open();
+  },true);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&dlg.open)close(); });
 })();
 </script>
 <script src="assistant.js" defer></script>
