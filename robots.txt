@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /app/archive/
+Disallow: /app/backup/
+Disallow: /app/beta/
+
+Sitemap: https://mo7ameda7med788.github.io/tamanina-quran/sitemap.xml
