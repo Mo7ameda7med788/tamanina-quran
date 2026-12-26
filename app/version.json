@@ -1,8 +1,8 @@
 {
- "versionCode": 137,
- "versionName": "6.62",
+ "versionCode": 138,
+ "versionName": "6.63",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/tamanina.apk",
- "size": 17877899,
- "sha256": "6589d03f71a2dbec2a1462155341a60798b23a8ef934443bd7dd837cbedc3e83",
- "notes": "تحديث 137: البث المباشر بقى شغال في التطبيق، وبانر البث ظهر شكله أحسن وبقى في الرئيسية بس."
+ "size": 17881995,
+ "sha256": "18fcda001ed4e1b43c7c6b8dbbf6a2c359edba387e8e4d2f933c99ca6b792cd6",
+ "notes": "تحديث 138: أدعية وأحاديث وأذكار أكتر جوه الأقسام الموجودة — ٣٢ دعاء من السنة، ٤٥ حديث، و٣٠٠ ذكر في ٤١ قسم."
 }
