@@ -2156,6 +2156,22 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
 /* مصحف الصور */
 </style>
   
+
+<style id="ytBannerCss">
+/* بانر «تابعنا الآن على يوتيوب» — نفس شكل كارت رقم التليفون: في نص الشاشة */
+.ytb-ov{position:fixed;inset:0;z-index:2147483500;background:rgba(0,0,0,.38);display:none;align-items:center;justify-content:center;padding:18px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.ytb-ov.on{display:flex}
+.ytb-card{position:relative;width:100%;max-width:360px;background:rgba(12,27,22,.86);background:color-mix(in srgb,var(--bg-card,#0c1b16) 86%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);color:var(--text-main,#f3f7f5);border:1px solid rgba(52,211,153,.28);border-radius:18px;padding:24px 18px 18px;box-shadow:0 22px 60px rgba(0,0,0,.5);text-align:center;animation:ytbIn .34s cubic-bezier(.22,.61,.36,1)}
+@keyframes ytbIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.ytb-x{position:absolute;top:8px;left:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(128,128,128,.18);color:inherit;font-family:inherit;font-size:15px;line-height:1;cursor:pointer}
+.ytb-ic{width:56px;height:56px;margin:0 auto 14px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:rgba(255,0,0,.10);border:1px solid rgba(255,0,0,.18)}
+.ytb-t{font-size:16.5px;font-weight:800;margin:0 0 7px}
+.ytb-s{font-size:13px;line-height:1.85;color:var(--text-sub,#b7c9c2);margin:0 0 5px}
+.ytb-h{font-size:12px;color:var(--text-muted,#7c948b);direction:ltr;margin:0 0 14px;letter-spacing:.2px}
+.ytb-b{display:block;width:100%;padding:12px;border-radius:12px;border:0;background:#2fa37a;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.ytb-b:active{transform:scale(.99)}
+</style>
+
 </head>
 <body data-pg="home" data-dt="d">
 <div id="tamSplash" role="img" aria-label="طمأنينة - مكتبة التلاوات القرآنية الشاملة">
@@ -2192,6 +2208,8 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
         <button type="button" id="toggleLoginBtn" class="hero-btn" aria-label="الحساب" title="الحساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c0-3.6 3.2-6 7.2-6s7.2 2.4 7.2 6"/></svg></button>
         <button type="button" id="themeToggleBtn" class="hero-btn" aria-label="تبديل الوضع الليلي / الفاتح" title="تبديل الوضع الليلي / الفاتح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.4A8.2 8.2 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4z"/></svg></button>
         <a id="tiktokLink" class="hero-btn" href="https://www.tiktok.com/@mo79pshl3" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" title="تيك توك"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+        <a id="youtubeLink" class="hero-btn" href="https://www.youtube.com/@tamanina_library" target="_blank" rel="noopener noreferrer" aria-label="يوتيوب" title="يوتيوب"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4L15.8 12z"/></svg></a>
+
         <button type="button" id="heroSearchBtn" class="hero-btn" aria-label="البحث" title="البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8L20.5 20.5"/></svg></button>
       </div>
     </div>
@@ -9466,5 +9484,61 @@ body[data-pg="more"] [data-p]:not([data-p~="more"]),body[data-pg="more"] .mn-ban
 })();
 </script>
 <script src="assistant.js" defer></script>
+
+<div class="ytb-ov" id="ytBanner" aria-hidden="true">
+  <div class="ytb-card" role="dialog" aria-modal="true" aria-labelledby="ytbT">
+    <button type="button" class="ytb-x" id="ytBannerX" aria-label="إغلاق" title="إغلاق">✕</button>
+    <div class="ytb-ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4L15.8 12z"/></svg></div>
+    <div class="ytb-t" id="ytbT">تابعنا الآن على يوتيوب</div>
+    <div class="ytb-s">كل جديد من التلاوات والمرئيات<br>بينزل على قناة طمأنينة أول بأول</div>
+    <div class="ytb-h">@tamanina_library</div>
+    <a class="ytb-b" id="ytBannerGo" href="https://www.youtube.com/@tamanina_library" target="_blank" rel="noopener noreferrer">متابعة القناة</a>
+  </div>
+</div>
+<script id="ytBannerJs">
+(function(){
+  /* يظهر كل دخول لمدة يومين من أول ظهور، أو لحد ما المستخدم يضغط متابعة (وقتها مايظهرش تاني) */
+  var KEY="tam_yt_v1", SPAN=48*60*60*1000;
+  function st(){ try{ return JSON.parse(localStorage.getItem(KEY)||"null")||{}; }catch(e){ return {}; } }
+  function save(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
+  function el(){ return document.getElementById("ytBanner"); }
+  function hide(){ var o=el(); if(o){ o.classList.remove("on"); o.setAttribute("aria-hidden","true"); } }
+  function show(){ var o=el(); if(!o) return false; o.classList.add("on"); o.setAttribute("aria-hidden","false"); return true; }
+  function due(){
+    var s=st();
+    if(s.done) return false;
+    if(s.first && (Date.now()-s.first) > SPAN) return false;
+    return true;
+  }
+  function busy(){
+    var g=document.getElementById("tamPhoneGate");
+    if(g && getComputedStyle(g).display!=="none") return true;
+    if(document.querySelector(".tamw.on")) return true;
+    if(document.querySelector("dialog[open]")) return true;
+    return false;
+  }
+  function init(){
+    var x=document.getElementById("ytBannerX");
+    if(x) x.addEventListener("click", hide);
+    var go=document.getElementById("ytBannerGo");
+    if(go) go.addEventListener("click", function(){ var s=st(); s.done=true; s.at=Date.now(); save(s); hide(); });
+    var ov=el();
+    if(ov) ov.addEventListener("click", function(e){ if(e.target===ov) hide(); });
+    document.addEventListener("keydown", function(e){ if(e.key==="Escape") hide(); });
+    if(!due()) return;
+    /* ما بنحطش حاجتين فوق بعض: لو كارت تسجيل الدخول أو نافذة تانية مفتوحة، نستنى ١٥ ثانية
+       وبعدها نجله زيارة تانية بدل ما نزحم الشاشة */
+    var tries=0;
+    function attempt(){
+      if(busy() && tries++ < 5){ setTimeout(attempt, 3000); return; }
+      if(busy()) return;
+      if(show()){ var s=st(); if(!s.first){ s.first=Date.now(); save(s); } }
+    }
+    setTimeout(attempt, 1200);
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+
 </body>
 </html>
