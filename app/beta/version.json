@@ -1,8 +1,8 @@
 {
- "versionCode": 208,
- "versionName": "6.76-beta208",
+ "versionCode": 209,
+ "versionName": "6.76-beta209",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
- "sha256": "ce9aa82c840eb9fa3d70e497e939a46cc065ae35d274eb61c60a29534d62dcf8",
- "size": 17767662,
- "notes": "تصحيح نبذة القارئ سلمان المطيري (كويتي) + نبذات موثقة لـ٧٧ قارئًا\nشيب «تعرّف على القارئ» في شاشة التشغيل: نبذة القارئ ورواياته بعدد سورها"
+ "sha256": "0d74c11b13f328717f4d50ec8a36c3ce444ae1abd95f70b870ffcc1c2db2a0e0",
+ "size": 17776305,
+ "notes": "مبنية من نفس كود الرسمي ٦.٧٥ بالحرف + شيب «تعرّف على القارئ» بس\nنبذة القارئ ورواياته المتاحة (٧٧ نبذة موثقة)"
 }
