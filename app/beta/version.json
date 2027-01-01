@@ -1,8 +1,8 @@
 {
- "versionCode": 209,
- "versionName": "6.76-beta209",
+ "versionCode": 210,
+ "versionName": "6.76-beta210",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
- "sha256": "0d74c11b13f328717f4d50ec8a36c3ce444ae1abd95f70b870ffcc1c2db2a0e0",
+ "sha256": "48bddea61e33d187d2aaaff630e194cc83f4223fa9c1274ee1fa619c004075bd",
  "size": 17776305,
- "notes": "مبنية من نفس كود الرسمي ٦.٧٥ بالحرف + شيب «تعرّف على القارئ» بس\nنبذة القارئ ورواياته المتاحة (٧٧ نبذة موثقة)"
+ "notes": "مسافة أوضح بين شيب «القبلة» وشيب المدينة في كارت الصلاة\nالمسافة بين أيقونة الإذاعة والنص جنبها بقت أقل\nشيب «تعرّف على القارئ» + ٧٧ نبذة موثقة"
 }
