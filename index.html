@@ -2335,12 +2335,38 @@ html[data-theme="beige"] #dhikr .dk-chev{color:#61765f}
     <div class="login-panel" id="loginPanel"></div>
 
 
+    <!-- ===== تعرّف على القارئ ===== -->
+    <style>
+    .player-top-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
+    .player-top-bar .live-pill:not(.ra-pill){display:none !important}
+    .player-top-bar #riwayaInfo{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;
+      text-overflow:ellipsis;margin:0}
+    .ra-pill{display:inline-flex;align-items:center;gap:4px;font-family:inherit;cursor:pointer;
+      flex:0 0 auto;width:auto;max-width:max-content;background:rgba(200,169,106,.16);border:1px solid rgba(200,169,106,.45);
+      color:#ecd9ad;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:700;line-height:1.6}
+    .ra-pill .ra-ic{width:10px;height:10px;flex:none;opacity:.9}
+    .ra-sheet-h{margin:2px 0 10px;font-size:16px;font-weight:800;color:var(--text-main,#f3f7f5)}
+    .ra-sheet-bio{margin:0 0 12px;font-size:12.5px;line-height:1.95;color:#c2d1ca}
+    .ra-src{margin:10px 0 2px;font-size:10.5px;color:#7f958c}
+    .ra-src a{color:#8fa49c;text-decoration:none;border-bottom:1px dotted #586b63}
+    .ra-eds{border-top:1px solid rgba(200,169,106,.14)}
+    .ra-ed{display:flex;align-items:center;gap:9px;width:100%;background:none;border:0;
+      border-bottom:1px solid rgba(255,255,255,.05);padding:11px 2px;font-family:inherit;
+      cursor:pointer;text-align:start}
+    .ra-ed .nm{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:600;color:#cfdcd6}
+    .ra-ed .cnt{flex:none;font-size:11px;color:#8fa49c}
+    .ra-ed .dot{flex:none;width:5px;height:5px;border-radius:50%;background:transparent;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+    .ra-ed.on .nm{color:#f3f7f5;font-weight:700}
+    .ra-ed.on .dot{background:#34d399;box-shadow:none}
+    </style>
     <!-- كارت المشغل الرئيسي -->
     <div class="player-box" id="mainPlayerBox">
       <div id="tapToPlayBar" hidden>▶️ اضغط لتشغيل السورة</div>
       <div class="player-top-bar">
         <span class="riwaya-top-label" id="riwayaInfo">رواية حفص عن عاصم</span>
         <span class="live-pill"><span class="live-dot"></span> <span id="playerStatePill">قيد الاستماع</span></span>
+        <button type="button" class="live-pill ra-pill" id="reciterAboutBtn" aria-haspopup="dialog"><svg class="ra-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.6A2.6 2.6 0 0 1 6.6 3H19v15.4H6.6A2.6 2.6 0 0 0 4 21z"/><path d="M19 18.4V21H6.6"/></svg><span>تعرّف على القارئ</span></button>
       </div>
 
       <div class="hero-track-center">
@@ -4394,6 +4420,120 @@ window.setMuteIcon = function (muted) {
       head.querySelector(".edition-close").addEventListener("click", function () { sheet.remove(); });
       sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.remove(); });
     }
+
+    /* ===== تعرّف على القارئ: شيب في المشغّل يفتح شاشة بالنبذة والروايات ===== */
+    const RECITER_BIOS = {"أحمد الحذيفي": "من قارئي القرآن الكريم وأئمة وخطباء المسجد النبوي، وهو ابن الشيخ علي الحذيفي إمام المسجد النبوي.", "أحمد الحواشي": "إمام وخطيب الجامع الكبير في مدينة خميس مشيط جنوب السعودية.", "أحمد عيسى المعصراوي": "شيخ عموم المقارئ المصرية السابق، ودكتور في الحديث النبوي بجامعة الأزهر.", "أحمد نعينع": "قارئ قرآن مصري وشيخ عموم المقارئ المصرية، من مواليد مركز مطوبس بمحافظة كفر الشيخ.", "أنس العمادي": "قارئ قرآن بحريني وإمام جامع عبد الله ناس بمدينة الحد.", "أيمن رشدي سويد": "عالم سوري في القراءات العشر، ويقدّم برامج مختصة بعلم التجويد.", "إبراهيم الأخضر": "قارئ للقرآن الكريم وإمام سعودي.", "إدريس أبكر": "قارئ قرآن يمني إماراتي الجنسية، وإمام جامع الشيخ زايد في الإمارات.", "الدوكالي محمد العالم": "قارئ ليبي من قرية أولاد العالم بمدينة مسلاتة، تلقى تعليمه القرآني على يد والده.", "الزين محمد أحمد": "قارئ سوداني من مواليد ولاية شمال كردفان، بدأ حفظ القرآن في العاشرة.", "السيد سعيد": "قارئ قرآن مصري، وأحد أعلام هذا المجال البارزين.", "الشحات محمد أنور": "قارئ قرآن مصري من أعلام هذا المجال، من مواليد قرية كفر الوزير بمركز ميت غمر بالدقهلية.", "العيون الكوشي": "إمام وخطيب بمسجد الأندلس بالدار البيضاء، من مواليد آسفي بالمغرب.", "الوليد الشمسان": "فقيه وقارئ قرآن سعودي، وإمام المسجد الحرام.", "بدر التركي": "إمام وقارئ وخطيب سعودي وإمام الحرم المكي، من مواليد بريدة.", "بندر بليلة": "شيخ سعودي وقارئ، وإمام وخطيب المسجد الحرام، وعضو بهيئة كبار العلماء.", "توفيق الصايغ": "مقرئ للقرآن بحريني الجنسية إريتري الأصل، وإمام وخطيب.", "جمعان العصيمي": "من قارئي القرآن الكريم وأئمة المساجد بالسعودية، وإمام جامع الملك فهد بحي المعذر بالرياض.", "حسين آل الشيخ": "إمام وخطيب المسجد النبوي، وقاضٍ بالمدينة المنورة.", "حمد الدغريري": "مؤذن في المسجد الحرام بمكة، عُيّن للأذان فيه سنة ٢٠١٣.", "حمد سنان": "داعية إسلامي كويتي وقارئ للقرآن، وإمام وخطيب مسجد البشر بمنطقة مشرف.", "خالد الغامدي": "إمام وخطيب بالمسجد الحرام سابقًا.", "راغب مصطفى غلوش": "قارئ قرآن مصري، من قراء الإذاعة المصرية في النصف الثاني من القرن العشرين.", "رشيد بلعالية": "مقرئ ومنشد جزائري.", "زكي داغستاني": "قارئ سعودي من مواليد مكة، ومن القراء الأوائل في المملكة العربية السعودية.", "سعد الغامدي": "إمام وقارئ للقرآن من المنطقة الشرقية بالسعودية.", "سعود الشريم": "إمام وخطيب المسجد الحرام من ١٤١٢ إلى ١٤٤٤هـ، وعميد كلية الدراسات القضائية والأنظمة بجامعة أم القرى سابقًا.", "شعبان الصياد": "قارئ قرآن مصري من أعلام هذا المجال، من مواليد قرية صراوة بمركز أشمون بالمنوفية.", "صالح آل طالب": "إمام وخطيب المسجد الحرام، وقاضٍ سابق بالمحكمة الجزائية بمكة.", "صلاح البدير": "قارئ وإمام وخطيب المسجد النبوي، من مواليد الهفوف بالأحساء.", "صلاح الهاشم": "من قارئي القرآن الكريم وأئمة المساجد في الكويت.", "صلاح بو خاطر": "مقرئ وإمام إماراتي، يرأس مجلس إدارة مؤسسة القرآن الكريم والسنة بالشارقة.", "عادل الكلباني": "إمام وخطيب سعودي من مواليد الرياض، وكان إمامًا لجامع الملك خالد بالرياض نحو ٢٠ عامًا.", "عادل ريان": "من قارئي القرآن الكريم وأئمة المساجد بالسعودية، وإمام جامع أم الخير بجدة.", "عبد الباسط عبد الصمد": "قارئ قرآن مصري من أعلام المقرئين، لُقّب بـ«صوت مكة»، وكان قارئًا بالإذاعة المصرية.", "عبد الرزاق بن عبطان الدليمي": "قارئ قرآن عراقي، سجّل ثلاثة مصاحف.", "عبد الله كامل": "داعية وقارئ قرآن مصري كفيف، من مواليد محافظة الفيوم.", "عبدالله البريمي": "إذاعي في إذاعة القرآن الكريم بأبوظبي، وإمام وخطيب.", "عبدالله خياط": "إمام الحرم المكي، وعضو هيئة كبار العلماء بالسعودية.", "عبدالله عواد الجهني": "إمام وخطيب المسجد الحرام.", "عبدالمحسن القاسم": "عالم دين سعودي وإمام وخطيب بالمسجد النبوي.", "علي حجاج السويسي": "قارئ قرآن مصري من أعلام هذا المجال، من مواليد حي الجمالية بالقاهرة.", "عمر القزابري": "إمام مسجد الحسن الثاني، من مواليد مراكش، وختم القرآن في الحادية عشرة.", "فارس عباد": "قارئ يمني، تخرج من حلقات التحفيظ بمسجد بلال بن رباح بشارع هائل بصنعاء.", "فهد الكندري": "من قارئي القرآن الكريم بالكويت، وإمام المسجد الكبير بالعاصمة.", "محمد أيوب": "إمام المسجد النبوي في فترتين، ومن قراء القرآن المعروفين، من مواليد مكة.", "محمد البراك": "من قارئي القرآن الكريم وأئمة المساجد بالكويت.", "محمد المنشد": "من أعلى الأسانيد في القرآن الكريم، من مواليد محافظة المنيا بمصر.", "محمد خليل القارئ": "إمام مسجد قباء بالمدينة المنورة، وإمام المسجد النبوي المكلف سابقًا.", "محمد رشاد الشريف": "من مشاهير قراء القرآن، ومقرئ المسجد الأقصى والمسجد الإبراهيمي.", "محمد رفعت": "قارئ قرآن مصري من أعلام قراءة القرآن في مصر، ويلقبه محبوه «قيثارة السماء».", "محمد صديق المنشاوي": "قارئ قرآن مصري، سجّل المصحف المرتل برواية حفص، وكان قارئًا بالإذاعة المصرية، ويُعد من أشهر أئمة القراء في العصر الحديث.", "محمد عبد الكريم": "عالم دين سوداني وقارئ للقرآن، وإمام وخطيب مسجد المجمع الإسلامي بالخرطوم.", "محمد محمود الطبلاوي": "قارئ قرآن مصري من أعلام هذا المجال، من مواليد مركز تلا بالمنوفية.", "محمود الرفاعي": "قارئ كويتي، حصل على المركز الأول في مسابقة الكويت الكبرى العاشرة لحفظ القرآن وتجويده، وإمام مسجد محمد ناصر الهاجري بالزهراء.", "محمود الشحات أنور": "قارئ قرآن مصري من مواليد محافظة الدقهلية.", "محمود خليل الحصري": "قارئ قرآن مصري وشيخ عموم المقارئ المصرية الأسبق، وله مصاحف مسجلة بروايات متعددة.", "محمود علي البنا": "قارئ قرآن مصري من أعلام هذا المجال، من مواليد قرية شبرا باص بمركز شبين الكوم.", "مشاري العفاسي": "قارئ قرآن كويتي وإمام المسجد الكبير بالكويت، سجّل القرآن بالقراءات العشر.", "مصطفى إسماعيل": "قارئ قرآن مصري من أبرز شيوخ التلاوة، أتقن المقامات وقرأ بأكثر من ١٩ مقامًا.", "مصطفى رعد العزاوي": "قارئ ومؤذن ومجوّد عراقي من بغداد، وله تسجيلات عديدة.", "مفتاح السلطني": "قارئ ليبي من بنغازي، له تسجيلات للقرآن بعدة روايات.", "نبيل الرفاعي": "من أشهر القراء على مستوى العالم الإسلامي، من مواليد جدة.", "ناصر القطامي": "قارئ سعودي وإمام وخطيب جامع عبد الله بن ناصر المهيني بالرياض، نال شهرة في الخليج والوطن العربي.", "هزاع البلوشي": "قارئ عماني من مواليد ولاية لوى.", "وليد الدليمي": "قارئ قرآن عراقي وإمام ومنشد للموشحات، من مواليد الرمادي، وفقد بصره في الرابعة.", "ياسر الدوسري": "إمام وخطيب المسجد الحرام وقارئ سعودي، من مواليد محافظة الخرج.", "محمد المحيسني": "رجل دين سعودي وإمام غير متفرغ لجامع عائشة الراجحي بمكة المكرمة."};
+    const RECITER_SOURCES = {"أحمد الحذيفي": "https://ar.wikipedia.org/wiki/%D8%A3%D8%AD%D9%85%D8%AF_%D8%B9%D9%84%D9%8A_%D8%A7%D9%84%D8%AD%D8%B0%D9%8A%D9%81%D9%8A", "أحمد الحواشي": "https://ar.wikipedia.org/wiki/%D8%A3%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D8%B4%D9%8A", "أحمد عيسى المعصراوي": "https://ar.wikipedia.org/wiki/%D8%A3%D8%AD%D9%85%D8%AF_%D8%B9%D9%8A%D8%B3%D9%89_%D8%A7%D9%84%D9%85%D8%B9%D8%B5%D8%B1%D8%A7%D9%88%D9%8A", "أحمد نعينع": "https://ar.wikipedia.org/wiki/%D8%A3%D8%AD%D9%85%D8%AF_%D9%86%D8%B9%D9%8A%D9%86%D8%B9", "أنس العمادي": "https://ar.wikipedia.org/wiki/%D8%A3%D9%86%D8%B3_%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D8%AF%D9%8A", "أيمن رشدي سويد": "https://ar.wikipedia.org/wiki/%D8%A3%D9%8A%D9%85%D9%86_%D8%B3%D9%88%D9%8A%D8%AF", "إبراهيم الأخضر": "https://ar.wikipedia.org/wiki/%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85_%D8%A7%D9%84%D8%A3%D8%AE%D8%B6%D8%B1", "إدريس أبكر": "https://ar.wikipedia.org/wiki/%D8%A5%D8%AF%D8%B1%D9%8A%D8%B3_%D8%A3%D8%A8%D9%83%D8%B1", "الدوكالي محمد العالم": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AF%D9%88%D9%83%D8%A7%D9%84%D9%8A_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85", "الزين محمد أحمد": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B2%D9%8A%D9%86_%D9%85%D8%AD%D9%85%D8%AF_%D8%A3%D8%AD%D9%85%D8%AF", "السيد سعيد": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B3%D9%8A%D8%AF_%D8%B3%D8%B9%D9%8A%D8%AF", "الشحات محمد أنور": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B4%D8%AD%D8%A7%D8%AA_%D9%85%D8%AD%D9%85%D8%AF_%D8%A3%D9%86%D9%88%D8%B1", "العيون الكوشي": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B9%D9%8A%D9%88%D9%86_%D8%A7%D9%84%D9%83%D9%88%D8%B4%D9%8A", "الوليد الشمسان": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%88%D9%84%D9%8A%D8%AF_%D8%A7%D9%84%D8%B4%D9%85%D8%B3%D8%A7%D9%86", "بدر التركي": "https://ar.wikipedia.org/wiki/%D8%A8%D8%AF%D8%B1_%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A", "بندر بليلة": "https://ar.wikipedia.org/wiki/%D8%A8%D9%86%D8%AF%D8%B1_%D8%A8%D9%84%D9%8A%D9%84%D8%A9", "توفيق الصايغ": "https://ar.wikipedia.org/wiki/%D8%AA%D9%88%D9%81%D9%8A%D9%82_%D8%A7%D9%84%D8%B5%D8%A7%D8%A6%D8%BA", "جمعان العصيمي": "https://ar.wikipedia.org/wiki/%D8%AC%D9%85%D8%B9%D8%A7%D9%86_%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D8%B9%D8%B5%D9%8A%D9%85%D9%8A", "حسين آل الشيخ": "https://ar.wikipedia.org/wiki/%D8%AD%D8%B3%D9%8A%D9%86_%D8%A8%D9%86_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2_%D8%A2%D9%84_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE", "حمد الدغريري": "https://ar.wikipedia.org/wiki/%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%AF%D8%BA%D8%B1%D9%8A%D8%B1%D9%8A", "حمد سنان": "https://ar.wikipedia.org/wiki/%D8%AD%D9%85%D8%AF_%D8%B3%D9%86%D8%A7%D9%86", "خالد الغامدي": "https://ar.wikipedia.org/wiki/%D8%AE%D8%A7%D9%84%D8%AF_%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A", "راغب مصطفى غلوش": "https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D8%BA%D8%A8_%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D8%BA%D9%84%D9%88%D8%B4", "رشيد بلعالية": "https://ar.wikipedia.org/wiki/%D8%B1%D8%B4%D9%8A%D8%AF_%D8%A8%D9%84%D8%B9%D8%A7%D9%84%D9%8A%D8%A9", "زكي داغستاني": "https://ar.wikipedia.org/wiki/%D8%B2%D9%83%D9%8A_%D8%AF%D8%A7%D8%BA%D8%B3%D8%AA%D8%A7%D9%86%D9%8A", "سعد الغامدي": "https://ar.wikipedia.org/wiki/%D8%B3%D8%B9%D8%AF_%D8%A7%D9%84%D8%BA%D8%A7%D9%85%D8%AF%D9%8A", "سعود الشريم": "https://ar.wikipedia.org/wiki/%D8%B3%D8%B9%D9%88%D8%AF_%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%85", "شعبان الصياد": "https://ar.wikipedia.org/wiki/%D8%B4%D8%B9%D8%A8%D8%A7%D9%86_%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D8%AF", "صالح آل طالب": "https://ar.wikipedia.org/wiki/%D8%B5%D8%A7%D9%84%D8%AD_%D8%A2%D9%84_%D8%B7%D8%A7%D9%84%D8%A8", "صلاح البدير": "https://ar.wikipedia.org/wiki/%D8%B5%D9%84%D8%A7%D8%AD_%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D8%B1", "صلاح الهاشم": "https://ar.wikipedia.org/wiki/%D8%B5%D9%84%D8%A7%D8%AD_%D8%A7%D9%84%D9%87%D8%A7%D8%B4%D9%85", "صلاح بو خاطر": "https://ar.wikipedia.org/wiki/%D8%B5%D9%84%D8%A7%D8%AD_%D8%A8%D9%88_%D8%AE%D8%A7%D8%B7%D8%B1", "عادل الكلباني": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A7%D8%AF%D9%84_%D8%A7%D9%84%D9%83%D9%84%D8%A8%D8%A7%D9%86%D9%8A", "عادل ريان": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A7%D8%AF%D9%84_%D8%B1%D9%8A%D8%A7%D9%86", "عبد الباسط عبد الصمد": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF", "عبد الرزاق بن عبطان الدليمي": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B1%D8%B2%D8%A7%D9%82_%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%85%D9%8A", "عبد الله كامل": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%84%D9%87_%D9%83%D8%A7%D9%85%D9%84", "عبدالله البريمي": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%84%D9%87_%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D9%85%D9%8A", "عبدالله خياط": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%84%D9%87_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%BA%D9%86%D9%8A_%D8%AE%D9%8A%D8%A7%D8%B7", "عبدالله عواد الجهني": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%84%D9%87_%D8%A7%D9%84%D8%AC%D9%87%D9%86%D9%8A", "عبدالمحسن القاسم": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%85%D8%AD%D8%B3%D9%86_%D8%A7%D9%84%D9%82%D8%A7%D8%B3%D9%85", "علي حجاج السويسي": "https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%8A_%D8%AD%D8%AC%D8%A7%D8%AC_%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3%D9%8A", "عمر القزابري": "https://ar.wikipedia.org/wiki/%D8%B9%D9%85%D8%B1_%D8%A7%D9%84%D9%82%D8%B2%D8%A7%D8%A8%D8%B1%D9%8A", "فارس عباد": "https://ar.wikipedia.org/wiki/%D9%81%D8%A7%D8%B1%D8%B3_%D8%B9%D8%A8%D8%A7%D8%AF", "فهد الكندري": "https://ar.wikipedia.org/wiki/%D9%81%D9%87%D8%AF_%D8%A7%D9%84%D9%83%D9%86%D8%AF%D8%B1%D9%8A", "محمد أيوب": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%A3%D9%8A%D9%88%D8%A8", "محمد البراك": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%83", "محمد المنشد": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%AF", "محمد خليل القارئ": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%AE%D9%84%D9%8A%D9%84_%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%A6", "محمد رشاد الشريف": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%B1%D8%B4%D8%A7%D8%AF_%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%81", "محمد رفعت": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%B1%D9%81%D8%B9%D8%AA", "محمد صديق المنشاوي": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%B5%D8%AF%D9%8A%D9%82_%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A7%D9%88%D9%8A", "محمد عبد الكريم": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85", "محمد محمود الطبلاوي": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D8%B7%D8%A8%D9%84%D8%A7%D9%88%D9%8A", "محمود الرفاعي": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D8%B1%D9%81%D8%A7%D8%B9%D9%8A", "محمود الشحات أنور": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D8%B4%D8%AD%D8%A7%D8%AA_%D8%A3%D9%86%D9%88%D8%B1", "محمود خليل الحصري": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%AE%D9%84%D9%8A%D9%84_%D8%A7%D9%84%D8%AD%D8%B5%D8%B1%D9%8A", "محمود علي البنا": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%B9%D9%84%D9%8A_%D8%A7%D9%84%D8%A8%D9%86%D8%A7", "مشاري العفاسي": "https://ar.wikipedia.org/wiki/%D9%85%D8%B4%D8%A7%D8%B1%D9%8A_%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%8A", "مصطفى إسماعيل": "https://ar.wikipedia.org/wiki/%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84", "مصطفى رعد العزاوي": "https://ar.wikipedia.org/wiki/%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D8%B1%D8%B9%D8%AF_%D8%A7%D9%84%D8%B9%D8%B2%D8%A7%D9%88%D9%8A", "مفتاح السلطني": "https://ar.wikipedia.org/wiki/%D9%85%D9%81%D8%AA%D8%A7%D8%AD_%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D9%86%D9%8A", "نبيل الرفاعي": "https://ar.wikipedia.org/wiki/%D9%86%D8%A8%D9%8A%D9%84_%D8%A7%D9%84%D8%B1%D9%81%D8%A7%D8%B9%D9%8A", "ناصر القطامي": "https://ar.wikipedia.org/wiki/%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A", "هزاع البلوشي": "https://ar.wikipedia.org/wiki/%D9%87%D8%B2%D8%A7%D8%B9_%D8%A7%D9%84%D8%A8%D9%84%D9%88%D8%B4%D9%8A", "وليد الدليمي": "https://ar.wikipedia.org/wiki/%D9%88%D9%84%D9%8A%D8%AF_%D8%A7%D9%84%D9%81%D9%84%D9%88%D8%AC%D9%8A", "ياسر الدوسري": "https://ar.wikipedia.org/wiki/%D9%8A%D8%A7%D8%B3%D8%B1_%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D8%B1%D9%8A", "محمد المحيسني": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D9%85%D8%AD%D9%8A%D8%B3%D9%86%D9%8A"};
+    function raBaseName(n) {
+      return String(n || "").replace(/\s*—\s*[\s\S]*$/, "").replace(/\s*\([\s\S]*$/, "").trim();
+    }
+    function raDigits(x) {
+      return String(x).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+    }
+    function raEditions(base) {
+      var seen = {}, order = [];
+      (typeof allReciters !== "undefined" ? allReciters : []).forEach(function (x) {
+        if (raBaseName(x.name) !== base) return;
+        var key = (x.riwaya || "").replace(/المصحف\s*/g, "").replace(/مرتل/g, "")
+          .replace(/ال/g, "").replace(/[\s\-–—·.]+/g, "");
+        if (seen[key]) return;
+        seen[key] = x;
+        order.push(key);
+      });
+      var arr = order.map(function (k) { return seen[k]; });
+      function rank(x) {
+        var t = x.riwaya || "";
+        if (/حفص/.test(t) && /مرتل/.test(t) && !/المجود|مجود|معلم|١٩٦٧/.test(t)) return 0;
+        if (/مرتل/.test(t) && !/المجود|مجود|معلم|١٩٦٧/.test(t)) return 1;
+        if (/مجود/.test(t)) return 2;
+        if (/معلم/.test(t)) return 3;
+        if (/١٩٦٧/.test(t)) return 4;
+        return 5;
+      }
+      return arr.map(function (x, i) { return { x: x, i: i, r: rank(x) }; })
+        .sort(function (a, b) { return a.r - b.r || a.i - b.i; })
+        .map(function (o) { return o.x; });
+    }
+    function raCount(x) {
+      if (x.tracks && x.tracks.length && (!x.surahs || !x.surahs.length)) return raDigits(x.tracks.length) + " مقطع";
+      if (x.surahs && x.surahs.length) return raDigits(x.surahs.length) + " سورة";
+      return "١١٤ سورة";
+    }
+    function openReciterAbout() {
+      try {
+        var r = getSelectedReciter();
+        if (!r) return;
+        var base = raBaseName(r.name);
+        var bio = RECITER_BIOS[base] || "";
+        var src = RECITER_SOURCES[base] || "";
+        var ov = document.createElement("div");
+        ov.className = "edition-sheet";
+        var panel = document.createElement("div");
+        panel.className = "edition-panel";
+        var head = document.createElement("div");
+        head.className = "edition-head";
+        var tt = document.createElement("span");
+        tt.textContent = "تعرّف على القارئ";
+        var x = document.createElement("button");
+        x.type = "button";
+        x.className = "edition-close";
+        x.setAttribute("aria-label", "إغلاق");
+        x.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+        head.appendChild(tt);
+        head.appendChild(x);
+        panel.appendChild(head);
+        var nm = document.createElement("h3");
+        nm.className = "ra-sheet-h";
+        nm.textContent = base;
+        panel.appendChild(nm);
+        if (bio) {
+          var bp = document.createElement("p");
+          bp.className = "ra-sheet-bio";
+          bp.textContent = bio;
+          panel.appendChild(bp);
+        }
+        var list = document.createElement("div");
+        list.className = "ra-eds";
+        raEditions(base).forEach(function (ed) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "ra-ed" + (isSameReciter(ed, r) ? " on" : "");
+          var d1 = document.createElement("span"); d1.className = "dot";
+          var s1 = document.createElement("span"); s1.className = "nm"; s1.textContent = ed.riwaya || "";
+          var s2 = document.createElement("span"); s2.className = "cnt"; s2.textContent = raCount(ed);
+          b.appendChild(d1); b.appendChild(s1); b.appendChild(s2);
+          b.addEventListener("click", function () {
+            activeReciter = ed;
+            customReciterLabel.textContent = formatReciterLabel(ed);
+            ov.remove();
+            onReciterChange(true);
+          });
+          list.appendChild(b);
+        });
+        panel.appendChild(list);
+        if (src) {
+          var sp = document.createElement("p");
+          sp.className = "ra-src";
+          sp.appendChild(document.createTextNode("المصدر: "));
+          var a = document.createElement("a");
+          a.href = src;
+          a.target = "_blank";
+          a.rel = "noopener nofollow";
+          a.textContent = "ويكيبيديا العربية";
+          sp.appendChild(a);
+          panel.appendChild(sp);
+        }
+        ov.appendChild(panel);
+        ov.addEventListener("click", function (e) { if (e.target === ov) ov.remove(); });
+        x.addEventListener("click", function () { ov.remove(); });
+        document.body.appendChild(ov);
+        requestAnimationFrame(function () { ov.classList.add("show"); });
+      } catch (e) {}
+    }
+    (function () {
+      var btn = document.getElementById("reciterAboutBtn");
+      if (btn) btn.addEventListener("click", openReciterAbout);
+    })();
 
     function onReciterChange(autoPlay = true) {
       const reciter = getSelectedReciter();
@@ -9107,14 +9247,15 @@ window.__suraPages=[0,1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,
    بس الأربعة دول، ومفيش سحب تلقائي من extraCuratedReciters */
 (function () {
   var JOINED_FIXED = [
-    { name: "محمد صديق المنشاوي", riwaya: "حفص عن عاصم - تسجيل عام ١٣٨٧هـ - ١٩٦٧م (المصحف المرتل التاني)", sub: "المصحف المرتل التاني — تسجيل ١٩٦٧" },
-    { name: "ياسر الدوسري", riwaya: "", sub: "حفص عن عاصم — مرتل" },
-    { name: "جامع الدخيل — ياسر الدوسري", riwaya: "١١٤ سورة كاملة", sub: "١١٤ سورة كاملة" },
+    { name: "سلمان عبيد المطيري", riwaya: "حفص عن عاصم - مرتل", sub: "حفص عن عاصم — ١١٤ سورة" },
     { name: "بلال سيف", riwaya: "حفص عن عاصم", sub: "حفص عن عاصم — ١١ سورة" },
-    { name: "عز الدين العوامي", riwaya: "حفص عن عاصم", sub: "حفص عن عاصم — ١١٤ سورة" },
-    { name: "أحمد العربي", riwaya: "حفص عن عاصم", sub: "حفص عن عاصم — ٣١ سورة" },
-    { name: "أحمد عبد الرازق نصر", riwaya: "حفص عن عاصم", sub: "حفص عن عاصم — ١١٠ سور" },
-    { name: "أحمد السعيد مندور", riwaya: "حفص عن عاصم", sub: "حفص عن عاصم — ٦٦ سورة" }
+    { name: "جامع الدخيل — ياسر الدوسري", riwaya: "١١٤ سورة كاملة", sub: "١١٤ سورة كاملة" },
+    { name: "أحمد العبيد", riwaya: "حفص عن عاصم", sub: "حفص عن عاصم — ١١٤ سورة" },
+    { name: "هادي آل عسكر", riwaya: "حفص عن عاصم", sub: "حفص عن عاصم — ٩٥ سورة" },
+    { name: "عبد الله سعيد", riwaya: "حفص عن عاصم", sub: "حفص عن عاصم — ١٦ سورة" },
+    { name: "عصام حمود", riwaya: "حفص عن عاصم - مرتل", sub: "حفص عن عاصم — ٩٤ سورة" },
+    { name: "علي عبد السلام اليوسف", riwaya: "حفص عن عاصم - مرتل", sub: "حفص عن عاصم — ٥١ سورة" },
+    { name: "عبد الله المالكي — ورش", riwaya: "ورش عن نافع", sub: "١٢ رواية مختلفة" }
   ];
   function pick(r) {
     try {
