@@ -1,8 +1,8 @@
 {
- "versionCode": 212,
- "versionName": "6.76-beta212",
+ "versionCode": 213,
+ "versionName": "6.76-beta213",
  "apkUrl": "https://mo7ameda7med788.github.io/tamanina-quran/app/beta/tamanina-beta.apk",
- "sha256": "44adddcd393356cb137d9ed3f5e0b132a749cc34b701c5b8e3954821468e2d4f",
+ "sha256": "7eefdca99c037567cbc3651ea7d8ee5090270959a9540a14df73c2dd245dbb27",
  "size": 17776305,
- "notes": "إصلاح حقيقي للمسافتين: كانت المسافة محسوبة على ناحية غلط في التخطيط من اليمين لليسار\nشيب «القبلة» بقى بعيد عن شيب المدينة ١٨dp (marginStart بدل margins)\nالمسافة بين أيقونة الإذاعة والنص بقت ٢dp (setPaddingRelative بدل setPadding)\nباقي كل حاجة زي الرسمي 6.75 (146) + شيب «تعرّف على القارئ» و٧٧ نبذة"
+ "notes": "مسافة واضحة (١٢dp) بين أيقونة «بث مباشر» والنص اللي جنبها\nشيب «القبلة» بعيد عن شيب المدينة ١٨dp\nباقي كل حاجة زي الرسمي 6.75 (146) + شيب «تعرّف على القارئ» و٧٧ نبذة"
 }
